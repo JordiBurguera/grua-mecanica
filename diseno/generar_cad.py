@@ -133,26 +133,30 @@ brazo += [
     ycyl("Espaciador_Codo", T1[0], T1[1], -lim, lim, 5),
     ycyl("Espaciador_Cazo", R2[0], R2[1], -lim, lim, 5),
     ycyl("Espaciador_Centro", *P(E, (230, a)), -lim, lim, 6),
-    ycyl("Pasador_Muneca", W[0], W[1], -lim - 2, lim + 2, 4),
+    ycyl("Pasador_Muneca", W[0], W[1], -(CAZO_Y_OREJA + 4), CAZO_Y_OREJA + 4, 4),   # pasa por las orejas del cazo
 ]
 
-# ------------------------------------------------------------------ 4. CAZO
-def arco(rad, a0, a1, n=24):
-    return [(CAZO_C[0] + rad * cos(radians(a0 + (a1 - a0) * i / n)),
-             CAZO_C[1] + rad * sin(radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
-ro, ri = CAZO_R + CAZO_E / 2, CAZO_R - CAZO_E / 2
-casco = arco(ro, CAZO_A0, CAZO_A1) + arco(ri, CAZO_A1, CAZO_A0)
-lateral = arco(ro, CAZO_A0, CAZO_A1)
+# ------------------------------------------------------------------ 4. CAZO (solo placas planas)
 hw = CAZO_ANCHO / 2
-cazo = poly_xz("Cazo_Casco", casco, -(hw - 2), CAZO_ANCHO - 4)
-cazo += poly_xz("Cazo_Lateral_D", lateral, -hw, 2, extra=[(hw - 2, "Cazo_Lateral_I")])
-cazo += slot_xz("Cazo_Orejeta", W, T2, 10, -2, 4)
-cazo += [ycyl("Cazo_Buje", W[0], W[1], -hw, hw, 10)]
-# Dientes: tres puntas en el labio del cazo
-lab = (CAZO_C[0] + ro * cos(radians(CAZO_A1)), CAZO_C[1] + ro * sin(radians(CAZO_A1)))
-for i, yy in enumerate((-8, 0, 8)):
-    cazo.append(cyl(f"Diente_{i+1}", (lab[0] - 1, yy, lab[1] - 1), 4, 10,
-                    (cos(radians(CAZO_A1 + 90)), 0, sin(radians(CAZO_A1 + 90)))))
+rect = lambda e1a, e1b, e2a, e2b: [LC(e1a, e2a), LC(e1b, e2a), LC(e1b, e2b), LC(e1a, e2b)]
+Sx, Hx, Dx, Ex = CAZO_S, CAZO_H, CAZO_D, CAZO_E
+cazo = poly_xz("Cazo_Trasera", rect(Sx, Sx + Hx, 0, Ex), -hw, CAZO_ANCHO)
+cazo += poly_xz("Cazo_Suelo", rect(Sx + Hx - Ex, Sx + Hx, 0, Dx), -hw, CAZO_ANCHO)
+cazo += poly_xz("Cazo_Lateral_D", CAZO_LATERAL, -hw, Ex, extra=[(hw - Ex, "Cazo_Lateral_I")])
+oreja = [LC(*q) for q in CAZO_OREJA_L]
+cazo += poly_xz("Cazo_Oreja_D", oreja, -(CAZO_Y_OREJA + 3), 3, extra=[(CAZO_Y_OREJA, "Cazo_Oreja_I")])
+cazo += poly_xz("Cazo_Orejeta", [LC(*q) for q in CAZO_OREJETA_L], -2, 4)
+# Dientes: triángulos dibujados en el plano del suelo (x del boceto = hacia la boca, y = Y) y unidos al suelo
+o3 = LC(Sx + Hx - Ex, 0)
+paso = CAZO_ANCHO / DIENTES_N
+cazo.append(c("sketch.create", plane={"origin": [r(o3[0]), 0, r(o3[1])], "x_dir": [r(a_dn[0]), 0, r(a_dn[1])],
+                                      "y_dir": [0, 1, 0]}, name="Cazo_Dientes_Boceto"))
+for i in range(DIENTES_N):
+    y0 = -hw + i * paso + 0.5
+    cazo.append(c("sketch.line", points=[[Dx - 1, r(y0)], [Dx + DIENTE_L, r(y0 + (paso - 1) / 2)],
+                                         [Dx - 1, r(y0 + paso - 1)]], closed=True))
+cazo += [c("sketch.finish"),
+         c("solid.extrude", distance=Ex, operation="join", targets=["Cazo_Suelo"], name="Cazo_Dientes")]
 
 # ------------------------------------------------------------------ 5. JERINGUILLAS (esclavas)
 def jeringa(nombre, raiz3, punta3, tipo):

@@ -184,14 +184,13 @@
    "command": "component.move_bodies",
    "params": {
     "bodies": [
-     "Cazo_Casco",
+     "Cazo_Trasera",
+     "Cazo_Suelo",
      "Cazo_Lateral_D",
      "Cazo_Lateral_I",
-     "Cazo_Orejeta",
-     "Cazo_Buje",
-     "Diente_1",
-     "Diente_2",
-     "Diente_3"
+     "Cazo_Oreja_D",
+     "Cazo_Oreja_I",
+     "Cazo_Orejeta"
     ],
     "component": "Cazo"
    }

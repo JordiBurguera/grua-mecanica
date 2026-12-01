@@ -21,7 +21,7 @@ Si cambiáis una medida (por ejemplo la longitud del brazo), volved a generar y 
 | **Torreta** | rodamiento, disco (con muesca delantera), eje de giro, manivela, contrapeso, base de pluma en horquilla, pasador de la pluma, horquilla de la jeringa de la pluma |
 | **Pluma** | pluma (pie recortado a lengüeta R7), orejetas del codo, orejetas de la jeringa de la pluma |
 | **Brazo** | 2 placas, orejetas del cazo, pasadores y separadores |
-| **Cazo** | casco, laterales, orejeta, buje, 3 dientes |
+| **Cazo** | solo placas planas: trasera, suelo con 5 dientes triangulares, 2 laterales, 2 orejas del pasador y la orejeta de la jeringa |
 | J_Pluma / J_Codo / J_Cazo / J_Giro (_Cuerpo y _Embolo) | cada jeringa esclava en 2 piezas: cuerpo y émbolo |
 
 ## 4.3 Articulaciones (20 juntas)
@@ -30,7 +30,7 @@ Si cambiáis una medida (por ejemplo la longitud del brazo), volved a generar y 
 | Giro_Torreta | revoluta Z | −51,5° … +56° |
 | Pie_Pluma | revoluta Y (+ = sube) | −10,5° … +20,5° |
 | Codo | revoluta Y (+ = sube) | −47,5° … +39° |
-| Muneca | revoluta Y (+ = cierra cazo) | −60° … +90° |
+| Muneca | revoluta Y (+ = abre / descarga, − = cierra / recoge) | −60° … +90° |
 | Eje_Rueda_A…D | revoluta Y | libre |
 | J_*_Raiz / J_*_Carrera / J_*_Punta | pasador + deslizadera + pasador | carrera real de cada jeringa |
 
@@ -43,11 +43,11 @@ Estudio de movimiento **Ciclo_Excavacion** (120 pasos):
 
 | Paso | Acción |
 |---|---|
-| 0 → 20 | baja la pluma 10°, baja el brazo al suelo y abre el cazo |
-| 20 → 40 | el cazo se cierra (recoge la tierra) |
+| 0 → 20 | baja la pluma 10°, baja el brazo y abre el cazo (+40°) con los dientes en el suelo |
+| 20 → 40 | el cazo se cierra (−55°) arrastrando la tierra hacia la máquina |
 | 40 → 60 | sube la pluma a +20° y sube el brazo |
 | 60 → 80 | gira la torreta 50° |
-| 80 → 95 | descarga el cazo |
+| 80 → 95 | descarga el cazo (+85°) |
 | 95 → 120 | vuelve a la posición inicial (la pluma baja a 0°) |
 
-Animaciones: `cad/render/ciclo_excavacion.gif` (vista 3D) y `cad/render/ciclo_lateral.gif` (vista lateral). Imágenes fijas en `cad/render/*.png`.
+Animaciones: `cad/render/ciclo_excavacion.gif` (vista 3D) y `cad/render/ciclo_lateral.gif` (vista lateral). Imágenes fijas en `cad/render/*.png` (detalle del cazo: `cazo_detalle.png`).

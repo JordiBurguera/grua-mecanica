@@ -66,11 +66,39 @@ CAZO_BASE = P(E, (160, a))
 R2 = P(CAZO_BASE, (14, a_up))
 T2 = P(W, (25, a_up))                                   # orejeta del cazo
 
-# ---------- Cazo ----------
-CAZO_C = P(W, (8, (1, 0)), (-30, (0, 1)))               # centro del arco del cazo
-CAZO_R, CAZO_E = 30.5, 3.0                              # radio medio y espesor
-CAZO_A0, CAZO_A1 = 100.0, 330.0                         # arco (grados, CCW) por abajo
-CAZO_ANCHO = 24.0
+# ---------- Cazo de retroexcavadora, solo con placas planas ----------
+# Abre hacia la máquina, como en las excavadoras normales: empujar la jeringa = cierra y recoge.
+# Coordenadas locales (e1, e2): e1 a lo largo del brazo desde la muñeca W, e2 = a_dn (lado de la máquina).
+CAZO_ANCHO = 60.0                                       # más ancho que el brazo (33 mm por fuera)
+CAZO_E = 3.0                                            # contrachapado 3 mm
+CAZO_S = 12.0                                           # del pasador de la muñeca a la placa trasera
+CAZO_H = 45.0                                           # largo de la placa trasera (sigue al brazo)
+CAZO_D = 40.0                                           # fondo del suelo (hacia la máquina)
+DIENTES_N, DIENTE_L = 5, 10.0                           # 5 dientes triangulares de 10 mm
+
+def LC(e1, e2):
+    """Punto local del cazo -> mundo (x, z), con la muñeca a 0°."""
+    return P(W, (e1, a), (e2, a_dn))
+
+# Lateral: trasera, suelo y una boca en dos tramos rectos (el "arco" del dibujo, sin curvas)
+CAZO_LATERAL_L = [(CAZO_S, 0), (CAZO_S + CAZO_H, 0), (CAZO_S + CAZO_H, CAZO_D),
+                  (CAZO_S + CAZO_H / 2, 0.4 * CAZO_D)]
+CAZO_LATERAL = [LC(*p) for p in CAZO_LATERAL_L]
+
+def _area_centro(pts):
+    A = cx = cz = 0.0
+    for (x0, z0), (x1, z1) in zip(pts, pts[1:] + pts[:1]):
+        k = x0 * z1 - x1 * z0
+        A += k; cx += (x0 + x1) * k; cz += (z0 + z1) * k
+    return A / 2, (cx / (3 * A), cz / (3 * A))
+
+CAZO_AREA_LATERAL, CAZO_C = _area_centro(CAZO_LATERAL)  # CAZO_C: centro de la carga (y casi del cazo)
+CAZO_AREA_LATERAL = abs(CAZO_AREA_LATERAL)
+CAZO_CAPACIDAD_ML = CAZO_AREA_LATERAL * (CAZO_ANCHO - 2 * CAZO_E) / 1000
+# Orejas del pasador (a los lados del brazo) y orejeta de la jeringa (en el centro), polígonos
+CAZO_OREJA_L = [(-6, -6), (CAZO_S + 18, -6), (CAZO_S + 18, 0.5), (6, 6), (-6, 6)]
+CAZO_OREJETA_L = [(-5, -31), (5, -31), (CAZO_S + 10, -1), (CAZO_S + 10, 0.5), (CAZO_S, 0.5), (-5, -20)]
+CAZO_Y_OREJA = 17.0                                     # orejas en |y| 17..20, por fuera del brazo
 
 # Jeringa de la pluma (5 ml): raíz en una horquilla delante de la torreta, punta bajo la pluma.
 # Empujar = sube la pluma. (Posición elegida por búsqueda: máximo recorrido con < 0,75 bar

@@ -176,10 +176,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 4,
-    "height": 37.0,
+    "height": 42.0,
     "base": [
      382.487,
-     -18.5,
+     -21.0,
      155.167
     ],
     "axis": [

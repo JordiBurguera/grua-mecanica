@@ -1,7 +1,7 @@
 """Componentes y articulaciones (juntas) de la excavadora para SolidCraft.
 
 Convención de giros: el codo y el cazo usan z = -Y, así que un valor positivo
-es LEVANTAR (giro antihorario visto desde la izquierda, +Y).
+es LEVANTAR (giro antihorario visto desde la izquierda, +Y). En el cazo: + = abre / descarga, − = cierra / recoge.
 """
 import json, os
 from geometria import *
@@ -23,8 +23,8 @@ COMPONENTES = {
               "Orejeta_Pluma_I", "Orejeta_Pluma_D", "Pasador_Pluma_Punta"],
     "Brazo": ["Brazo_Placa_D", "Brazo_Placa_I", "Orejeta_Cazo_D", "Orejeta_Cazo_I", "Pasador_Codo",
               "Espaciador_Codo", "Espaciador_Cazo", "Espaciador_Centro", "Pasador_Muneca"],
-    "Cazo": ["Cazo_Casco", "Cazo_Lateral_D", "Cazo_Lateral_I", "Cazo_Orejeta", "Cazo_Buje",
-             "Diente_1", "Diente_2", "Diente_3"],
+    "Cazo": ["Cazo_Trasera", "Cazo_Suelo", "Cazo_Lateral_D", "Cazo_Lateral_I", "Cazo_Oreja_D", "Cazo_Oreja_I",
+             "Cazo_Orejeta"],
 }
 for j in ("J_Codo", "J_Cazo", "J_Giro", "J_Pluma"):
     COMPONENTES[j + "_Cuerpo"] = [f"{j}_Cuerpo", f"{j}_Boquilla", f"{j}_Aleta"]

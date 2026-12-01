@@ -27,7 +27,7 @@ M = dict(
     pluma=49.0,      # cajón de contrachapado 3 mm, 30x24 mm
     brazo=39.0,      # dos placas de 4 mm + separadores
     cazo=20.0,
-    carga=50.0,      # cazo lleno de arena
+    carga=round(CAZO_CAPACIDAD_ML * 1.5),   # cazo lleno a ras de arena seca (1,5 g/cm³)
     jeringa=8.0,     # 10 ml montada con su tubo
 )
 
@@ -71,7 +71,8 @@ linea("1. CODO (jeringa esclava 10 ml bajo la pluma)")
 lo, hi = rango(codo, "10ml")
 print(f"Longitud pasador-pasador en reposo L0 = {L_CODO0:.1f} mm  (10 ml: {SYR['10ml']['pin_cerrada']}..{SYR['10ml']['pin_abierta']})")
 print(f"Giro posible del brazo: {lo:+.1f}° .. {hi:+.1f}°  (total {hi-lo:.0f}°)")
-suelo = next(t / 2 for t in range(0, -240, -1) if codo(t / 2)[2][1] - (W[1] - (CAZO_C[1] - CAZO_R - CAZO_E / 2)) <= 0)
+FONDO_CAZO = W[1] - min(z for _, z in CAZO_LATERAL + [LC(CAZO_S + CAZO_H, CAZO_D + DIENTE_L)])  # punta de los dientes
+suelo = next(t / 2 for t in range(0, -240, -1) if codo(t / 2)[2][1] - FONDO_CAZO <= 0)
 print(f"El cazo toca el suelo a θ ≈ {suelo:+.1f}° (por debajo de eso, excava)")
 peor_F, peor = 0, None
 for t in (lo, (lo + hi) / 2, 0, hi):

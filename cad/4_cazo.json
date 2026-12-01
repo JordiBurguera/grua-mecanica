@@ -4,8 +4,8 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "offset": -10.0,
-    "name": "Cazo_Casco_Boceto"
+    "offset": -30.0,
+    "name": "Cazo_Trasera_Boceto"
    }
   },
   {
@@ -13,204 +13,20 @@
    "params": {
     "points": [
      [
-      384.93,
-      -156.68
+      392.879,
+      -149.167
      ],
      [
-      379.761,
-      -155.316
+      431.851,
+      -126.667
      ],
      [
-      374.892,
-      -153.109
+      430.351,
+      -124.069
      ],
      [
-      370.458,
-      -150.123
-     ],
-     [
-      366.582,
-      -146.44
-     ],
-     [
-      363.374,
-      -142.163
-     ],
-     [
-      360.923,
-      -137.412
-     ],
-     [
-      359.297,
-      -132.32
-     ],
-     [
-      358.541,
-      -127.027
-     ],
-     [
-      358.677,
-      -121.683
-     ],
-     [
-      359.701,
-      -116.436
-     ],
-     [
-      361.584,
-      -111.432
-     ],
-     [
-      364.274,
-      -106.812
-     ],
-     [
-      367.696,
-      -102.704
-     ],
-     [
-      371.753,
-      -99.223
-     ],
-     [
-      376.334,
-      -96.467
-     ],
-     [
-      381.309,
-      -94.511
-     ],
-     [
-      386.541,
-      -93.411
-     ],
-     [
-      391.883,
-      -93.197
-     ],
-     [
-      397.186,
-      -93.876
-     ],
-     [
-      402.302,
-      -95.427
-     ],
-     [
-      407.088,
-      -97.809
-     ],
-     [
-      411.411,
-      -100.955
-     ],
-     [
-      415.149,
-      -104.776
-     ],
-     [
-      418.2,
-      -109.167
-     ],
-     [
-      415.602,
-      -110.667
-     ],
-     [
-      412.837,
-      -106.688
-     ],
-     [
-      409.449,
-      -103.225
-     ],
-     [
-      405.532,
-      -100.374
-     ],
-     [
-      401.194,
-      -98.216
-     ],
-     [
-      396.558,
-      -96.809
-     ],
-     [
-      391.752,
-      -96.194
-     ],
-     [
-      386.911,
-      -96.388
-     ],
-     [
-      382.17,
-      -97.385
-     ],
-     [
-      377.661,
-      -99.157
-     ],
-     [
-      373.51,
-      -101.656
-     ],
-     [
-      369.832,
-      -104.81
-     ],
-     [
-      366.732,
-      -108.533
-     ],
-     [
-      364.294,
-      -112.72
-     ],
-     [
-      362.587,
-      -117.254
-     ],
-     [
-      361.659,
-      -122.009
-     ],
-     [
-      361.536,
-      -126.853
-     ],
-     [
-      362.221,
-      -131.649
-     ],
-     [
-      363.695,
-      -136.264
-     ],
-     [
-      365.916,
-      -140.57
-     ],
-     [
-      368.823,
-      -144.446
-     ],
-     [
-      372.335,
-      -147.783
-     ],
-     [
-      376.354,
-      -150.49
-     ],
-     [
-      380.767,
-      -152.489
-     ],
-     [
-      385.451,
-      -153.726
+      391.379,
+      -146.569
      ]
     ],
     "closed": true
@@ -223,17 +39,62 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 20.0,
+    "distance": 60.0,
     "operation": "new",
-    "body_name": "Cazo_Casco",
-    "name": "Cazo_Casco"
+    "body_name": "Cazo_Trasera",
+    "name": "Cazo_Trasera"
    }
   },
   {
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "offset": -12.0,
+    "offset": -30.0,
+    "name": "Cazo_Suelo_Boceto"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      429.252,
+      -128.167
+     ],
+     [
+      431.851,
+      -126.667
+     ],
+     [
+      411.851,
+      -92.026
+     ],
+     [
+      409.252,
+      -93.526
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 60.0,
+    "operation": "new",
+    "body_name": "Cazo_Suelo",
+    "name": "Cazo_Suelo"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": -30.0,
     "name": "Cazo_Lateral_D_Boceto"
    }
   },
@@ -242,104 +103,20 @@
    "params": {
     "points": [
      [
-      384.93,
-      -156.68
+      392.879,
+      -149.167
      ],
      [
-      379.761,
-      -155.316
+      431.851,
+      -126.667
      ],
      [
-      374.892,
-      -153.109
+      411.851,
+      -92.026
      ],
      [
-      370.458,
-      -150.123
-     ],
-     [
-      366.582,
-      -146.44
-     ],
-     [
-      363.374,
-      -142.163
-     ],
-     [
-      360.923,
-      -137.412
-     ],
-     [
-      359.297,
-      -132.32
-     ],
-     [
-      358.541,
-      -127.027
-     ],
-     [
-      358.677,
-      -121.683
-     ],
-     [
-      359.701,
-      -116.436
-     ],
-     [
-      361.584,
-      -111.432
-     ],
-     [
-      364.274,
-      -106.812
-     ],
-     [
-      367.696,
-      -102.704
-     ],
-     [
-      371.753,
-      -99.223
-     ],
-     [
-      376.334,
-      -96.467
-     ],
-     [
-      381.309,
-      -94.511
-     ],
-     [
-      386.541,
-      -93.411
-     ],
-     [
-      391.883,
-      -93.197
-     ],
-     [
-      397.186,
-      -93.876
-     ],
-     [
-      402.302,
-      -95.427
-     ],
-     [
-      407.088,
-      -97.809
-     ],
-     [
-      411.411,
-      -100.955
-     ],
-     [
-      415.149,
-      -104.776
-     ],
-     [
-      418.2,
-      -109.167
+      404.365,
+      -124.06
      ]
     ],
     "closed": true
@@ -352,7 +129,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 2,
+    "distance": 3.0,
     "operation": "new",
     "body_name": "Cazo_Lateral_D",
     "name": "Cazo_Lateral_D"
@@ -362,11 +139,71 @@
    "command": "solid.extrude",
    "params": {
     "sketch": "Cazo_Lateral_D_Boceto",
-    "distance": 2,
-    "start_offset": 22.0,
+    "distance": 3.0,
+    "start_offset": 57.0,
     "operation": "new",
     "body_name": "Cazo_Lateral_I",
     "name": "Cazo_Lateral_I"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": -20.0,
+    "name": "Cazo_Oreja_D_Boceto"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      380.291,
+      -163.363
+     ],
+     [
+      411.468,
+      -145.363
+     ],
+     [
+      408.218,
+      -139.734
+     ],
+     [
+      384.683,
+      -146.97
+     ],
+     [
+      374.291,
+      -152.97
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 3,
+    "operation": "new",
+    "body_name": "Cazo_Oreja_D",
+    "name": "Cazo_Oreja_D"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Cazo_Oreja_D_Boceto",
+    "distance": 3,
+    "start_offset": 37.0,
+    "operation": "new",
+    "body_name": "Cazo_Oreja_I",
+    "name": "Cazo_Oreja_I"
    }
   },
   {
@@ -378,17 +215,35 @@
    }
   },
   {
-   "command": "sketch.slot.center_to_center",
+   "command": "sketch.line",
    "params": {
-    "p0": [
-     382.487,
-     -155.167
+    "points": [
+     [
+      393.657,
+      -184.513
+     ],
+     [
+      402.317,
+      -179.513
+     ],
+     [
+      402.04,
+      -145.033
+     ],
+     [
+      401.29,
+      -143.734
+     ],
+     [
+      392.629,
+      -148.734
+     ],
+     [
+      388.157,
+      -174.987
+     ]
     ],
-    "p1": [
-     394.987,
-     -176.817
-    ],
-    "width": 10
+    "closed": true
    }
   },
   {
@@ -405,83 +260,141 @@
    }
   },
   {
-   "command": "solid.cylinder",
+   "command": "sketch.create",
    "params": {
-    "diameter": 10,
-    "height": 24.0,
-    "base": [
-     382.487,
-     -12.0,
-     155.167
-    ],
-    "axis": [
-     0,
-     1,
-     0
-    ],
-    "operation": "new",
-    "name": "Cazo_Buje",
-    "body_name": "Cazo_Buje"
+    "plane": {
+     "origin": [
+      429.252,
+      0,
+      128.167
+     ],
+     "x_dir": [
+      -0.5,
+      0,
+      -0.866
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Cazo_Dientes_Boceto"
    }
   },
   {
-   "command": "solid.cylinder",
+   "command": "sketch.line",
    "params": {
-    "diameter": 4,
-    "height": 10,
-    "base": [
-     417.2,
-     -8,
-     108.167
+    "points": [
+     [
+      39.0,
+      -29.5
+     ],
+     [
+      50.0,
+      -24.0
+     ],
+     [
+      39.0,
+      -18.5
+     ]
     ],
-    "axis": [
-     0.5,
-     0,
-     0.866
-    ],
-    "operation": "new",
-    "name": "Diente_1",
-    "body_name": "Diente_1"
+    "closed": true
    }
   },
   {
-   "command": "solid.cylinder",
+   "command": "sketch.line",
    "params": {
-    "diameter": 4,
-    "height": 10,
-    "base": [
-     417.2,
-     0,
-     108.167
+    "points": [
+     [
+      39.0,
+      -17.5
+     ],
+     [
+      50.0,
+      -12.0
+     ],
+     [
+      39.0,
+      -6.5
+     ]
     ],
-    "axis": [
-     0.5,
-     0,
-     0.866
-    ],
-    "operation": "new",
-    "name": "Diente_2",
-    "body_name": "Diente_2"
+    "closed": true
    }
   },
   {
-   "command": "solid.cylinder",
+   "command": "sketch.line",
    "params": {
-    "diameter": 4,
-    "height": 10,
-    "base": [
-     417.2,
-     8,
-     108.167
+    "points": [
+     [
+      39.0,
+      -5.5
+     ],
+     [
+      50.0,
+      0.0
+     ],
+     [
+      39.0,
+      5.5
+     ]
     ],
-    "axis": [
-     0.5,
-     0,
-     0.866
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      39.0,
+      6.5
+     ],
+     [
+      50.0,
+      12.0
+     ],
+     [
+      39.0,
+      17.5
+     ]
     ],
-    "operation": "new",
-    "name": "Diente_3",
-    "body_name": "Diente_3"
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      39.0,
+      18.5
+     ],
+     [
+      50.0,
+      24.0
+     ],
+     [
+      39.0,
+      29.5
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 3.0,
+    "operation": "join",
+    "targets": [
+     "Cazo_Suelo"
+    ],
+    "name": "Cazo_Dientes"
    }
   }
  ]
