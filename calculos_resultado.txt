@@ -1,0 +1,46 @@
+
+1. CODO (jeringa esclava 10 ml bajo la pluma)
+---------------------------------------------
+Longitud pasador-pasador en reposo L0 = 123.6 mm  (10 ml: 95..150)
+Giro posible del brazo: -47.5° .. +39.0°  (total 86°)
+El cazo toca el suelo a θ ≈ -26.5° (por debajo de eso, excava)
+  θ= -47.5°  L=  95.1  palanca= 21.5 mm  muñeca z=  21.8  par carga=0.043 N·m  F esclava=  5.0 N  p=0.30 bar
+  θ=  -4.2°  L= 120.6  palanca= 40.5 mm  muñeca z= 137.6  par carga=0.214 N·m  F esclava=  8.3 N  p=0.50 bar
+  θ=  +0.0°  L= 123.6  palanca= 40.8 mm  muñeca z= 155.2  par carga=0.225 N·m  F esclava=  8.5 N  p=0.52 bar
+  θ= +39.0°  L= 149.8  palanca= 33.9 mm  muñeca z= 339.0  par carga=0.268 N·m  F esclava= 10.9 N  p=0.66 bar
+  Maestra 10ml: mano 13.9 N, aire a empujar 14.7 ml de  9.1 ml disponibles -> NO LLEGA
+  Maestra 20ml: mano 22.7 N, aire a empujar 18.2 ml de 17.9 ml disponibles -> NO LLEGA
+  Maestra 60ml: mano 40.0 N, aire a empujar 32.1 ml de 53.2 ml disponibles -> OK
+
+2. CAZO (jeringa esclava 10 ml sobre el brazo)
+----------------------------------------------
+L0 = 120.5 mm; giro del cazo -68.0° .. +120.0° (total 188°)
+Fuerza máx. en la esclava ≈ 4.7 N -> p = 0.28 bar; carrera usada 41 mm
+  Maestra 20ml: aire a empujar 11.9 ml de 17.9 ml -> OK
+
+3. GIRO DE LA TORRETA (jeringa 5 ml + manivela bajo el chasis)
+--------------------------------------------------------------
+L0 = 98.0 mm; giro -51.5° .. +56.0° (total 108°)
+Par de rozamiento ≈ 2.9 N·mm; par disponible a 1 bar ≈ 307 N·mm (con arandela de madera μ≈0.3 sería 44 N·mm)
+  Maestra 10ml contra 5ml: p = 0.39 bar, aire a empujar  8.9 de  9.1 ml -> OK
+
+4. ESTABILIDAD AL VUELCO (brazo de lado, máximo alcance)
+--------------------------------------------------------
+  contrapeso   0 g: momento que vuelca   31.0 g·m, estabilizador   49.5 g·m -> coef. seguridad 1.60
+  contrapeso 150 g: momento que vuelca   31.0 g·m, estabilizador   70.4 g·m -> coef. seguridad 2.27
+  contrapeso 250 g: momento que vuelca   31.0 g·m, estabilizador   84.3 g·m -> coef. seguridad 2.72
+  (alcance horizontal máx. del cazo: 420 mm desde el eje de giro)
+
+5. PASADORES Y RESISTENCIA
+--------------------------
+  palillo de bambú Ø3: τ =  0.8 MPa (admisible ~20 MPa) -> OK
+  tornillo/varilla M3 acero: τ =  0.8 MPa (admisible ~150 MPa) -> OK
+  Aplastamiento en contrachapado 4 mm con pasador Ø3: 0.5 MPa (admisible ~8 MPa) -> OK
+  Flexión en el pie de la pluma: M = 352 N·mm, σ = 0.16 MPa (contrachapado ~30 MPa) -> sobra
+
+6. AIRE vs AGUA
+---------------
+  a 0.3 bar el aire se comprime al  77% de su volumen (el agua: ~100%)
+  a 0.6 bar el aire se comprime al  63% de su volumen (el agua: ~100%)
+  a 1.0 bar el aire se comprime al  50% de su volumen (el agua: ~100%)
+  Volumen muerto del tubo (3 mm x 60 cm) = 4.2 ml -> tubo fino y corto

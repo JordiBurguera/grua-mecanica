@@ -1,0 +1,298 @@
+{
+ "commands": [
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Chasis",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "Chasis_Placa",
+     "Soporte_A",
+     "Soporte_B",
+     "Soporte_C",
+     "Soporte_D",
+     "Eje_Delantero",
+     "Horquilla_Giro_1",
+     "Horquilla_Giro_2",
+     "Pasador_Giro_Raiz"
+    ],
+    "component": "Chasis"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Rueda_A",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "Rueda_A"
+    ],
+    "component": "Rueda_A"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Rueda_B",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "Rueda_B"
+    ],
+    "component": "Rueda_B"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Rueda_C",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "Rueda_C",
+     "Eje_C",
+     "Polea_C"
+    ],
+    "component": "Rueda_C"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Rueda_D",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "Rueda_D",
+     "Eje_D",
+     "Polea_D"
+    ],
+    "component": "Rueda_D"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Torreta",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "Rodamiento",
+     "Torreta_Disco",
+     "Eje_Giro",
+     "Manivela_Giro",
+     "Pasador_Manivela",
+     "Contrapeso",
+     "Base_Pluma",
+     "Pluma",
+     "Orejeta_Codo_I",
+     "Orejeta_Codo_D",
+     "Pasador_Codo_Raiz"
+    ],
+    "component": "Torreta"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Brazo",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "Brazo_Placa_D",
+     "Brazo_Placa_I",
+     "Orejeta_Cazo_D",
+     "Orejeta_Cazo_I",
+     "Pasador_Codo",
+     "Espaciador_Codo",
+     "Espaciador_Cazo",
+     "Espaciador_Centro",
+     "Pasador_Muneca"
+    ],
+    "component": "Brazo"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Cazo",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "Cazo_Casco",
+     "Cazo_Lateral_D",
+     "Cazo_Lateral_I",
+     "Cazo_Orejeta",
+     "Cazo_Buje",
+     "Diente_1",
+     "Diente_2",
+     "Diente_3"
+    ],
+    "component": "Cazo"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "J_Codo_Cuerpo",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "J_Codo_Cuerpo",
+     "J_Codo_Boquilla",
+     "J_Codo_Aleta"
+    ],
+    "component": "J_Codo_Cuerpo"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "J_Codo_Embolo",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "J_Codo_Vastago",
+     "J_Codo_Pulsador",
+     "J_Codo_Ojal"
+    ],
+    "component": "J_Codo_Embolo"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "J_Cazo_Cuerpo",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "J_Cazo_Cuerpo",
+     "J_Cazo_Boquilla",
+     "J_Cazo_Aleta"
+    ],
+    "component": "J_Cazo_Cuerpo"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "J_Cazo_Embolo",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "J_Cazo_Vastago",
+     "J_Cazo_Pulsador",
+     "J_Cazo_Ojal"
+    ],
+    "component": "J_Cazo_Embolo"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "J_Giro_Cuerpo",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "J_Giro_Cuerpo",
+     "J_Giro_Boquilla",
+     "J_Giro_Aleta"
+    ],
+    "component": "J_Giro_Cuerpo"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "J_Giro_Embolo",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "J_Giro_Vastago",
+     "J_Giro_Pulsador",
+     "J_Giro_Ojal"
+    ],
+    "component": "J_Giro_Embolo"
+   }
+  },
+  {
+   "command": "occurrence.ground",
+   "params": {
+    "occurrence": "Chasis:1",
+    "grounded": true
+   }
+  }
+ ]
+}

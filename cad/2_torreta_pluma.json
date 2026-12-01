@@ -1,0 +1,252 @@
+{
+ "commands": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 100.0,
+    "height": 4.0,
+    "base": [
+     0,
+     0,
+     49.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "name": "Rodamiento",
+    "body_name": "Rodamiento"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 160.0,
+    "height": 9.0,
+    "base": [
+     0,
+     0,
+     53.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "name": "Torreta_Disco",
+    "body_name": "Torreta_Disco"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6,
+    "height": 40.0,
+    "base": [
+     0,
+     0,
+     26.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "name": "Eje_Giro",
+    "body_name": "Eje_Giro"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 34.0,
+    "name": "Manivela_Boceto"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     0,
+     0
+    ],
+    "p1": [
+     0,
+     25.0
+    ],
+    "width": 12
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 4,
+    "operation": "new",
+    "body_name": "Manivela_Giro",
+    "name": "Manivela_Giro"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3,
+    "height": 12.0,
+    "base": [
+     0,
+     25.0,
+     26.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "name": "Pasador_Manivela",
+    "body_name": "Pasador_Manivela"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "center": [
+     -50,
+     0,
+     74.5
+    ],
+    "length": 50,
+    "width": 100,
+    "height": 25,
+    "operation": "new",
+    "body_name": "Contrapeso",
+    "name": "Contrapeso"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "center": [
+     10.0,
+     0,
+     70.0
+    ],
+    "length": 50,
+    "width": 34,
+    "height": 16,
+    "operation": "new",
+    "body_name": "Base_Pluma",
+    "name": "Base_Pluma"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": -12.0,
+    "name": "Pluma_Boceto"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     10.0,
+     -70.0
+    ],
+    "p1": [
+     140.0,
+     -295.167
+    ],
+    "width": 30.0
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 24.0,
+    "operation": "new",
+    "body_name": "Pluma",
+    "name": "Pluma"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": 9,
+    "name": "Orejeta_Codo_I_Boceto"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     75.0,
+     -182.583
+    ],
+    "p1": [
+     92.321,
+     -172.583
+    ],
+    "width": 12
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 3,
+    "operation": "new",
+    "body_name": "Orejeta_Codo_I",
+    "name": "Orejeta_Codo_I"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Orejeta_Codo_I_Boceto",
+    "distance": 3,
+    "start_offset": -21,
+    "operation": "new",
+    "body_name": "Orejeta_Codo_D",
+    "name": "Orejeta_Codo_D"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3,
+    "height": 26,
+    "base": [
+     92.321,
+     -13,
+     172.583
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Pasador_Codo_Raiz",
+    "body_name": "Pasador_Codo_Raiz"
+   }
+  }
+ ]
+}

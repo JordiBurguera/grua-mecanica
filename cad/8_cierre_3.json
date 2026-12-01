@@ -1,0 +1,26 @@
+{
+ "commands": [
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "a": "J_Giro_Embolo:1",
+    "b": "Torreta:1",
+    "name": "J_Giro_Punta",
+    "at": {
+     "occurrence": "J_Giro_Embolo:1",
+     "point": [
+      0.0,
+      25.0,
+      31.0
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  }
+ ]
+}

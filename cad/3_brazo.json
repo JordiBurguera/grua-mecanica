@@ -1,0 +1,196 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": -16.5,
+    "name": "Brazo_Placa_D_Boceto"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     140.0,
+     -295.167
+    ],
+    "p1": [
+     382.487,
+     -155.167
+    ],
+    "width": 22.0
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 4.0,
+    "operation": "new",
+    "body_name": "Brazo_Placa_D",
+    "name": "Brazo_Placa_D"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Brazo_Placa_D_Boceto",
+    "distance": 4.0,
+    "start_offset": 29.0,
+    "operation": "new",
+    "body_name": "Brazo_Placa_I",
+    "name": "Brazo_Placa_I"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": -16.5,
+    "name": "Orejeta_Cazo_D_Boceto"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     278.564,
+     -215.167
+    ],
+    "p1": [
+     285.564,
+     -227.291
+    ],
+    "width": 10
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 4.0,
+    "operation": "new",
+    "body_name": "Orejeta_Cazo_D",
+    "name": "Orejeta_Cazo_D"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Orejeta_Cazo_D_Boceto",
+    "distance": 4.0,
+    "start_offset": 29.0,
+    "operation": "new",
+    "body_name": "Orejeta_Cazo_I",
+    "name": "Orejeta_Cazo_I"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4,
+    "height": 37.0,
+    "base": [
+     140.0,
+     -18.5,
+     295.167
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Pasador_Codo",
+    "body_name": "Pasador_Codo"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5,
+    "height": 33.0,
+    "base": [
+     170.641,
+     -16.5,
+     268.238
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Espaciador_Codo",
+    "body_name": "Espaciador_Codo"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5,
+    "height": 33.0,
+    "base": [
+     285.564,
+     -16.5,
+     227.291
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Espaciador_Cazo",
+    "body_name": "Espaciador_Cazo"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6,
+    "height": 33.0,
+    "base": [
+     339.186,
+     -16.5,
+     180.167
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Espaciador_Centro",
+    "body_name": "Espaciador_Centro"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4,
+    "height": 37.0,
+    "base": [
+     382.487,
+     -18.5,
+     155.167
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Pasador_Muneca",
+    "body_name": "Pasador_Muneca"
+   }
+  }
+ ]
+}

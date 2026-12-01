@@ -1,0 +1,26 @@
+{
+ "commands": [
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "a": "J_Codo_Embolo:1",
+    "b": "Brazo:1",
+    "name": "J_Codo_Punta",
+    "at": {
+     "occurrence": "J_Codo_Embolo:1",
+     "point": [
+      170.641,
+      0.0,
+      268.238
+     ],
+     "z": [
+      0,
+      -1,
+      0
+     ]
+    }
+   }
+  }
+ ]
+}

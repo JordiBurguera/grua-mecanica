@@ -1,0 +1,364 @@
+{
+ "commands": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 17.0,
+    "height": 70,
+    "base": [
+     94.221,
+     0.0,
+     174.904
+    ],
+    "axis": [
+     0.634,
+     0.0,
+     0.774
+    ],
+    "operation": "new",
+    "name": "J_Codo_Cuerpo",
+    "body_name": "J_Codo_Cuerpo"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6,
+    "height": 6,
+    "base": [
+     90.42,
+     0.0,
+     170.262
+    ],
+    "axis": [
+     0.634,
+     0.0,
+     0.774
+    ],
+    "operation": "new",
+    "name": "J_Codo_Boquilla",
+    "body_name": "J_Codo_Boquilla"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 27.0,
+    "height": 2,
+    "base": [
+     138.567,
+     0.0,
+     229.066
+    ],
+    "axis": [
+     0.634,
+     0.0,
+     0.774
+    ],
+    "operation": "new",
+    "name": "J_Codo_Aleta",
+    "body_name": "J_Codo_Aleta"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "height": 86,
+    "base": [
+     113.625,
+     0.0,
+     198.603
+    ],
+    "axis": [
+     0.634,
+     0.0,
+     0.774
+    ],
+    "operation": "new",
+    "name": "J_Codo_Vastago",
+    "body_name": "J_Codo_Vastago"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 15.0,
+    "height": 3,
+    "base": [
+     166.84,
+     0.0,
+     263.596
+    ],
+    "axis": [
+     0.634,
+     0.0,
+     0.774
+    ],
+    "operation": "new",
+    "name": "J_Codo_Pulsador",
+    "body_name": "J_Codo_Pulsador"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6,
+    "height": 6,
+    "base": [
+     168.74,
+     0.0,
+     265.917
+    ],
+    "axis": [
+     0.634,
+     0.0,
+     0.774
+    ],
+    "operation": "new",
+    "name": "J_Codo_Ojal",
+    "body_name": "J_Codo_Ojal"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 17.0,
+    "height": 70,
+    "base": [
+     288.288,
+     0.0,
+     226.034
+    ],
+    "axis": [
+     0.908,
+     0.0,
+     -0.419
+    ],
+    "operation": "new",
+    "name": "J_Cazo_Cuerpo",
+    "body_name": "J_Cazo_Cuerpo"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6,
+    "height": 6,
+    "base": [
+     282.84,
+     0.0,
+     228.548
+    ],
+    "axis": [
+     0.908,
+     0.0,
+     -0.419
+    ],
+    "operation": "new",
+    "name": "J_Cazo_Boquilla",
+    "body_name": "J_Cazo_Boquilla"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 27.0,
+    "height": 2,
+    "base": [
+     351.852,
+     0.0,
+     196.714
+    ],
+    "axis": [
+     0.908,
+     0.0,
+     -0.419
+    ],
+    "operation": "new",
+    "name": "J_Cazo_Aleta",
+    "body_name": "J_Cazo_Aleta"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "height": 86,
+    "base": [
+     313.262,
+     0.0,
+     214.514
+    ],
+    "axis": [
+     0.908,
+     0.0,
+     -0.419
+    ],
+    "operation": "new",
+    "name": "J_Cazo_Vastago",
+    "body_name": "J_Cazo_Vastago"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 15.0,
+    "height": 3,
+    "base": [
+     389.539,
+     0.0,
+     179.33
+    ],
+    "axis": [
+     0.908,
+     0.0,
+     -0.419
+    ],
+    "operation": "new",
+    "name": "J_Cazo_Pulsador",
+    "body_name": "J_Cazo_Pulsador"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6,
+    "height": 6,
+    "base": [
+     392.263,
+     0.0,
+     178.074
+    ],
+    "axis": [
+     0.908,
+     0.0,
+     -0.419
+    ],
+    "operation": "new",
+    "name": "J_Cazo_Ojal",
+    "body_name": "J_Cazo_Ojal"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 14.5,
+    "height": 58,
+    "base": [
+     -95.0,
+     25.0,
+     31.0
+    ],
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "operation": "new",
+    "name": "J_Giro_Cuerpo",
+    "body_name": "J_Giro_Cuerpo"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6,
+    "height": 6,
+    "base": [
+     -101.0,
+     25.0,
+     31.0
+    ],
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "operation": "new",
+    "name": "J_Giro_Boquilla",
+    "body_name": "J_Giro_Boquilla"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 24.5,
+    "height": 2,
+    "base": [
+     -37.0,
+     25.0,
+     31.0
+    ],
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "operation": "new",
+    "name": "J_Giro_Aleta",
+    "body_name": "J_Giro_Aleta"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "height": 69,
+    "base": [
+     -73.0,
+     25.0,
+     31.0
+    ],
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "operation": "new",
+    "name": "J_Giro_Vastago",
+    "body_name": "J_Giro_Vastago"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 3,
+    "base": [
+     -6.0,
+     25.0,
+     31.0
+    ],
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "operation": "new",
+    "name": "J_Giro_Pulsador",
+    "body_name": "J_Giro_Pulsador"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6,
+    "height": 6,
+    "base": [
+     -3.0,
+     25.0,
+     31.0
+    ],
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "operation": "new",
+    "name": "J_Giro_Ojal",
+    "body_name": "J_Giro_Ojal"
+   }
+  }
+ ]
+}

@@ -1,0 +1,464 @@
+{
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "center": [
+     0,
+     0,
+     44.5
+    ],
+    "length": 300.0,
+    "width": 160.0,
+    "height": 9.0,
+    "operation": "new",
+    "body_name": "Chasis_Placa",
+    "name": "Chasis_Placa"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6.5,
+    "height": 11.0,
+    "base": [
+     0,
+     0,
+     39.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "name": "Agujero_Eje_Giro",
+    "targets": [
+     "Chasis_Placa"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "center": [
+     110.0,
+     75,
+     30.0
+    ],
+    "length": 24,
+    "width": 10,
+    "height": 20.0,
+    "operation": "new",
+    "body_name": "Soporte_A",
+    "name": "Soporte_A"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "center": [
+     110.0,
+     -75,
+     30.0
+    ],
+    "length": 24,
+    "width": 10,
+    "height": 20.0,
+    "operation": "new",
+    "body_name": "Soporte_B",
+    "name": "Soporte_B"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "center": [
+     -110.0,
+     75,
+     30.0
+    ],
+    "length": 24,
+    "width": 10,
+    "height": 20.0,
+    "operation": "new",
+    "body_name": "Soporte_C",
+    "name": "Soporte_C"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "center": [
+     -110.0,
+     -75,
+     30.0
+    ],
+    "length": 24,
+    "width": 10,
+    "height": 20.0,
+    "operation": "new",
+    "body_name": "Soporte_D",
+    "name": "Soporte_D"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.4,
+    "height": 180,
+    "base": [
+     110.0,
+     -90,
+     30.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "name": "Agujero_Eje_Del",
+    "targets": [
+     "Soporte_A",
+     "Soporte_B"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.4,
+    "height": 180,
+    "base": [
+     -110.0,
+     -90,
+     30.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "name": "Agujero_Eje_Tras",
+    "targets": [
+     "Soporte_C",
+     "Soporte_D"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4,
+    "height": 194,
+    "base": [
+     110.0,
+     -97,
+     30.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Eje_Delantero",
+    "body_name": "Eje_Delantero"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 60.0,
+    "height": 12.0,
+    "base": [
+     110.0,
+     83.0,
+     30.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Rueda_A",
+    "body_name": "Rueda_A"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      110.0,
+      83.0,
+      60.0
+     ],
+     [
+      110.0,
+      95.0,
+      60.0
+     ]
+    ],
+    "radius": 3,
+    "body": "Rueda_A",
+    "name": "Rueda_A_Redondeo"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 60.0,
+    "height": 12.0,
+    "base": [
+     110.0,
+     -95.0,
+     30.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Rueda_B",
+    "body_name": "Rueda_B"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      110.0,
+      -95.0,
+      60.0
+     ],
+     [
+      110.0,
+      -83.0,
+      60.0
+     ]
+    ],
+    "radius": 3,
+    "body": "Rueda_B",
+    "name": "Rueda_B_Redondeo"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 60.0,
+    "height": 12.0,
+    "base": [
+     -110.0,
+     83.0,
+     30.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Rueda_C",
+    "body_name": "Rueda_C"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -110.0,
+      83.0,
+      60.0
+     ],
+     [
+      -110.0,
+      95.0,
+      60.0
+     ]
+    ],
+    "radius": 3,
+    "body": "Rueda_C",
+    "name": "Rueda_C_Redondeo"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 60.0,
+    "height": 12.0,
+    "base": [
+     -110.0,
+     -95.0,
+     30.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Rueda_D",
+    "body_name": "Rueda_D"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -110.0,
+      -95.0,
+      60.0
+     ],
+     [
+      -110.0,
+      -83.0,
+      60.0
+     ]
+    ],
+    "radius": 3,
+    "body": "Rueda_D",
+    "name": "Rueda_D_Redondeo"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4,
+    "height": 35,
+    "base": [
+     -110.0,
+     62,
+     30.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Eje_C",
+    "body_name": "Eje_C"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4,
+    "height": 35,
+    "base": [
+     -110.0,
+     -97,
+     30.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Eje_D",
+    "body_name": "Eje_D"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 22,
+    "height": 4,
+    "base": [
+     -110.0,
+     62,
+     30.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Polea_C",
+    "body_name": "Polea_C"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 22,
+    "height": 4,
+    "base": [
+     -110.0,
+     -66,
+     30.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Polea_D",
+    "body_name": "Polea_D"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "center": [
+     -98.0,
+     34.5,
+     32.5
+    ],
+    "length": 10,
+    "width": 3,
+    "height": 15.0,
+    "operation": "new",
+    "body_name": "Horquilla_Giro_1",
+    "name": "Horquilla_Giro_1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "center": [
+     -98.0,
+     15.5,
+     32.5
+    ],
+    "length": 10,
+    "width": 3,
+    "height": 15.0,
+    "operation": "new",
+    "body_name": "Horquilla_Giro_2",
+    "name": "Horquilla_Giro_2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3,
+    "height": 24.0,
+    "base": [
+     -98.0,
+     13.0,
+     31.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Pasador_Giro_Raiz",
+    "body_name": "Pasador_Giro_Raiz"
+   }
+  }
+ ]
+}

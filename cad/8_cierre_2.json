@@ -1,0 +1,26 @@
+{
+ "commands": [
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "a": "J_Cazo_Embolo:1",
+    "b": "Cazo:1",
+    "name": "J_Cazo_Punta",
+    "at": {
+     "occurrence": "J_Cazo_Embolo:1",
+     "point": [
+      394.987,
+      0.0,
+      176.817
+     ],
+     "z": [
+      0,
+      -1,
+      0
+     ]
+    }
+   }
+  }
+ ]
+}

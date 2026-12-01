@@ -1,0 +1,326 @@
+{
+ "commands": [
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "a": "Chasis:1",
+    "b": "Torreta:1",
+    "name": "Giro_Torreta",
+    "at": {
+     "occurrence": "Chasis:1",
+     "point": [
+      0,
+      0,
+      49.0
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    },
+    "limits": [
+     [
+      -51.5,
+      56.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "a": "Torreta:1",
+    "b": "Brazo:1",
+    "name": "Codo",
+    "at": {
+     "occurrence": "Torreta:1",
+     "point": [
+      140.0,
+      0.0,
+      295.167
+     ],
+     "z": [
+      0,
+      -1,
+      0
+     ]
+    },
+    "limits": [
+     [
+      -47.5,
+      39.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "a": "Brazo:1",
+    "b": "Cazo:1",
+    "name": "Muneca",
+    "at": {
+     "occurrence": "Brazo:1",
+     "point": [
+      382.487,
+      0.0,
+      155.167
+     ],
+     "z": [
+      0,
+      -1,
+      0
+     ]
+    },
+    "limits": [
+     [
+      -60.0,
+      90.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "a": "Chasis:1",
+    "b": "Rueda_A:1",
+    "name": "Eje_Rueda_A",
+    "at": {
+     "occurrence": "Chasis:1",
+     "point": [
+      110.0,
+      0,
+      30.0
+     ],
+     "z": [
+      0,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "a": "Chasis:1",
+    "b": "Rueda_B:1",
+    "name": "Eje_Rueda_B",
+    "at": {
+     "occurrence": "Chasis:1",
+     "point": [
+      110.0,
+      0,
+      30.0
+     ],
+     "z": [
+      0,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "a": "Chasis:1",
+    "b": "Rueda_C:1",
+    "name": "Eje_Rueda_C",
+    "at": {
+     "occurrence": "Chasis:1",
+     "point": [
+      -110.0,
+      0,
+      30.0
+     ],
+     "z": [
+      0,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "a": "Chasis:1",
+    "b": "Rueda_D:1",
+    "name": "Eje_Rueda_D",
+    "at": {
+     "occurrence": "Chasis:1",
+     "point": [
+      -110.0,
+      0,
+      30.0
+     ],
+     "z": [
+      0,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "a": "Torreta:1",
+    "b": "J_Codo_Cuerpo:1",
+    "name": "J_Codo_Raiz",
+    "at": {
+     "occurrence": "Torreta:1",
+     "point": [
+      92.321,
+      0.0,
+      172.583
+     ],
+     "z": [
+      0,
+      -1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "slider",
+    "a": "J_Codo_Cuerpo:1",
+    "b": "J_Codo_Embolo:1",
+    "name": "J_Codo_Carrera",
+    "at": {
+     "occurrence": "J_Codo_Cuerpo:1",
+     "point": [
+      92.321,
+      0.0,
+      172.583
+     ],
+     "z": [
+      0.634,
+      0.0,
+      0.774
+     ]
+    },
+    "limits": [
+     [
+      -28.63,
+      26.37
+     ]
+    ]
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "a": "Brazo:1",
+    "b": "J_Cazo_Cuerpo:1",
+    "name": "J_Cazo_Raiz",
+    "at": {
+     "occurrence": "Brazo:1",
+     "point": [
+      285.564,
+      0.0,
+      227.291
+     ],
+     "z": [
+      0,
+      -1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "slider",
+    "a": "J_Cazo_Cuerpo:1",
+    "b": "J_Cazo_Embolo:1",
+    "name": "J_Cazo_Carrera",
+    "at": {
+     "occurrence": "J_Cazo_Cuerpo:1",
+     "point": [
+      285.564,
+      0.0,
+      227.291
+     ],
+     "z": [
+      0.908,
+      0.0,
+      -0.419
+     ]
+    },
+    "limits": [
+     [
+      -25.5,
+      29.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "a": "Chasis:1",
+    "b": "J_Giro_Cuerpo:1",
+    "name": "J_Giro_Raiz",
+    "at": {
+     "occurrence": "Chasis:1",
+     "point": [
+      -98.0,
+      25.0,
+      31.0
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "slider",
+    "a": "J_Giro_Cuerpo:1",
+    "b": "J_Giro_Embolo:1",
+    "name": "J_Giro_Carrera",
+    "at": {
+     "occurrence": "J_Giro_Cuerpo:1",
+     "point": [
+      -98.0,
+      25.0,
+      31.0
+     ],
+     "z": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "limits": [
+     [
+      -20.0,
+      20.0
+     ]
+    ]
+   }
+  }
+ ]
+}
