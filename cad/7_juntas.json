@@ -33,10 +33,38 @@
    "params": {
     "type": "revolute",
     "a": "Torreta:1",
+    "b": "Pluma:1",
+    "name": "Pie_Pluma",
+    "at": {
+     "occurrence": "Torreta:1",
+     "point": [
+      10.0,
+      0.0,
+      70.0
+     ],
+     "z": [
+      0,
+      -1,
+      0
+     ]
+    },
+    "limits": [
+     [
+      -10.5,
+      20.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "a": "Pluma:1",
     "b": "Brazo:1",
     "name": "Codo",
     "at": {
-     "occurrence": "Torreta:1",
+     "occurrence": "Pluma:1",
      "point": [
       140.0,
       0.0,
@@ -176,11 +204,11 @@
    "command": "joint.as_built",
    "params": {
     "type": "revolute",
-    "a": "Torreta:1",
+    "a": "Pluma:1",
     "b": "J_Codo_Cuerpo:1",
     "name": "J_Codo_Raiz",
     "at": {
-     "occurrence": "Torreta:1",
+     "occurrence": "Pluma:1",
      "point": [
       92.321,
       0.0,
@@ -318,6 +346,56 @@
      [
       -20.0,
       20.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "a": "Torreta:1",
+    "b": "J_Pluma_Cuerpo:1",
+    "name": "J_Pluma_Raiz",
+    "at": {
+     "occurrence": "Torreta:1",
+     "point": [
+      87.0,
+      0.0,
+      56.0
+     ],
+     "z": [
+      0,
+      -1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "slider",
+    "a": "J_Pluma_Cuerpo:1",
+    "b": "J_Pluma_Embolo:1",
+    "name": "J_Pluma_Carrera",
+    "at": {
+     "occurrence": "J_Pluma_Cuerpo:1",
+     "point": [
+      87.0,
+      0.0,
+      56.0
+     ],
+     "z": [
+      -0.124,
+      0.0,
+      0.992
+     ]
+    },
+    "limits": [
+     [
+      -14.31,
+      25.69
      ]
     ]
    }

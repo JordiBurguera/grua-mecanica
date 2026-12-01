@@ -24,8 +24,9 @@ Por la ley de Boyle (P·V = constante), a 0,66 bar el aire ocupa el 60 % de su v
 | **Codo** | 10 ml | **60 ml** | 0,66 bar | ✔ |
 | **Cazo** | 10 ml | 20 ml | 0,28 bar | ✔ (usa 12 de 18 ml) |
 | **Giro torreta** | 5 ml | **20 ml** | 0,39 bar | ✔ (con 10 ml iría al límite) |
+| **Pluma** | 5 ml | **20 ml** | 0,72 bar | ✔ (usa 14,4 de 17,9 ml; con 60 ml sobra aire pero la mano hace 43 N) |
 
-**Compra total: 2 × 10 ml, 1 × 5 ml, 2 × 20 ml, 1 × 60 ml** (y alguna de repuesto).
+**Compra total: 2 × 10 ml, 2 × 5 ml, 3 × 20 ml, 1 × 60 ml** (y alguna de repuesto).
 
 ## 3.4 Reglas para que funcione bien con aire
 1. **Tubo fino y corto**: 3 mm interior (tubo de gotero) y **≤ 60 cm**. El tubo de acuario de 4 mm tiene casi el doble de volumen "muerto".
@@ -36,11 +37,11 @@ Por la ley de Boyle (P·V = constante), a 0,66 bar el aire ocupa el 60 % de su v
 6. **Plan B (agua)**: si la respuesta es "esponjosa", llenad los circuitos de agua con colorante. El hardware es el mismo y el movimiento se vuelve exacto, aunque deja de ser "neumático". Se puede probar solo en el codo.
 
 ## 3.5 Panel de mando
-Una tabla de 30×10 cm con las 3 maestras sujetas con bridas, en el mismo orden que en la máquina (izquierda → derecha: **Giro · Codo · Cazo**), cada una etiquetada y con una flecha que indique "empujar = ...":
+Una tabla de 35×10 cm con las 4 maestras sujetas con bridas, en el mismo orden que en la máquina (izquierda → derecha: **Giro · Pluma · Codo · Cazo**), cada una etiquetada y con una flecha que indique "empujar = ...":
 - Giro: empujar = gira a la derecha
+- Pluma: empujar = **sube** la pluma
 - Codo: empujar = **sube** el brazo
 - Cazo: empujar = abre / descarga
 
 ## 3.6 Mejoras opcionales
-- **Pluma móvil**: una 4.ª esclava de 10 ml entre la torreta y la pluma, con un pasador en el pie de la pluma y una maestra de 60 ml.
 - **Tracción neumática C/D**: una rueda de trinquete de 12 dientes en cada semieje trasero, más una jeringa de 5 ml que empuja un trinquete con muelle. Cada empujón avanza 1–2 dientes (≈ 15 mm). Con dos circuitos independientes se puede girar el vehículo.

@@ -116,12 +116,35 @@
      "Pasador_Manivela",
      "Contrapeso",
      "Base_Pluma",
+     "Pasador_Pluma",
+     "Horquilla_Pluma_1",
+     "Horquilla_Pluma_2",
+     "Pasador_Pluma_Raiz"
+    ],
+    "component": "Torreta"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Pluma",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
      "Pluma",
      "Orejeta_Codo_I",
      "Orejeta_Codo_D",
-     "Pasador_Codo_Raiz"
+     "Pasador_Codo_Raiz",
+     "Orejeta_Pluma_I",
+     "Orejeta_Pluma_D",
+     "Pasador_Pluma_Punta"
     ],
-    "component": "Torreta"
+    "component": "Pluma"
    }
   },
   {
@@ -285,6 +308,44 @@
      "J_Giro_Ojal"
     ],
     "component": "J_Giro_Embolo"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "J_Pluma_Cuerpo",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "J_Pluma_Cuerpo",
+     "J_Pluma_Boquilla",
+     "J_Pluma_Aleta"
+    ],
+    "component": "J_Pluma_Cuerpo"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "J_Pluma_Embolo",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "J_Pluma_Vastago",
+     "J_Pluma_Pulsador",
+     "J_Pluma_Ojal"
+    ],
+    "component": "J_Pluma_Embolo"
    }
   },
   {

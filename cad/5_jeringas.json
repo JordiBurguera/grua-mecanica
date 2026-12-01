@@ -359,6 +359,126 @@
     "name": "J_Giro_Ojal",
     "body_name": "J_Giro_Ojal"
    }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 14.5,
+    "height": 58,
+    "base": [
+     86.629,
+     0.0,
+     58.977
+    ],
+    "axis": [
+     -0.124,
+     0.0,
+     0.992
+    ],
+    "operation": "new",
+    "name": "J_Pluma_Cuerpo",
+    "body_name": "J_Pluma_Cuerpo"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6,
+    "height": 6,
+    "base": [
+     87.371,
+     0.0,
+     53.023
+    ],
+    "axis": [
+     -0.124,
+     0.0,
+     0.992
+    ],
+    "operation": "new",
+    "name": "J_Pluma_Boquilla",
+    "body_name": "J_Pluma_Boquilla"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 24.5,
+    "height": 2,
+    "base": [
+     79.459,
+     0.0,
+     116.532
+    ],
+    "axis": [
+     -0.124,
+     0.0,
+     0.992
+    ],
+    "operation": "new",
+    "name": "J_Pluma_Aleta",
+    "body_name": "J_Pluma_Aleta"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "height": 69,
+    "base": [
+     84.613,
+     0.0,
+     75.162
+    ],
+    "axis": [
+     -0.124,
+     0.0,
+     0.992
+    ],
+    "operation": "new",
+    "name": "J_Pluma_Vastago",
+    "body_name": "J_Pluma_Vastago"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 3,
+    "base": [
+     76.33,
+     0.0,
+     141.649
+    ],
+    "axis": [
+     -0.124,
+     0.0,
+     0.992
+    ],
+    "operation": "new",
+    "name": "J_Pluma_Pulsador",
+    "body_name": "J_Pluma_Pulsador"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6,
+    "height": 6,
+    "base": [
+     75.959,
+     0.0,
+     144.626
+    ],
+    "axis": [
+     -0.124,
+     0.0,
+     0.992
+    ],
+    "operation": "new",
+    "name": "J_Pluma_Ojal",
+    "body_name": "J_Pluma_Ojal"
+   }
   }
  ]
 }

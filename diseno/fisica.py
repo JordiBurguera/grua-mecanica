@@ -89,6 +89,35 @@ for maestra in ("10ml", "20ml", "60ml"):
     print(f"  Maestra {maestra}: mano {Fmano:4.1f} N, aire a empujar {dVm:4.1f} ml de {Vdisp:4.1f} ml disponibles"
           f" -> {'OK' if dVm <= Vdisp and Fmano <= FUERZA_MANO_N else 'NO LLEGA'}")
 
+# =============== 1b. PLUMA (sube y baja) ===============
+def pluma(phi):
+    """Estado de la pluma girada phi grados en su pie B0 (+ = subir), brazo y cazo en reposo."""
+    t0 = rot(T0, B0, phi)
+    L = dist(R0, t0)
+    h = (dist(R0, rot(T0, B0, phi + 0.01)) - L) / radians(0.01)     # >0: alargar la jeringa = subir
+    cargas = [(M["pluma"], P(B0, (130, u))), (M["brazo"], P(E, (140, a))),
+              (M["cazo"] + M["carga"], CAZO_C), (2 * M["jeringa"], P(E, (100, a)))]
+    par = g / 1000 * sum(m * (rot(p, B0, phi)[0] - B0[0]) for m, p in cargas) / 1000   # N·m
+    return L, h, par
+
+linea("1b. PLUMA (jeringa esclava 5 ml delante de la torreta)")
+lo_p, hi_p = rango(pluma, "5ml")
+print(f"L0 = {L_PLUMA0:.1f} mm (5 ml: {SYR['5ml']['pin_cerrada']}..{SYR['5ml']['pin_abierta']}); "
+      f"giro de la pluma {lo_p:+.1f}° .. {hi_p:+.1f}° (total {hi_p-lo_p:.0f}°)")
+p_pluma = 0
+for t in (lo_p, (lo_p + hi_p) / 2, 0, hi_p):
+    L, h, par = pluma(t)
+    F = par / (h / 1000) + FRICCION_N
+    p_pluma = max(p_pluma, F / area("5ml"))
+    print(f"  φ={t:+6.1f}°  L={L:6.1f}  palanca={h:5.1f} mm  par carga={par:5.3f} N·m"
+          f"  F esclava={F:5.1f} N  p={F/area('5ml')/1e5:4.2f} bar")
+carrera_pluma = pluma(hi_p)[0] - pluma(lo_p)[0]
+for maestra in ("20ml", "60ml"):
+    V0, dVm, Vdisp = boyle(maestra, "5ml", carrera_pluma, p_pluma)
+    Fmano = p_pluma * area(maestra) + FRICCION_N
+    print(f"  Maestra {maestra}: mano {Fmano:4.1f} N, aire a empujar {dVm:4.1f} ml de {Vdisp:4.1f} ml disponibles"
+          f" -> {'OK' if dVm <= Vdisp and Fmano <= FUERZA_MANO_N else 'NO LLEGA'}")
+
 # =============== 2. CAZO ===============
 def cazo(theta):
     t2 = rot(T2, W, theta)
@@ -136,7 +165,8 @@ print(f"  Maestra 10ml contra 5ml: p = {p_giro/1e5:.2f} bar, aire a empujar {dVm
 linea("4. ESTABILIDAD AL VUELCO (brazo de lado, máximo alcance)")
 # Alcance horizontal máximo del cazo respecto al eje de giro
 lo_c, hi_c = rango(codo, "10ml")
-reach = max(codo(t / 2)[2][0] for t in range(int(lo_c * 2), int(hi_c * 2) + 1))
+reach = max(rot(codo(t / 2)[2], B0, phi)[0] for t in range(int(lo_c * 2), int(hi_c * 2) + 1)
+            for phi in (lo_p, 0, hi_p))           # la pluma bajada alarga el alcance
 brazo_x = E[0] + 140 * cos(radians(BRAZO_ANG0))
 pluma_x = (B0[0] + E[0]) / 2
 for contrapeso in (0, 150, 250):

@@ -5,7 +5,7 @@ es LEVANTAR (giro antihorario visto desde la izquierda, +Y).
 """
 import json, os
 from geometria import *
-from fisica import rango, codo, cazo, giro
+from fisica import rango, codo, cazo, giro, pluma
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "cad")
 def c(cmd, **p): return {"command": cmd, "params": p}
@@ -18,13 +18,15 @@ COMPONENTES = {
     "Rueda_A": ["Rueda_A"], "Rueda_B": ["Rueda_B"],
     "Rueda_C": ["Rueda_C", "Eje_C", "Polea_C"], "Rueda_D": ["Rueda_D", "Eje_D", "Polea_D"],
     "Torreta": ["Rodamiento", "Torreta_Disco", "Eje_Giro", "Manivela_Giro", "Pasador_Manivela", "Contrapeso",
-                "Base_Pluma", "Pluma", "Orejeta_Codo_I", "Orejeta_Codo_D", "Pasador_Codo_Raiz"],
+                "Base_Pluma", "Pasador_Pluma", "Horquilla_Pluma_1", "Horquilla_Pluma_2", "Pasador_Pluma_Raiz"],
+    "Pluma": ["Pluma", "Orejeta_Codo_I", "Orejeta_Codo_D", "Pasador_Codo_Raiz",
+              "Orejeta_Pluma_I", "Orejeta_Pluma_D", "Pasador_Pluma_Punta"],
     "Brazo": ["Brazo_Placa_D", "Brazo_Placa_I", "Orejeta_Cazo_D", "Orejeta_Cazo_I", "Pasador_Codo",
               "Espaciador_Codo", "Espaciador_Cazo", "Espaciador_Centro", "Pasador_Muneca"],
     "Cazo": ["Cazo_Casco", "Cazo_Lateral_D", "Cazo_Lateral_I", "Cazo_Orejeta", "Cazo_Buje",
              "Diente_1", "Diente_2", "Diente_3"],
 }
-for j in ("J_Codo", "J_Cazo", "J_Giro"):
+for j in ("J_Codo", "J_Cazo", "J_Giro", "J_Pluma"):
     COMPONENTES[j + "_Cuerpo"] = [f"{j}_Cuerpo", f"{j}_Boquilla", f"{j}_Aleta"]
     COMPONENTES[j + "_Embolo"] = [f"{j}_Vastago", f"{j}_Pulsador", f"{j}_Ojal"]
 
@@ -38,11 +40,14 @@ def o(occ, p, z): return {"occurrence": occ, "point": r3(p), "z": r3(z)}
 Y_NEG = [0, -1, 0]
 
 lim_codo, lim_cazo, lim_giro = rango(codo, "10ml"), (-60.0, 90.0), rango(giro, "5ml", -150, 150)
+lim_pluma = rango(pluma, "5ml")
 juntas = [
     c("joint.as_built", type="revolute", a="Chasis:1", b="Torreta:1", name="Giro_Torreta",
       at=o("Chasis:1", (0, 0, CH_TOP), (0, 0, 1)), limits=[list(lim_giro)]),
-    c("joint.as_built", type="revolute", a="Torreta:1", b="Brazo:1", name="Codo",
-      at=o("Torreta:1", w3(E), Y_NEG), limits=[list(lim_codo)]),
+    c("joint.as_built", type="revolute", a="Torreta:1", b="Pluma:1", name="Pie_Pluma",
+      at=o("Torreta:1", w3(B0), Y_NEG), limits=[list(lim_pluma)]),
+    c("joint.as_built", type="revolute", a="Pluma:1", b="Brazo:1", name="Codo",
+      at=o("Pluma:1", w3(E), Y_NEG), limits=[list(lim_codo)]),
     c("joint.as_built", type="revolute", a="Brazo:1", b="Cazo:1", name="Muneca",
       at=o("Brazo:1", w3(W), Y_NEG), limits=[list(lim_cazo)]),
 ]
@@ -52,10 +57,11 @@ for rueda, x in (("Rueda_A", EJE_X), ("Rueda_B", EJE_X), ("Rueda_C", -EJE_X), ("
 
 # Actuadores: pasador raíz (revoluta) + deslizadera cuerpo/émbolo; el pasador de punta cierra el lazo
 ACT = [  # nombre, pieza base, pieza movida, raíz 3D, punta 3D, eje de los pasadores, tipo
-    ("J_Codo", "Torreta:1", "Brazo:1", w3(R1), w3(T1), Y_NEG, "10ml"),
+    ("J_Codo", "Pluma:1", "Brazo:1", w3(R1), w3(T1), Y_NEG, "10ml"),
     ("J_Cazo", "Brazo:1", "Cazo:1", w3(R2), w3(T2), Y_NEG, "10ml"),
     ("J_Giro", "Chasis:1", "Torreta:1", (GIRO_RAIZ[0], GIRO_RAIZ[1], SYR_GIRO_Z),
      (GIRO_PIN0[0], GIRO_PIN0[1], SYR_GIRO_Z), [0, 0, 1], "5ml"),
+    ("J_Pluma", "Torreta:1", "Pluma:1", w3(R0), w3(T0), Y_NEG, "5ml"),
 ]
 cierres = []
 for nom, base, movida, R, T, eje, tipo in ACT:
@@ -78,4 +84,4 @@ with open(os.path.join(OUT, "7_juntas.json"), "w", encoding="utf-8") as f:
 for i, cmd in enumerate(cierres):
     with open(os.path.join(OUT, f"8_cierre_{i+1}.json"), "w", encoding="utf-8") as f:
         json.dump({"commands": [cmd]}, f, indent=1)
-print("límites codo", lim_codo, "cazo", lim_cazo, "giro", lim_giro)
+print("límites pluma", lim_pluma, "codo", lim_codo, "cazo", lim_cazo, "giro", lim_giro)

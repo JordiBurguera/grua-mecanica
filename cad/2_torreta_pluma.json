@@ -247,6 +247,429 @@
     "name": "Pasador_Codo_Raiz",
     "body_name": "Pasador_Codo_Raiz"
    }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "center": [
+     10.0,
+     0,
+     71.0
+    ],
+    "length": 52,
+    "width": 25,
+    "height": 16,
+    "operation": "new",
+    "body_name": "Ranura_Base_Pluma",
+    "name": "Ranura_Base_Pluma"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Base_Pluma",
+    "tools": [
+     "Ranura_Base_Pluma"
+    ],
+    "operation": "cut",
+    "name": "Ranura_Base_Pluma_Corte"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": -13,
+    "name": "Pie_Pluma_Recorte_Boceto"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -5.975,
+      -75.814
+     ],
+     [
+      -6.697,
+      -73.195
+     ],
+     [
+      -6.993,
+      -70.494
+     ],
+     [
+      -6.855,
+      -67.781
+     ],
+     [
+      -6.286,
+      -65.124
+     ],
+     [
+      -5.301,
+      -62.592
+     ],
+     [
+      -3.926,
+      -60.249
+     ],
+     [
+      -2.194,
+      -58.155
+     ],
+     [
+      -0.152,
+      -56.364
+     ],
+     [
+      2.15,
+      -54.921
+     ],
+     [
+      4.653,
+      -53.863
+     ],
+     [
+      7.292,
+      -53.217
+     ],
+     [
+      10.0,
+      -53.0
+     ],
+     [
+      12.708,
+      -53.217
+     ],
+     [
+      15.347,
+      -53.863
+     ],
+     [
+      17.85,
+      -54.921
+     ],
+     [
+      20.152,
+      -56.364
+     ],
+     [
+      22.194,
+      -58.155
+     ],
+     [
+      23.926,
+      -60.249
+     ],
+     [
+      25.301,
+      -62.592
+     ],
+     [
+      26.286,
+      -65.124
+     ],
+     [
+      26.855,
+      -67.781
+     ],
+     [
+      26.993,
+      -70.494
+     ],
+     [
+      26.697,
+      -73.195
+     ],
+     [
+      25.975,
+      -75.814
+     ],
+     [
+      16.578,
+      -72.394
+     ],
+     [
+      16.875,
+      -71.316
+     ],
+     [
+      16.997,
+      -70.204
+     ],
+     [
+      16.94,
+      -69.086
+     ],
+     [
+      16.706,
+      -67.992
+     ],
+     [
+      16.3,
+      -66.95
+     ],
+     [
+      15.734,
+      -65.985
+     ],
+     [
+      15.021,
+      -65.123
+     ],
+     [
+      14.18,
+      -64.385
+     ],
+     [
+      13.232,
+      -63.791
+     ],
+     [
+      12.202,
+      -63.355
+     ],
+     [
+      11.115,
+      -63.089
+     ],
+     [
+      10.0,
+      -63.0
+     ],
+     [
+      8.885,
+      -63.089
+     ],
+     [
+      7.798,
+      -63.355
+     ],
+     [
+      6.768,
+      -63.791
+     ],
+     [
+      5.82,
+      -64.385
+     ],
+     [
+      4.979,
+      -65.123
+     ],
+     [
+      4.266,
+      -65.985
+     ],
+     [
+      3.7,
+      -66.95
+     ],
+     [
+      3.294,
+      -67.992
+     ],
+     [
+      3.06,
+      -69.086
+     ],
+     [
+      3.003,
+      -70.204
+     ],
+     [
+      3.125,
+      -71.316
+     ],
+     [
+      3.422,
+      -72.394
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 26,
+    "operation": "cut",
+    "targets": [
+     "Pluma"
+    ],
+    "name": "Pie_Pluma_Recorte"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4,
+    "height": 38,
+    "base": [
+     10.0,
+     -19,
+     70.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Pasador_Pluma",
+    "body_name": "Pasador_Pluma"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "center": [
+     88.0,
+     0,
+     57.5
+    ],
+    "length": 20,
+    "width": 16,
+    "height": 11,
+    "operation": "new",
+    "body_name": "Muesca_Disco",
+    "name": "Muesca_Disco"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Torreta_Disco",
+    "tools": [
+     "Muesca_Disco"
+    ],
+    "operation": "cut",
+    "name": "Muesca_Disco_Corte"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "center": [
+     86.0,
+     9.5,
+     57.0
+    ],
+    "length": 20,
+    "width": 3,
+    "height": 10,
+    "operation": "new",
+    "body_name": "Horquilla_Pluma_1",
+    "name": "Horquilla_Pluma_1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "center": [
+     86.0,
+     -9.5,
+     57.0
+    ],
+    "length": 20,
+    "width": 3,
+    "height": 10,
+    "operation": "new",
+    "body_name": "Horquilla_Pluma_2",
+    "name": "Horquilla_Pluma_2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3,
+    "height": 24,
+    "base": [
+     87.0,
+     -12,
+     56.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Pasador_Pluma_Raiz",
+    "body_name": "Pasador_Pluma_Raiz"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": 8,
+    "name": "Orejeta_Pluma_I_Boceto"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     60.0,
+     -156.603
+    ],
+    "p1": [
+     75.588,
+     -147.603
+    ],
+    "width": 10
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 3,
+    "operation": "new",
+    "body_name": "Orejeta_Pluma_I",
+    "name": "Orejeta_Pluma_I"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Orejeta_Pluma_I_Boceto",
+    "distance": 3,
+    "start_offset": -19,
+    "operation": "new",
+    "body_name": "Orejeta_Pluma_D",
+    "name": "Orejeta_Pluma_D"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3,
+    "height": 24,
+    "base": [
+     75.588,
+     -12,
+     147.603
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Pasador_Pluma_Punta",
+    "body_name": "Pasador_Pluma_Punta"
+   }
   }
  ]
 }

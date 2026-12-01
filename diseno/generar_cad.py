@@ -97,6 +97,32 @@ torreta += slot_xz("Pluma", B0, E, PLUMA_ANCHO, -PLUMA_GROSOR / 2, PLUMA_GROSOR)
 torreta += slot_xz("Orejeta_Codo_I", CODO_BASE, R1, 12, 9, 3, extra=[(-12, "Orejeta_Codo_D")])
 torreta.append(ycyl("Pasador_Codo_Raiz", R1[0], R1[1], -13, 13, 3))
 
+# Pluma móvil: pasador en el pie, base convertida en horquilla y pie recortado a una lengüeta
+# para que no roce el disco al subir y bajar (gira -10,5°..+20,5° alrededor de B0).
+def anillo_xz(c0, r_in, r_out, a0, a1, n=24):
+    ang = [radians(a0 + (a1 - a0) * i / n) for i in range(n + 1)]
+    return ([(c0[0] + r_out * cos(t), c0[1] + r_out * sin(t)) for t in ang]
+            + [(c0[0] + r_in * cos(t), c0[1] + r_in * sin(t)) for t in reversed(ang)])
+
+torreta += [
+    box("Ranura_Base_Pluma", (B0[0], 0, TOR_TOP + 9), (52, 25, 16)),
+    c("solid.combine", target="Base_Pluma", tools=["Ranura_Base_Pluma"], operation="cut", name="Ranura_Base_Pluma_Corte"),
+    c("sketch.create", plane="XZ", offset=-13, name="Pie_Pluma_Recorte_Boceto"),
+    c("sketch.line", points=[xz(p) for p in anillo_xz(B0, PIE_R_BOSS, 17, 160, 380)], closed=True),
+    c("sketch.finish"),
+    c("solid.extrude", distance=26, operation="cut", targets=["Pluma"], name="Pie_Pluma_Recorte"),
+    ycyl("Pasador_Pluma", B0[0], B0[1], -19, 19, 4),
+    # Horquilla de la raíz de la jeringa de la pluma, en el frente de la torreta, y muesca en el disco
+    box("Muesca_Disco", (R0[0] + 1, 0, TOR_Z0 + 4.5), (20, 16, 11)),
+    c("solid.combine", target="Torreta_Disco", tools=["Muesca_Disco"], operation="cut", name="Muesca_Disco_Corte"),
+]
+for nm, yy in (("Horquilla_Pluma_1", 9.5), ("Horquilla_Pluma_2", -9.5)):
+    torreta.append(box(nm, (R0[0] - 1, yy, TOR_Z0 + 4), (20, 3, 10)))
+torreta.append(ycyl("Pasador_Pluma_Raiz", R0[0], R0[1], -12, 12, 3))
+# Orejetas bajo la pluma para la punta de la jeringa
+torreta += slot_xz("Orejeta_Pluma_I", PIE_BASE, T0, 10, 8, 3, extra=[(-11, "Orejeta_Pluma_D")])
+torreta.append(ycyl("Pasador_Pluma_Punta", T0[0], T0[1], -12, 12, 3))
+
 # ------------------------------------------------------------------ 3. BRAZO
 yo = BRAZO_Y_IN
 brazo = slot_xz("Brazo_Placa_D", E, W, BRAZO_ANCHO, -(yo + BRAZO_T), BRAZO_T, extra=[(yo, "Brazo_Placa_I")])
@@ -148,7 +174,8 @@ def w3(p): return (p[0], 0.0, p[1])
 jeringas = (jeringa("J_Codo", w3(R1), w3(T1), "10ml")
             + jeringa("J_Cazo", w3(R2), w3(T2), "10ml")
             + jeringa("J_Giro", (GIRO_RAIZ[0], GIRO_RAIZ[1], SYR_GIRO_Z),
-                      (GIRO_PIN0[0], GIRO_PIN0[1], SYR_GIRO_Z), "5ml"))
+                      (GIRO_PIN0[0], GIRO_PIN0[1], SYR_GIRO_Z), "5ml")
+            + jeringa("J_Pluma", w3(R0), w3(T0), "5ml"))
 
 for nombre, pasos in (("1_chasis", chasis), ("2_torreta_pluma", torreta), ("3_brazo", brazo),
                       ("4_cazo", cazo), ("5_jeringas", jeringas)):

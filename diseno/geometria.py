@@ -35,7 +35,7 @@ SYR_GIRO_Z = 31.0                                       # altura del eje de la j
 GIRO_RAIZ = (-98.0, 25.0)                               # pasador fijo (x, y) en el chasis
 GIRO_PIN0 = (0.0, MANIVELA_R)                           # pasador de la manivela a 0 grados
 
-# ---------- Pluma (fija, como en el boceto) ----------
+# ---------- Pluma (gira en su pie B0: sube y baja con una jeringa de 5 ml) ----------
 B0 = (10.0, 70.0)                                       # pie de la pluma (x, z)
 PLUMA_ANG, PLUMA_L, PLUMA_ANCHO, PLUMA_GROSOR = 60.0, 260.0, 30.0, 24.0
 u = (cos(radians(PLUMA_ANG)), sin(radians(PLUMA_ANG)))  # dirección de la pluma
@@ -72,6 +72,15 @@ CAZO_R, CAZO_E = 30.5, 3.0                              # radio medio y espesor
 CAZO_A0, CAZO_A1 = 100.0, 330.0                         # arco (grados, CCW) por abajo
 CAZO_ANCHO = 24.0
 
+# Jeringa de la pluma (5 ml): raíz en una horquilla delante de la torreta, punta bajo la pluma.
+# Empujar = sube la pluma. (Posición elegida por búsqueda: máximo recorrido con < 0,75 bar
+# y raíz dentro del radio de la torreta, para no chocar con las ruedas al girar.)
+u_dn = (-n_up[0], -n_up[1])                             # normal hacia abajo-delante de la pluma
+R0 = (87.0, 56.0)                                       # raíz (x, z) en la horquilla de la torreta
+PIE_BASE = P(B0, (100, u))
+T0 = P(PIE_BASE, (18, u_dn))                            # punta en las orejetas bajo la pluma
+PIE_R_BOSS = 7.0                                        # el pie de la pluma se recorta a una lengüeta R7
+
 def dist(p, q):
     return hypot(q[0] - p[0], q[1] - p[1])
 
@@ -84,6 +93,7 @@ def rot(p, c, ang_deg):
 L_GIRO0 = dist(GIRO_RAIZ, GIRO_PIN0)
 L_CODO0 = dist(R1, T1)
 L_CAZO0 = dist(R2, T2)
+L_PLUMA0 = dist(R0, T0)
 
 if __name__ == "__main__":
     f = lambda p: f"({p[0]:7.1f}, {p[1]:7.1f})"
@@ -91,3 +101,4 @@ if __name__ == "__main__":
     print("Codo: raíz R1", f(R1), " punta T1", f(T1), f" L0={L_CODO0:.1f}")
     print("Cazo: raíz R2", f(R2), " punta T2", f(T2), f" L0={L_CAZO0:.1f}")
     print(f"Giro: L0={L_GIRO0:.1f}")
+    print("Pluma: raíz R0", f(R0), " punta T0", f(T0), f" L0={L_PLUMA0:.1f}")

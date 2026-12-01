@@ -1,0 +1,26 @@
+{
+ "commands": [
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "a": "J_Pluma_Embolo:1",
+    "b": "Pluma:1",
+    "name": "J_Pluma_Punta",
+    "at": {
+     "occurrence": "J_Pluma_Embolo:1",
+     "point": [
+      75.588,
+      0.0,
+      147.603
+     ],
+     "z": [
+      0,
+      -1,
+      0
+     ]
+    }
+   }
+  }
+ ]
+}

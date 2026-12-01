@@ -12,6 +12,16 @@ El cazo toca el suelo a θ ≈ -26.5° (por debajo de eso, excava)
   Maestra 20ml: mano 22.7 N, aire a empujar 18.2 ml de 17.9 ml disponibles -> NO LLEGA
   Maestra 60ml: mano 40.0 N, aire a empujar 32.1 ml de 53.2 ml disponibles -> OK
 
+1b. PLUMA (jeringa esclava 5 ml delante de la torreta)
+------------------------------------------------------
+L0 = 92.3 mm (5 ml: 78..118); giro de la pluma -10.5° .. +20.5° (total 31°)
+  φ= -10.5°  L=  78.4  palanca= 77.3 mm  par carga=0.448 N·m  F esclava=  8.8 N  p=0.72 bar
+  φ=  +5.0°  L=  98.8  palanca= 73.0 mm  par carga=0.405 N·m  F esclava=  8.6 N  p=0.70 bar
+  φ=  +0.0°  L=  92.3  palanca= 74.7 mm  par carga=0.423 N·m  F esclava=  8.7 N  p=0.71 bar
+  φ= +20.5°  L= 117.7  palanca= 66.7 mm  par carga=0.333 N·m  F esclava=  8.0 N  p=0.65 bar
+  Maestra 20ml: mano 24.4 N, aire a empujar 14.4 ml de 17.9 ml disponibles -> OK
+  Maestra 60ml: mano 43.1 N, aire a empujar 29.0 ml de 53.2 ml disponibles -> OK
+
 2. CAZO (jeringa esclava 10 ml sobre el brazo)
 ----------------------------------------------
 L0 = 120.5 mm; giro del cazo -68.0° .. +120.0° (total 188°)
@@ -26,10 +36,10 @@ Par de rozamiento ≈ 2.9 N·mm; par disponible a 1 bar ≈ 307 N·mm (con arand
 
 4. ESTABILIDAD AL VUELCO (brazo de lado, máximo alcance)
 --------------------------------------------------------
-  contrapeso   0 g: momento que vuelca   31.0 g·m, estabilizador   49.5 g·m -> coef. seguridad 1.60
-  contrapeso 150 g: momento que vuelca   31.0 g·m, estabilizador   70.4 g·m -> coef. seguridad 2.27
-  contrapeso 250 g: momento que vuelca   31.0 g·m, estabilizador   84.3 g·m -> coef. seguridad 2.72
-  (alcance horizontal máx. del cazo: 420 mm desde el eje de giro)
+  contrapeso   0 g: momento que vuelca   33.7 g·m, estabilizador   49.5 g·m -> coef. seguridad 1.47
+  contrapeso 150 g: momento que vuelca   33.7 g·m, estabilizador   70.4 g·m -> coef. seguridad 2.09
+  contrapeso 250 g: momento que vuelca   33.7 g·m, estabilizador   84.3 g·m -> coef. seguridad 2.50
+  (alcance horizontal máx. del cazo: 459 mm desde el eje de giro)
 
 5. PASADORES Y RESISTENCIA
 --------------------------
