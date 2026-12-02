@@ -1,6 +1,8 @@
 # 5. Lista de materiales y montaje paso a paso
 
 ## 5.1 Lista de corte
+> **Nueva versión para láser con chapa de 5,1 mm:** `cad/cadcraft/excavadora_despiece.dwg` y `cad/cadcraft/DESPIECE.md`. La tabla de abajo es la original (contrachapado de 3, 4 y 9 mm).
+
 | Pieza | Material | Medidas (mm) | Cant. | Agujeros |
 |---|---|---|---|---|
 | Chasis | contrachapado 9 | 300 × 160 | 1 | Ø6,5 en el centro |

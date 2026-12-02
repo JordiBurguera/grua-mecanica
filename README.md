@@ -15,6 +15,8 @@ Excavadora de ~45 cm de alcance accionada **por aire con jeringuillas**, hecha a
 | `diseno/*.py` | Medidas, física y generación del CAD | — |
 | `cad/excavadora_neumatica.sc` | Modelo 3D articulado | — |
 | `cad/render/` | GIF y PNG del movimiento | — |
+| `cad/cadcraft/excavadora_despiece.dwg` | Despiece para láser (chapa 5,1 mm) en CadCraft | todos |
+| `cad/cadcraft/DESPIECE.md` | Capas, cambios respecto al 3D y preguntas al profe | todos |
 
 ## Resumen
 - **4 articulaciones neumáticas**: giro de torreta (108°), **pluma que sube y baja (31°)**, codo (86°) y cazo (150°). Las ruedas son mecánicas con tracción trasera C-D.
