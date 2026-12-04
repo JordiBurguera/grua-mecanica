@@ -15,6 +15,14 @@
 
 Para cortar, se exportará un SVG **solo con la capa CORTE**, a escala 1:1 en mm. Está pendiente: se hará cuando vayáis a imprimir.
 
+## Tableros para exportar
+**Archivo:** `cad/cadcraft/excavadora_tableros.dwg`, generado con `python diseno/generar_tableros.py`.
+Tablero de **580 × 350 mm** (proporción 58:35). Solo lleva la **variante A** del brazo, y las piezas no tienen nombres, cotas ni marcas. Están colocadas sin orden para aprovechar la madera, con 5 mm al borde y 3 mm entre piezas:
+- **Tablero 1:** 27 piezas (79 % de la madera usada).
+- **Tablero 2:** 41 piezas (49 %). Le sobra sitio: aquí caben piezas de repuesto o la probeta del kerf.
+
+Capas: CORTE (rojo, lo que se corta), TABLERO (el borde, no se corta) y TEXTOS (el número de tablero).
+
 ## Piezas gruesas hechas con varias capas (apuntado)
 | Pieza | En el 3D | Aquí | Capas | Cómo se marcan en el plano |
 |---|---|---|---|---|
