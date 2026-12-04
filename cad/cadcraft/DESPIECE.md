@@ -19,9 +19,17 @@ Para cortar, se exportará un SVG **solo con la capa CORTE**, a escala 1:1 en mm
 **Archivo:** `cad/cadcraft/excavadora_tableros.dwg`, generado con `python diseno/generar_tableros.py`.
 Tablero de **580 × 350 mm** (proporción 58:35). Solo lleva la **variante A** del brazo, y las piezas no tienen nombres, cotas ni marcas. Están colocadas sin orden para aprovechar la madera, con 5 mm al borde y 3 mm entre piezas:
 - **Tablero 1:** 27 piezas (79 % de la madera usada).
-- **Tablero 2:** 41 piezas (49 %). Le sobra sitio: aquí caben piezas de repuesto o la probeta del kerf.
+- **Tablero 2:** 41 piezas + 13 extra (53 %). Los extras son 1 repuesto de cada pieza pequeña (lado ≤ 40 mm) y la probeta.
 
-Capas: CORTE (rojo, lo que se corta), TABLERO (el borde, no se corta) y TEXTOS (el número de tablero).
+**Para el láser:** `cad/cadcraft/svg/tablero_1.svg` y `tablero_2.svg`. Están a 1:1 en mm y el documento mide lo mismo que el tablero (580 × 350 mm). Solo llevan los trazos de corte, en rojo y sin relleno: ni borde, ni textos, ni marcas. No se usa la exportación SVG de CadCraft porque guarda el tamaño en píxeles y añade un fondo blanco.
+
+**Probeta (en el tablero 2):** una placa de 64 × 40 con una esquina cortada. Con la esquina a la izquierda:
+- 5 ranuras de 10 mm de largo y **4,9 · 5,0 · 5,1 · 5,2 · 5,3** de ancho.
+- 4 agujeros de **Ø3,8 · 4,0 · 4,2 · 4,4**, para ver cuál aprieta bien la varilla de Ø4 en las ruedas y poleas.
+
+Va con un **diente** de 10 × 5,1 que se prueba en cada ranura. Con el resultado, se ajustan las ranuras y los agujeros y se regenera todo (ver «Preguntas al profe» 1 y 3).
+
+Capas del DWG: CORTE (rojo, lo que se corta), TABLERO (el borde, no se corta) y TEXTOS (el número de tablero).
 
 ## Piezas gruesas hechas con varias capas (apuntado)
 | Pieza | En el 3D | Aquí | Capas | Cómo se marcan en el plano |
