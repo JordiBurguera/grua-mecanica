@@ -21,7 +21,17 @@ Tablero de **580 × 350 mm** (proporción 58:35). Solo lleva la **variante A** d
 - **Tablero 1:** 27 piezas (79 % de la madera usada).
 - **Tablero 2:** 41 piezas + 13 extra (53 %). Los extras son 1 repuesto de cada pieza pequeña (lado ≤ 40 mm) y la probeta.
 
-**Para el láser:** `cad/cadcraft/svg/tablero_1.svg` y `tablero_2.svg`. Están a 1:1 en mm y el documento mide lo mismo que el tablero (580 × 350 mm). Solo llevan los trazos de corte, en rojo y sin relleno: ni borde, ni textos, ni marcas. No se usa la exportación SVG de CadCraft porque guarda el tamaño en píxeles y añade un fondo blanco.
+**Para el láser:** 4 SVG en `cad/cadcraft/svg/`, a 1:1 en mm, con el documento del tamaño del tablero (580 × 350 mm):
+
+| Archivo | Qué lleva | En xTool |
+|---|---|---|
+| `tablero_1_cut.svg`, `tablero_2_cut.svg` | trazos de corte (rojo) | corte |
+| `tablero_1_eng.svg`, `tablero_2_eng.svg` | números de las piezas (azul) | grabado de línea (score) |
+
+- **Números:** cada pieza lleva grabado un número (del 1 al 81, sin repetir entre tableros), dibujado con trazos y subrayado para saber hacia dónde se lee (6 y 9). Va dentro de la pieza, a 0,8 mm como mínimo de cualquier corte, y mide entre 2 y 5 mm de alto según el sitio que haya. La leyenda número → pieza está debajo de cada tablero en el DWG (capa TEXTOS) y en `cad/cadcraft/numeros_tableros.json`.
+- **Sin número (no caben):** 21, 37, 38, 39 y 81 (espaciadores Ø10) y 33, 34 y 80 (gargantas de polea Ø12).
+- **Alinear el corte y el grabado:** los dos SVG de cada tablero llevan dos marcas en L de 3 mm en esquinas opuestas (abajo a la izquierda y arriba a la derecha, en el margen de 5 mm, fuera de las piezas). Así los dos archivos ocupan el mismo recuadro: en xTool, impórtalos, alinéalos por esas esquinas (o pon los dos en la misma X/Y) y **graba antes de cortar**, para que las piezas no se muevan.
+- No se usa la exportación SVG de CadCraft porque guarda el tamaño en píxeles y añade un fondo blanco.
 
 **Probeta (en el tablero 2):** una placa de 64 × 40 con una esquina cortada. Con la esquina a la izquierda:
 - 5 ranuras de 10 mm de largo y **4,9 · 5,0 · 5,1 · 5,2 · 5,3** de ancho.
@@ -29,7 +39,7 @@ Tablero de **580 × 350 mm** (proporción 58:35). Solo lleva la **variante A** d
 
 Va con un **diente** de 10 × 5,1 que se prueba en cada ranura. Con el resultado, se ajustan las ranuras y los agujeros y se regenera todo (ver «Preguntas al profe» 1 y 3).
 
-Capas del DWG: CORTE (rojo, lo que se corta), TABLERO (el borde, no se corta) y TEXTOS (el número de tablero).
+Capas del DWG: CORTE (rojo, lo que se corta), GRABADO (azul, los números de las piezas), TABLERO (el borde, no se corta) y TEXTOS (el número de tablero y la leyenda de números).
 
 ## Piezas gruesas hechas con varias capas (apuntado)
 | Pieza | En el 3D | Aquí | Capas | Cómo se marcan en el plano |
