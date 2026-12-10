@@ -19,7 +19,7 @@ from shapely import affinity
 sys.path.insert(0, os.path.dirname(__file__))
 from geometria import *  # noqa
 
-T = 5.1                    # grosor de la chapa
+T = float(os.environ.get("GROSOR", 5.1))   # grosor de la chapa (calibrate/calibrar.py lo cambia)
 QS = 16                    # segmentos por cuarto de círculo en los contornos curvos
 CLI = "/Applications/artcraft/cadcraft-cli"
 SALIDA = os.path.join(os.path.dirname(__file__), "..", "cad", "cadcraft", "excavadora_despiece.dwg")
@@ -262,7 +262,8 @@ HW = CAZO_ANCHO / 2                 # 30: ancho exterior del cazo como en el 3D
 HI = HW - T                         # 24,9: la trasera y el suelo van entre los laterales
 TRAS_TABS = ((24.0, 34.0), (42.0, 50.0))
 SUELO_TABS = ((8.0, 16.0), (22.0, 30.0))
-OREJA_Y = (18.0, 18.0 + T)          # por fuera de las placas del brazo (17,6)
+OREJA_Y0 = max(18.0, BR_Y[1] + 0.4)
+OREJA_Y = (OREJA_Y0, OREJA_Y0 + T)  # por fuera de las placas del brazo
 OREJA_TAB = (24.0, 30.0)
 OREJETA_TAB = (13.5, 20.5)
 e1_fin = CS + CH                    # 57

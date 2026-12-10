@@ -32,6 +32,7 @@ SEP_TABLEROS = 60.0          # distancia entre tableros en el dibujo
 SALIDA = os.path.join(os.path.dirname(__file__), "..", "cad", "cadcraft", "excavadora_tableros.dwg")
 DIR_SVG = os.path.join(os.path.dirname(__file__), "..", "cad", "cadcraft", "svg")
 REPUESTO_MAX = 40.0          # piezas con el lado largo hasta 40 mm llevan una copia de repuesto
+RESERVA = None               # (ancho, alto) ya cortado en la esquina inferior izquierda del tablero 1
 
 # probeta: ranuras de 10 de largo con estos anchos (de izquierda a derecha, la esquina cortada a la izquierda)
 PROBETA_RANURAS = (4.9, 5.0, 5.1, 5.2, 5.3)
@@ -204,6 +205,8 @@ def colocar(lista):
     tableros = []
     while pendientes:
         t = Tablero(util_w, util_h)
+        if RESERVA and not tableros:
+            t.ocupar(0, 0, RESERVA[0] + HUECO, RESERVA[1] + HUECO)
         while True:
             mejor = None
             for p in pendientes:
