@@ -51,7 +51,7 @@ Detalle completo en `cad/cadcraft/DESPIECE.md`.
 - Todo sale de una sola chapa; lo más grueso se hace con capas pegadas. Uniones con dientes encajados.
 - **Si el 3D y la lista de corte de `05_montaje.md` no coinciden, manda el 3D.** Agujeros con los diámetros del modelo.
 - El grosor es `T` en `generar_despiece.py` (5.1 por defecto, o la variable de entorno `GROSOR`). `generar_tableros.py` lo importa.
-- **Calibración:** `python3 calibrate/calibrar.py` genera un palo y 17 ranuras numeradas (5,0–6,6) en una esquina del tablero. Con la ranura que mejor encaja, `python3 calibrate/calibrar.py N` genera los tableros en `calibrate/salida/`, dejando libre esa esquina para cortar sin volver a marcar la madera. Usa `calibrate/.venv` (con shapely).
+- **Calibración:** `python3 calibrate/calibrar.py` genera un palo y 52 ranuras numeradas (4,65–6,40 de 0,05 en 0,05, y de 0,01 en 0,01 entre 5,10 y 5,30) arriba a la derecha de la madera del tablero 2. Con la ranura que mejor encaja, `python3 calibrate/calibrar.py N` genera los tableros en `calibrate/salida/`; el tablero 2 deja libre esa esquina para cortarlo sin volver a marcar. Usa `calibrate/.venv` (con shapely).
 - Tableros de 580 × 350 mm, solo con la variante A del brazo. SVG a 1:1 en mm: `_cut` (rojo, corte) y `_eng` (azul, grabado de línea). Los escribe `escribir_svg()`, no CadCraft, porque su exportación sale en píxeles y con fondo blanco.
 - Capas del despiece: CORTE (lo único que va al láser), MARCAS, TEXTOS, COTAS. De los tableros: CORTE, GRABADO, TABLERO, TEXTOS.
 

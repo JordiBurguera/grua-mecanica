@@ -32,7 +32,7 @@ SEP_TABLEROS = 60.0          # distancia entre tableros en el dibujo
 SALIDA = os.path.join(os.path.dirname(__file__), "..", "cad", "cadcraft", "excavadora_tableros.dwg")
 DIR_SVG = os.path.join(os.path.dirname(__file__), "..", "cad", "cadcraft", "svg")
 REPUESTO_MAX = 40.0          # piezas con el lado largo hasta 40 mm llevan una copia de repuesto
-RESERVA = None               # (ancho, alto) ya cortado en la esquina inferior izquierda del tablero 1
+RESERVA = None               # (ancho, alto) a dejar libre en la esquina superior derecha del tablero 2
 
 # probeta: ranuras de 10 de largo con estos anchos (de izquierda a derecha, la esquina cortada a la izquierda)
 PROBETA_RANURAS = (4.9, 5.0, 5.1, 5.2, 5.3)
@@ -198,21 +198,49 @@ def rellenar(t, extras):
     return sobran
 
 
+# en qué orden se prefieren las piezas; si el primero necesita más de 2 tableros, se prueban los demás
+CRITERIOS = (
+    lambda p, b: b[0],                                   # la que mejor encaja
+    lambda p, b: -p.forma.area,                          # la de más área
+    lambda p, b: -max(_lados(p)),                        # la más larga
+    lambda p, b: -min(_lados(p)),                        # la más ancha
+    lambda p, b: -sum(_lados(p)),                        # la de más perímetro
+)
+
+
+def _lados(p):
+    x0, y0, x1, y1 = p.forma.bounds
+    return x1 - x0, y1 - y0
+
+
 def colocar(lista):
-    """Llena los tableros uno a uno: en cada tablero entra la pieza que mejor encaja, la que sea."""
+    """Coloca las piezas en los menos tableros posibles."""
+    mejor = None
+    for criterio in CRITERIOS:
+        t = _colocar(lista, criterio)
+        if mejor is None or len(t) < len(mejor):
+            mejor = t
+        if len(mejor) <= 2:
+            break
+    return mejor
+
+
+def _colocar(lista, criterio):
+    """Llena los tableros uno a uno: en cada tablero entra la pieza que prefiera el criterio."""
     util_w, util_h = ANCHO - 2 * MARGEN + HUECO, ALTO - 2 * MARGEN + HUECO
     pendientes = sorted(lista, key=lambda p: -p.forma.area)
     tableros = []
     while pendientes:
         t = Tablero(util_w, util_h)
-        if RESERVA and not tableros:
-            t.ocupar(0, 0, RESERVA[0] + HUECO, RESERVA[1] + HUECO)
+        if RESERVA and len(tableros) == 1:
+            w, h = RESERVA[0] + 2 * HUECO, RESERVA[1] + 2 * HUECO
+            t.ocupar(util_w - w, util_h - h, w, h)
         while True:
             mejor = None
             for p in pendientes:
                 x0, y0, x1, y1 = p.forma.bounds
                 b = t.buscar(x1 - x0 + HUECO, y1 - y0 + HUECO)
-                if b and (mejor is None or b[0] < mejor[1][0]):
+                if b and (mejor is None or criterio(p, b) < criterio(*mejor)):
                     mejor = (p, b)
             if not mejor:
                 break
