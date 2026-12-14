@@ -66,29 +66,19 @@ class Pieza:
 
 # ---------------------------------------------------------------- 1. CHASIS (2 capas = 10,2 mm; el 3D tiene 9)
 SOP_Y = (66.8, 66.8 + 2 * T)       # soportes de eje: 2 capas, a 3 mm del borde del chasis
-HG_Y = ((33.0, 33.0 + T), (17.0 - T, 17.0))   # horquillas de la jeringa de giro: mismo hueco de 16 mm
-gx = GIRO_RAIZ[0]
 
 def chasis(capa):
     f = rect(-CH_L / 2, -CH_W / 2, CH_L / 2, CH_W / 2)
     for x in (EJE_X, -EJE_X):
         for s in (1, -1):
             f = f.difference(rect(x - 5, s * SOP_Y[0], x + 5, s * SOP_Y[1]))
-    for y0, y1 in HG_Y:
-        f = f.difference(rect(gx - 3, y0, gx + 3, y1))
-    return Pieza(f"CHASIS capa {capa}", f, [(0, 0, 6.5)],
+    return Pieza(f"CHASIS capa {capa}", f, [(0, 0, 6.5), (GIRO_RAIZ[0], GIRO_RAIZ[1], 3.2)],
                  nota=f"capa {capa} de 2 del CHASIS (pegar las 2 con las ranuras alineadas)")
 
 def soporte(letra, capa):
     f = union(rect(-12, 0, 12, 20), rect(-5, 20, 5, 20 + 2 * T))
     return Pieza(f"SOPORTE EJE {letra} capa {capa}", f, [(0, 10, 4.4)],
                  nota=f"capa {capa} de 2 del soporte {letra} (el diente entra en el chasis)")
-
-def horquilla_giro(n):
-    f = union(rect(-5, 0, 5, 15), rect(-3, 15, 3, 15 + 2 * T))
-    return Pieza(f"HORQUILLA GIRO {n}", f, [(0, 6, 3.2)],
-                 nota="bajo el chasis; boquilla de la jeringa de giro (5 ml)")
-
 
 # ---------------------------------------------------------------- 2. RUEDAS (3 capas = 15,3 mm) Y POLEAS
 N_TACOS, R_BASE, R_TACO = 14, 27.6, 30.0
@@ -130,11 +120,11 @@ TAB_XW = ((-15, -5), (5, 15))       # dientes de las paredes X del contrapeso (e
 TAB_YW = (-55, -45)                 # diente de las paredes Y del contrapeso (en x)
 BASE_TABS = ((-10, 0), (20, 30))    # dientes de las mejillas de la base de la pluma (en x)
 BASE_Y = (12.5, 12.5 + T)           # mejillas por fuera de la pluma (24 de ancho) con 0,5 de holgura
-HP_Y = (8.0, 8.0 + T)               # horquillas de la jeringa de la pluma: hueco de 16 mm
-HP_TABS = ((54, 62), (65, 72))
+HP_Y = (OREJ_Y0, OREJ_Y0 + T)       # horquillas de la jeringa de la pluma, detrás
+HP_TABS = ((-66, -58), (-48, -40))
 
 def torreta(capa):
-    f = disco((0, 0), TOR_R).difference(rect(74, -8, 81, 8))   # muesca para la jeringa de la pluma
+    f = disco((0, 0), TOR_R)
     if capa == 2:
         c = CONTRA
         for s in (1, -1):
@@ -150,8 +140,9 @@ def torreta(capa):
     return Pieza(f"TORRETA capa {capa}", f, [(0, 0, 6)], texto_ancho="Ø160", nota=f"capa {capa} de 2 de la TORRETA ({txt})")
 
 def manivela():
-    return Pieza("MANIVELA GIRO", ranura((0, 0), (0, MANIVELA_R), 12), [(0, 0, 6), (0, MANIVELA_R, 3.2)],
-                 nota="bajo el chasis, en el M6 del giro")
+    f = union(ranura((0, 0), MANIVELA_CODO, MANIVELA_ANCHO), ranura(MANIVELA_CODO, (0, MANIVELA_R), MANIVELA_ANCHO))
+    return Pieza("MANIVELA GIRO", f, [(0, 0, 6), (0, MANIVELA_R, 3.2)],
+                 nota="bajo el chasis, en el M6 del giro; va entre las 2 mejillas de la punta")
 
 def mejilla_base(n):
     f = union(rect(-15, 0, 35, 16), *[rect(a, -T, b, 0) for a, b in BASE_TABS])
@@ -159,10 +150,11 @@ def mejilla_base(n):
                  nota="las 2 mejillas forman la horquilla del pie de la pluma (sustituyen al listón)")
 
 def horquilla_pluma(n):
-    zr = R0[1] - TOR_TOP          # -6: altura de la raíz respecto a la cara de arriba de la torreta
-    f = union(rect(50, 0, 96, 8), rect(81, -(2 * T + 2), 96, 0), *[rect(a, -T, b, 0) for a, b in HP_TABS])
+    zr = R0[1] - TOR_TOP          # altura de la raíz respecto a la cara de arriba de la torreta
+    f = union(Polygon([(HPLUMA_X[0], 0), (HPLUMA_X[1], 0), (R0[0] + 7, zr), (R0[0] + 5, zr + 6),
+                       (R0[0] - 5, zr + 6), (R0[0] - 6, zr)]), *[rect(a, -T, b, 0.01) for a, b in HP_TABS])
     return Pieza(f"HORQUILLA PLUMA {n}", f, [(R0[0], zr, 3.2)],
-                 nota="boquilla de la jeringa de la pluma (5 ml), delante de la torreta")
+                 nota="detrás: atraviesa el fondo del contrapeso; raíz de la jeringa de la pluma")
 
 def contrapeso():
     c, h = CONTRA, CONTRA["h"]
@@ -172,6 +164,7 @@ def contrapeso():
         for y0, y1 in TAB_XW:
             base = base.difference(rect(c["x0"], y0, c["x0"] + T, y1)).difference(rect(c["x1"] - T, y0, c["x1"], y1))
         base = base.difference(rect(TAB_YW[0], s * (c["y1"] - T), TAB_YW[1], s * c["y1"]))
+        base = base.difference(rect(HPLUMA_X[0], s * HP_Y[0], HPLUMA_X[1], s * HP_Y[1]))
     # pared X (perpendicular a x): coordenadas (y, z)
     px = rect(c["y0"], T, c["y1"], h)
     for y0, y1 in ((c["y0"], c["y0"] + T), (c["y1"] - T, c["y1"])):
@@ -193,8 +186,7 @@ def contrapeso():
 PL_L, PL_W = PLUMA_L, PLUMA_ANCHO
 TIRA_S = (22.0, 238.0)
 TABS_ARRIBA = (49, 103, 157, 211)
-TABS_ABAJO = (40, 72, 170, 215)          # libres de las orejetas (s = 100 y 130)
-OREJ_PLUMA, OREJ_CODO = 100.0, 130.0      # posiciones de las orejetas (del 3D)
+TABS_ABAJO = (40, 72, 170, 215)          # libres de las orejetas del codo
 
 def lateral_pluma(n):
     f = ranura((0, 0), (PL_L, 0), PL_W)
@@ -206,7 +198,8 @@ def lateral_pluma(n):
         f = f.difference(rect(c - 10, h - T, c + 10, h + 1))
     for c in TABS_ABAJO:
         f = f.difference(rect(c - 10, -h - 1, c + 10, -h + T))
-    ag = [(0, 0, 4.4), (PL_L, 0, 4.4), (OREJ_PLUMA, -6, 3.2), (OREJ_CODO, -6, 3.2)]
+    ag = ([(0, 0, 4.4), (PL_L, 0, 4.4), (PIE_S + OREJETA_PLUMA_TORN[0], OREJETA_PLUMA_TORN[1], 3.2)]
+          + [(CODO_S + s, n_, 3.2) for s, n_ in OREJETA_CODO_TORN])
     return Pieza(f"PLUMA lateral {n}", f, ag, cotas_extra=[((0, 0), (PL_L, 0), "a", 22)],
                  nota="lateral 1:1 del 3D con el pie a R7; el pasador Ø4 del pie y del codo pasan por aquí")
 
@@ -215,29 +208,32 @@ def tira_pluma(cual):
     w = PL_W * 0 + (24 - 2 * T) / 2       # media anchura interior (13,8 / 2)
     f = rect(TIRA_S[0], -w, TIRA_S[1], w)
     f = union(f, *[rect(c - 10, -12, c + 10, 12) for c in tabs])
+    if cual == "tapa":
+        f = f.difference(rect(PIE_S - 8, -T / 2, PIE_S + 8, T / 2))    # la atraviesa la orejeta de la jeringa
     return Pieza(f"PLUMA {cual}", f, nota="cierra el cajón entre los 2 laterales; los dientes entran en sus muescas")
 
-def orejeta_pluma(tipo, n):
-    s, fin, ancho = (OREJ_PLUMA, -18.0, 10.0) if tipo == "jeringa" else (OREJ_CODO, -20.0, 12.0)
-    f = ranura((s, -6), (s, fin), ancho)
-    ag = [(s, -6, 3.2), (s, fin, 3.2)]
-    nom = "OREJETA JERINGA PLUMA" if tipo == "jeringa" else "OREJETA CODO"
-    txt = "émbolo de la jeringa de la pluma" if tipo == "jeringa" else "boquilla de la jeringa del codo"
-    return Pieza(f"{nom} {n}", f, ag, nota=f"por fuera del lateral, con un M3 que pasa la pluma; {txt}")
+def orejeta_codo(n):
+    f = Polygon([(CODO_S + s, v) for s, v in OREJETA_CODO_L])
+    ag = [(CODO_S + s, v, 3.2) for s, v in OREJETA_CODO_TORN] + [(CODO_S, -CODO_N, 3.2)]
+    return Pieza(f"OREJETA CODO {n}", f, ag,
+                 nota="por fuera del lateral, con 2 M3 que pasan la pluma y 2 mm de arandelas; raíz de la jeringa del codo")
 
+def orejeta_jeringa_pluma():
+    f = Polygon([(PIE_S + s, v) for s, v in OREJETA_PLUMA_L])
+    ag = [(PIE_S + OREJETA_PLUMA_TORN[0], OREJETA_PLUMA_TORN[1], 3.2), (PIE_S, PIE_N, 3.2)]
+    return Pieza("OREJETA JERINGA PLUMA", f, ag,
+                 nota="en el centro: atraviesa la tapa y la sujeta un M3; punta de la jeringa de la pluma")
 
 # ---------------------------------------------------------------- 5. BRAZO (2 placas), en 2 variantes
 # Coordenadas propias: s desde el codo E hacia la muñeca W, n = a_up.
 BR_L, BR_W = BRAZO_L, BRAZO_ANCHO
-T1_L = (40.0, -8.0)
-R2_L = (160.0, 14.0)
-CENTRO_L = (230.0, 0.0)
+T1_L, R2_L, CENTRO_L = BRAZO_T1, BRAZO_R2, BRAZO_CENTRO
 TRAVESANOS = ((95.0, 115.0), (200.0, 220.0))
 TRAV_N = (-8.0, -8.0 + T)
 BR_Y = (BRAZO_Y_IN, BRAZO_Y_IN + T)
 
 def placa_brazo(n, variante):
-    f = union(ranura((0, 0), (BR_L, 0), BR_W), ranura((160, 0), R2_L, 10), ranura((40, 0), T1_L, 10))
+    f = union(ranura((0, 0), (BR_L, 0), BR_W), ranura((R2_L[0], 0), R2_L, 10), ranura((T1_L[0], 0), T1_L, 10))
     if variante == "A":
         for s0, s1 in TRAVESANOS:
             f = f.difference(rect(s0 + 5, TRAV_N[0], s1 - 5, TRAV_N[1]))
@@ -252,7 +248,7 @@ def travesano(n):
 
 def anillo_espaciador(n):
     return Pieza(f"ESPACIADOR {n}", disco((0, 0), 5), [(0, 0, 3.2)], circulo=5,
-                 nota="variante A: en los M3 de las jeringas, a cada lado del ojal")
+                 nota="variante A: apilados en el M3 del centro del brazo (más arandelas)")
 
 
 # ---------------------------------------------------------------- 6. CAZO (5 placas + orejas)
@@ -260,7 +256,7 @@ def anillo_espaciador(n):
 CS, CH, CD = CAZO_S, CAZO_H, CAZO_D
 HW = CAZO_ANCHO / 2                 # 30: ancho exterior del cazo como en el 3D
 HI = HW - T                         # 24,9: la trasera y el suelo van entre los laterales
-TRAS_TABS = ((24.0, 34.0), (42.0, 50.0))
+TRAS_TABS = ((32.0, 40.0), (46.0, 54.0))
 SUELO_TABS = ((8.0, 16.0), (22.0, 30.0))
 OREJA_Y0 = max(18.0, BR_Y[1] + 0.4)
 OREJA_Y = (OREJA_Y0, OREJA_Y0 + T)  # por fuera de las placas del brazo
@@ -275,9 +271,9 @@ def cazo_trasera():
         f = f.difference(rect(e1_fin - T, dedos[k], e1_fin + 1, dedos[k + 1]))
     f = union(f, *[rect(a, -HW, b, HW) for a, b in TRAS_TABS])
     for s in (1, -1):
-        f = f.difference(rect(OREJA_TAB[0], s * OREJA_Y[0], OREJA_TAB[1], s * OREJA_Y[1]))
+        f = f.difference(rect(OREJA_TAB[0], s * OREJA_Y[0], OREJA_TAB[1], s * (HI + 1)))   # muesca abierta
     f = f.difference(rect(OREJETA_TAB[0], -T / 2, OREJETA_TAB[1], T / 2))
-    return Pieza("CAZO trasera", f, nota="ranuras para las 2 orejas y la orejeta; dedos con el suelo")
+    return Pieza("CAZO trasera", f, nota="muescas para las 2 orejas, ranura de la orejeta; dedos con el suelo")
 
 def cazo_suelo():
     f = rect(0, -HI, CD, HI)
@@ -304,14 +300,35 @@ def cazo_oreja(n):
     return Pieza(f"CAZO oreja {n}", f, [(0, 0, 4.4)], nota="pasador de la muñeca; por fuera de las placas del brazo")
 
 def cazo_orejeta():
-    f = union(Polygon([(-5, -31), (5, -31), (22, -1), (22, 0), (12, 0), (-5, -20)]),
+    f = union(Polygon([(-5, -33), (5, -33), (22, -1), (22, 0), (12, 0), (-5, -22)]),
               rect(OREJETA_TAB[0], 0, OREJETA_TAB[1], T))
-    return Pieza("CAZO orejeta", f, [(0, -25, 3.2)], nota="émbolo de la jeringa del cazo; en el centro, entre las placas del brazo")
+    return Pieza("CAZO orejeta", f, [(*CAZO_T2_L, 3.2)],
+                 nota="punta de la jeringa del cazo; en el centro, entre sus 2 mejillas")
+
+
+# ---------------------------------------------------------------- 6b. MEJILLAS DE LAS 4 JERINGAS DE 10 ml
+def mejilla_jeringa_base(nombre, n):
+    A = ANC
+    f = rect(A["base_s0"], -A["base_h"], A["base_s1"], A["base_h"])
+    q = ((A["aleta_d"] / 2) ** 2 - ANC_BASE_P[0] ** 2) ** 0.5 + 0.2
+    f = f.difference(rect(A["s_aleta"] - 0.2, -q, A["s_aleta"] + A["aleta_e"] + 0.2, q))
+    for s in (15, 55):                                  # muescas para las bridas que abrazan el cuerpo
+        for sg in (1, -1):
+            f = f.difference(rect(s - 2, sg * (A["base_h"] - 1.5), s + 2, sg * (A["base_h"] + 1)))
+    return Pieza(f"MEJILLA BASE {nombre} {n}", f, [(0, 0, 3.2)],
+                 nota="atrapa la aleta de la jeringa de 10 ml; MEDIR la jeringa antes de cortar")
+
+def mejilla_jeringa_punta(nombre, n):
+    A = ANC
+    f = rect(-A["punta_atras"], -A["punta_h"], A["punta_delante"], A["punta_h"])
+    q = ((A["disco_d"] / 2) ** 2 - ANC_PUNTA_P[0] ** 2) ** 0.5 + 0.2
+    f = f.difference(rect(-A["disco_punta"] - A["disco_e"] - 0.2, -q, -A["disco_punta"] + 0.2, q))
+    return Pieza(f"MEJILLA PUNTA {nombre} {n}", f, [(0, 0, 3.2)],
+                 nota="atrapa el disco del émbolo de la jeringa de 10 ml; MEDIR la jeringa antes de cortar")
 
 
 # ---------------------------------------------------------------- 7. PANEL DE MANDO (soporte de las 4 maestras)
-MAESTRAS = [("CODO 60 ml", 30.0, SYR["60ml"]["d_ext"]), ("CAZO 20 ml", 80.0, SYR["20ml"]["d_ext"]),
-            ("GIRO 20 ml", 125.0, SYR["20ml"]["d_ext"]), ("PLUMA 20 ml", 170.0, SYR["20ml"]["d_ext"])]
+MAESTRAS = [(f"{n} 20 ml", x, SYR["20ml"]["d_ext"]) for n, x in (("CODO", 30.0), ("CAZO", 80.0), ("GIRO", 125.0), ("PLUMA", 170.0))]
 PANEL_L, PANEL_H, PANEL_Z = 200.0, 45.0, 30.0
 PANEL_TABS = ((20, 40), (90, 110), (160, 180))
 PANEL_Y = {"tope": (10.0, 10.0 + T), "apoyo": (60.0, 60.0 + T)}
@@ -338,20 +355,22 @@ def grupos():
     g = []
     g.append(("CHASIS", [chasis(1), chasis(2)]
               + [soporte(l, c) for l in "ABCD" for c in (1, 2)]
-              + [horquilla_giro(1), horquilla_giro(2), manivela()]))
+              + [manivela()]))
     g.append(("RUEDAS Y POLEAS", [rueda(l, c) for l in "ABCD" for c in (1, 2, 3)]
               + [polea(l, c) for l in "CD" for c in (1, 2, 3)]))
     g.append(("TORRETA", [torreta(1), torreta(2), mejilla_base(1), mejilla_base(2),
                           horquilla_pluma(1), horquilla_pluma(2)] + contrapeso()))
     g.append(("PLUMA", [lateral_pluma(1), lateral_pluma(2), tira_pluma("tapa"), tira_pluma("fondo"),
-                        orejeta_pluma("codo", 1), orejeta_pluma("codo", 2),
-                        orejeta_pluma("jeringa", 1), orejeta_pluma("jeringa", 2)]))
+                        orejeta_codo(1), orejeta_codo(2), orejeta_jeringa_pluma()]))
     g.append(("BRAZO · VARIANTE A (con travesaños y espaciadores de madera)",
               [placa_brazo(1, "A"), placa_brazo(2, "A"), travesano(1), travesano(2)]
-              + [anillo_espaciador(i) for i in range(1, 5)]))
+              + [anillo_espaciador(i) for i in range(1, 6)]))
     g.append(("BRAZO · VARIANTE B (sin espaciadores de madera)", [placa_brazo(1, "B"), placa_brazo(2, "B")]))
     g.append(("CAZO", [cazo_trasera(), cazo_suelo(), cazo_lateral(1), cazo_lateral(2),
                        cazo_oreja(1), cazo_oreja(2), cazo_orejeta()]))
+    g.append(("JERINGAS DE 10 ml (mejillas)",
+              [f(j, i) for j in ("CODO", "CAZO", "GIRO", "PLUMA")
+               for f in (mejilla_jeringa_base, mejilla_jeringa_punta) for i in (1, 2)]))
     g.append(("PANEL DE MANDO (maestras)", [panel_base(), panel_placa("tope"), panel_placa("apoyo")]))
     return g
 

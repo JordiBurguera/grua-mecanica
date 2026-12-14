@@ -2,11 +2,12 @@
 
 Coge las mismas piezas que generar_despiece.py (solo la variante A del brazo), sin nombres,
 cotas ni marcas: solo los trazos de corte. Las coloca sin orden, para que quepan las máximas
-en cada tablero (rectángulos con giro de 90°, algoritmo MaxRects), y dibuja un rectángulo por
+en cada tablero (siluetas reales sobre una rejilla, con giros de 90°), y dibuja un rectángulo por
 tablero en la capa TABLERO para ver el borde (no se corta).
 
-El tablero 2 (el último) se rellena después con REPUESTOS (una copia de cada pieza pequeña)
-y con la PROBETA para medir el kerf y el ajuste de los agujeros, sin tocar lo ya colocado.
+Con las piezas va la PROBETA para medir el kerf y el ajuste de los agujeros. El tablero 2 (el último)
+se rellena después con REPUESTOS (una copia de cada pieza pequeña) sin tocar lo ya colocado; lo que
+no cabe va a los huecos del otro.
 
 Cada pieza lleva un NÚMERO para grabar (capa GRABADO), dibujado con trazos de línea (sin fuente)
 y subrayado para saber hacia dónde se lee (el 6 y el 9). Debajo de cada tablero, en la capa TEXTOS,
@@ -18,8 +19,11 @@ Salida: cad/cadcraft/excavadora_tableros.dwg y, por tablero, dos SVG 1:1 en mm d
         Los dos llevan las mismas marcas de registro en dos esquinas, para alinearlos en xTool.
 """
 import json, os, subprocess, sys
+from math import ceil
+import numpy as np
+import shapely
 from shapely import affinity
-from shapely.geometry import box, Point
+from shapely.geometry import box, Point, Polygon
 from shapely.ops import polylabel
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -145,67 +149,104 @@ def sitio_numero(f, agujeros, texto):
     return None
 
 
-# ---------------------------------------------------------------- MaxRects (mejor ajuste de lado corto)
+# ---------------------------------------------------------------- colocación por siluetas (rejilla de RES mm)
+RES = 0.5                    # paso de la rejilla
+BORDE = RES * 0.75           # medio paso en diagonal: así la separación real nunca baja de HUECO
+ANGULOS = (0, 90, 180, 270)
+_SILUETAS = {}
+
+
+def girar(forma, angulo):
+    """La forma girada y con la esquina inferior izquierda de su caja en (0, 0)."""
+    f = affinity.rotate(forma, angulo, origin=(0, 0))
+    x0, y0, _, _ = f.bounds
+    return affinity.translate(f, -x0, -y0)
+
+
+def rasterizar(f, x0, y0, nx, ny):
+    """Celdas (centros en x0 + i·RES, y0 + j·RES) que caen dentro de f."""
+    xs, ys = np.meshgrid(x0 + np.arange(nx) * RES, y0 + np.arange(ny) * RES)
+    return shapely.intersects_xy(f, xs, ys)
+
+
+def silueta(p, angulo):
+    """Máscara de la pieza, engordada BORDE, y cuántas celdas sobresale por abajo/izquierda."""
+    clave = (p.forma.wkb, angulo)
+    if clave not in _SILUETAS:
+        f = Polygon(girar(p.forma, angulo).exterior).buffer(BORDE)
+        m = ceil(BORDE / RES)
+        _, _, x1, y1 = f.bounds
+        _SILUETAS[clave] = rasterizar(f, -m * RES, -m * RES, int(x1 / RES) + m + 2, int(y1 / RES) + m + 2), m
+    return _SILUETAS[clave]
+
+
 class Tablero:
-    def __init__(self, w, h):
-        self.libres = [(0.0, 0.0, w, h)]
-        self.colocadas = []          # (pieza, x, y, girada)
+    M = 16                                       # celdas de colchón alrededor de la zona útil
 
-    def buscar(self, w, h):
+    def __init__(self):
+        self.ancho, self.alto = ANCHO - 2 * MARGEN, ALTO - 2 * MARGEN
+        self.ocupado = np.zeros((int(self.alto / RES) + 2 * self.M, int(self.ancho / RES) + 2 * self.M))
+        self.colocadas = []                      # (pieza, x, y, ángulo)
+        self._fft = None
+
+    def marcar(self, forma):
+        """Ocupa la forma (coordenadas de la zona útil) y HUECO alrededor."""
+        f = forma.buffer(HUECO + BORDE)
+        x0, y0, x1, y1 = f.bounds
+        i0, j0 = max(0, int(x0 / RES) + self.M - 1), max(0, int(y0 / RES) + self.M - 1)
+        i1 = min(self.ocupado.shape[1], int(x1 / RES) + self.M + 2)
+        j1 = min(self.ocupado.shape[0], int(y1 / RES) + self.M + 2)
+        dentro = rasterizar(f, (i0 - self.M) * RES, (j0 - self.M) * RES, i1 - i0, j1 - j0)
+        self.ocupado[j0:j1, i0:i1][dentro] = 1
+        self._fft = None
+
+    def buscar(self, p):
+        """(x, y, ángulo) más a la izquierda y abajo donde la pieza cabe, o None."""
+        forma_fft = [_rapido(n) for n in self.ocupado.shape]
+        if self._fft is None:
+            self._fft = np.fft.rfft2(self.ocupado, forma_fft)
         mejor = None
-        for fx, fy, fw, fh in self.libres:
-            for ww, hh, giro in ((w, h, False), (h, w, True)):
-                if ww <= fw + 1e-9 and hh <= fh + 1e-9:
-                    corto, largo = min(fw - ww, fh - hh), max(fw - ww, fh - hh)
-                    clave = (corto, largo)
-                    if mejor is None or clave < mejor[0]:
-                        mejor = (clave, fx, fy, ww, hh, giro)
-        return mejor
-
-    def ocupar(self, x, y, w, h):
-        nuevos = []
-        for fx, fy, fw, fh in self.libres:
-            if x >= fx + fw or x + w <= fx or y >= fy + fh or y + h <= fy:
-                nuevos.append((fx, fy, fw, fh))
+        for angulo in ANGULOS:
+            _, _, w, h = girar(p.forma, angulo).bounds
+            nx, ny = int((self.ancho - w) / RES + 1e-6) + 1, int((self.alto - h) / RES + 1e-6) + 1
+            if nx <= 0 or ny <= 0:
                 continue
-            if x > fx:
-                nuevos.append((fx, fy, x - fx, fh))
-            if x + w < fx + fw:
-                nuevos.append((x + w, fy, fx + fw - x - w, fh))
-            if y > fy:
-                nuevos.append((fx, fy, fw, y - fy))
-            if y + h < fy + fh:
-                nuevos.append((fx, y + h, fw, fy + fh - y - h))
-        # quitar los contenidos en otros
-        self.libres = [a for i, a in enumerate(nuevos)
-                       if not any(i != j and a[0] >= b[0] and a[1] >= b[1] and a[0] + a[2] <= b[0] + b[2]
-                                  and a[1] + a[3] <= b[1] + b[3] and (a != b or i > j)
-                                  for j, b in enumerate(nuevos))]
+            mascara, m = silueta(p, angulo)
+            solape = np.fft.irfft2(self._fft * np.conj(np.fft.rfft2(mascara, forma_fft)), forma_fft)
+            d = self.M - m                        # índice de la máscara cuando la pieza está en x = 0
+            libres = np.argwhere(solape[d:d + ny, d:d + nx].T < 0.5)
+            if len(libres):
+                i, j = libres[0]
+                clave = (i * RES + w, j * RES + h)     # la que menos avanza hacia la derecha
+                if mejor is None or clave < mejor[0]:
+                    mejor = (clave, float(i * RES), float(j * RES), angulo)
+        return mejor[1:] if mejor else None
+
+    def poner(self, p):
+        sitio = self.buscar(p)
+        if not sitio:
+            return False
+        x, y, angulo = sitio
+        self.marcar(affinity.translate(girar(p.forma, angulo), x, y))
+        self.colocadas.append((p, x, y, angulo))
+        return True
+
+
+def _rapido(n):
+    """Primer tamaño >= n cuya FFT es rápida (solo factores 2, 3 y 5)."""
+    while True:
+        m = n
+        for k in (2, 3, 5):
+            while m % k == 0:
+                m //= k
+        if m == 1:
+            return n
+        n += 1
 
 
 def rellenar(t, extras):
     """Mete en el tablero t todas las piezas extra que quepan; devuelve las que no."""
-    sobran = []
-    for p in sorted(extras, key=lambda p: -p.forma.area):
-        x0, y0, x1, y1 = p.forma.bounds
-        b = t.buscar(x1 - x0 + HUECO, y1 - y0 + HUECO)
-        if not b:
-            sobran.append(p)
-            continue
-        _, x, y, w, h, giro = b
-        t.ocupar(x, y, w, h)
-        t.colocadas.append((p, x, y, giro))
-    return sobran
-
-
-# en qué orden se prefieren las piezas; si el primero necesita más de 2 tableros, se prueban los demás
-CRITERIOS = (
-    lambda p, b: b[0],                                   # la que mejor encaja
-    lambda p, b: -p.forma.area,                          # la de más área
-    lambda p, b: -max(_lados(p)),                        # la más larga
-    lambda p, b: -min(_lados(p)),                        # la más ancha
-    lambda p, b: -sum(_lados(p)),                        # la de más perímetro
-)
+    return [p for p in sorted(extras, key=lambda p: -p.forma.area) if not t.poner(p)]
 
 
 def _lados(p):
@@ -213,11 +254,19 @@ def _lados(p):
     return x1 - x0, y1 - y0
 
 
+# órdenes en que se meten las piezas; si con el primero hacen falta más de 2 tableros, se prueban los demás
+ORDENES = (
+    lambda p: -_lados(p)[0] * _lados(p)[1],              # las de caja más grande primero
+    lambda p: -p.forma.area,                             # las de más área
+    lambda p: (-max(_lados(p)), -p.forma.area),          # las más largas
+)
+
+
 def colocar(lista):
     """Coloca las piezas en los menos tableros posibles."""
     mejor = None
-    for criterio in CRITERIOS:
-        t = _colocar(lista, criterio)
+    for orden in ORDENES:
+        t = _colocar(sorted(lista, key=orden))
         if mejor is None or len(t) < len(mejor):
             mejor = t
         if len(mejor) <= 2:
@@ -225,41 +274,34 @@ def colocar(lista):
     return mejor
 
 
-def _colocar(lista, criterio):
-    """Llena los tableros uno a uno: en cada tablero entra la pieza que prefiera el criterio."""
-    util_w, util_h = ANCHO - 2 * MARGEN + HUECO, ALTO - 2 * MARGEN + HUECO
-    pendientes = sorted(lista, key=lambda p: -p.forma.area)
+def _colocar(ordenadas):
+    """Cada pieza va al primer tablero donde quepa."""
     tableros = []
-    while pendientes:
-        t = Tablero(util_w, util_h)
+
+    def nuevo():
+        t = Tablero()
         if RESERVA and len(tableros) == 1:
-            w, h = RESERVA[0] + 2 * HUECO, RESERVA[1] + 2 * HUECO
-            t.ocupar(util_w - w, util_h - h, w, h)
-        while True:
-            mejor = None
-            for p in pendientes:
-                x0, y0, x1, y1 = p.forma.bounds
-                b = t.buscar(x1 - x0 + HUECO, y1 - y0 + HUECO)
-                if b and (mejor is None or criterio(p, b) < criterio(*mejor)):
-                    mejor = (p, b)
-            if not mejor:
-                break
-            p, (_, x, y, w, h, giro) = mejor
-            t.ocupar(x, y, w, h)
-            t.colocadas.append((p, x, y, giro))
-            pendientes.remove(p)
-        if not t.colocadas:
-            sys.exit(f"Hay piezas que no caben en un tablero de {ANCHO:g} x {ALTO:g}")
+            w, h = RESERVA
+            t.marcar(box(t.ancho - w, t.alto - h, t.ancho, t.alto))
         tableros.append(t)
-    return tableros
+        return t
+
+    nuevo()
+    nuevo()
+    for p in ordenadas:
+        if not any(t.poner(p) for t in tableros) and not nuevo().poner(p):
+            sys.exit(f"{p.nombre} no cabe en un tablero de {ANCHO:g} x {ALTO:g}")
+    return [t for t in tableros if t.colocadas]
 
 
 def main():
     lista = piezas()
-    tableros = colocar(lista)
+    tableros = colocar(lista + probetas())    # la probeta se coloca como una pieza más
     n_base = [len(t.colocadas) for t in tableros]
-    extras = probetas() + repuestos(lista)
+    extras = repuestos(lista)
     sobran = rellenar(tableros[-1], extras)
+    for t in tableros[:-1]:
+        sobran = rellenar(t, sobran)          # lo que no cabe en el último, en los huecos de los otros
     corte, borde, textos, grabado = [], [], [], []
     svgs = [[] for _ in tableros]
     svgs_eng = [[] for _ in tableros]
@@ -273,8 +315,7 @@ def main():
         for k, (p, x, y, giro) in enumerate(t.colocadas):
             num += 1
             f = p.forma
-            if giro:
-                f = affinity.rotate(f, 90, origin=(0, 0))
+            f = affinity.rotate(f, giro, origin=(0, 0))
             bx0, by0, _, _ = f.bounds
             dx, dy = ox + MARGEN + x - bx0, MARGEN + y - by0
             f = affinity.translate(f, dx, dy)
@@ -290,8 +331,7 @@ def main():
                 svgs[i].append(("p", [(x - ox, y) for x, y in ring.coords[:-1]]))
             ags = []
             for ax, ay, d in p.agujeros:
-                if giro:
-                    ax, ay = -ay, ax
+                ax, ay = affinity.rotate(Point(ax, ay), giro, origin=(0, 0)).coords[0]
                 ags.append((ax + dx, ay + dy, d))
                 corte.append(("circle", {"center": [r(ax + dx), r(ay + dy)], "diameter": d}))
                 svgs[i].append(("c", ax + dx - ox, ay + dy, d / 2))
@@ -349,7 +389,7 @@ def main():
         a = sum(p.forma.area for p, *_ in t.colocadas)
         print(f"  tablero {i + 1}: {len(t.colocadas)} piezas ({n_base[i]} + {len(t.colocadas) - n_base[i]} extra), "
               f"{100 * a / area_t:.0f} % de madera usada")
-    print(f"  extras: {len(extras) - len(sobran)} de {len(extras)} colocadas"
+    print(f"  extras: {len(extras) - len(sobran)} de {len(extras)} repuestos colocados"
           + (": no caben " + ", ".join(p.nombre for p in sobran) if sobran else ""))
     sin = [f"{n} {nom}" for _, n, nom, h in leyenda if not h]
     print(f"  números grabados: {len(leyenda) - len(sin)} de {len(leyenda)}" + (" (no caben: " + ", ".join(sin) + ")" if sin else ""))

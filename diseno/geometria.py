@@ -7,16 +7,30 @@ Todo lo demás (física, CAD) importa los números de aquí.
 """
 from math import cos, sin, radians, hypot, degrees, atan2
 
-# ---------- Jeringuillas (medidas típicas; MEDID LAS VUESTRAS) ----------
-# pin_cerrada: distancia de pasador a pasador con el émbolo dentro del todo
+# ---------- Jeringuillas (hidráulicas: agua) ----------
+# Disponemos de 10 ml (en la máquina) y 20 ml (en el mando), marca SFM. No publican medidas: MEDIDLAS.
+# pin_cerrada: distancia de pasador a pasador con el émbolo dentro del todo. En las de 10 ml la fijan
+# las mejillas, así que las piezas grandes no dependen de la jeringa real: si mide distinto, se cambian
+# las medidas de ANC y solo se vuelven a cortar las mejillas.
 SYR = {
-    "5ml":  dict(d_int=12.5, d_ext=14.5, carrera=40, pin_cerrada=78, cuerpo=58, vastago=73),
-    "10ml": dict(d_int=14.5, d_ext=17.0, carrera=55, pin_cerrada=95, cuerpo=70, vastago=90),
-    "20ml": dict(d_int=19.5, d_ext=22.0, carrera=60, pin_cerrada=110, cuerpo=80, vastago=105),
-    "60ml": dict(d_int=26.7, d_ext=30.0, carrera=95, pin_cerrada=150, cuerpo=110, vastago=140),
+    "10ml": dict(d_int=14.5, d_ext=17.0, carrera=50, pin_cerrada=105),
+    "20ml": dict(d_int=19.5, d_ext=22.0, carrera=60, pin_cerrada=120),
 }
 for s in SYR.values():
     s["pin_abierta"] = s["pin_cerrada"] + s["carrera"]
+
+# Anclajes de las jeringas de 10 ml: 2 mejillas en la base (abrazan el cuerpo y atrapan la aleta) y
+# 2 en la punta (atrapan el disco del émbolo). s = distancia desde el pasador de la base.
+ANC = dict(
+    t=5.1,                                   # grosor de las mejillas
+    s_cuerpo=5.0, s_aleta=74.0, aleta_e=2.0, aleta_d=27.0,
+    disco_punta=12.0, disco_e=2.0, disco_d=19.0, d_vastago=10.0,
+    base_s0=-6.0, base_s1=81.0, base_h=12.0, # contorno de la mejilla de la base (h = media altura)
+    punta_atras=19.0, punta_delante=6.0, punta_h=11.0,
+)
+ANC_BASE_P = (SYR["10ml"]["d_ext"] / 2, SYR["10ml"]["d_ext"] / 2 + ANC["t"])   # 8,5..13,6
+ANC_PUNTA_P = (ANC["d_vastago"] / 2, ANC["d_vastago"] / 2 + ANC["t"])          # 5..10,1
+OREJ_Y0 = 14.0                              # orejetas por fuera de las mejillas de la base
 
 # ---------- Chasis y ruedas ----------
 CH_L, CH_W, CH_T, CH_Z0 = 300.0, 160.0, 9.0, 40.0      # placa 300x160x9, cara inferior z=40
@@ -31,8 +45,9 @@ TOR_D, TOR_T = 160.0, 9.0
 TOR_Z0 = CH_TOP + ROD_T                                 # 53
 TOR_TOP = TOR_Z0 + TOR_T                                # 62
 MANIVELA_R = 25.0                                       # manivela de giro bajo el chasis
-SYR_GIRO_Z = 31.0                                       # altura del eje de la jeringa de giro
-GIRO_RAIZ = (-98.0, 25.0)                               # pasador fijo (x, y) en el chasis
+MANIVELA_CODO, MANIVELA_ANCHO = (12.0, 13.0), 10.0      # acodada para no tocar el disco del émbolo
+SYR_GIRO_Z = 25.0                                       # altura del eje de la jeringa de giro
+GIRO_RAIZ = (-127.5, 25.0)                               # pasador fijo (x, y) en el chasis
 GIRO_PIN0 = (0.0, MANIVELA_R)                           # pasador de la manivela a 0 grados
 
 # ---------- Pluma (gira en su pie B0: sube y baja con una jeringa de 5 ml) ----------
@@ -44,7 +59,7 @@ E = (B0[0] + PLUMA_L * u[0], B0[1] + PLUMA_L * u[1])    # CODO
 
 # ---------- Brazo (balancín) ----------
 BRAZO_ANG0, BRAZO_L, BRAZO_ANCHO = -30.0, 280.0, 22.0
-BRAZO_Y_IN, BRAZO_T = 12.5, 4.0                         # dos placas en |y| 12.5..16.5
+BRAZO_Y_IN, BRAZO_T = 14.0, 4.0                         # dos placas; hueco de 28 para las mejillas
 a = (cos(radians(BRAZO_ANG0)), sin(radians(BRAZO_ANG0)))
 a_dn = (a[1], -a[0])                                    # perpendicular hacia abajo
 a_up = (-a[1], a[0])
@@ -56,15 +71,23 @@ def P(p, *terms):
         x += k * v[0]; z += k * v[1]
     return (x, z)
 
-# Jeringa del codo (10 ml), bajo la pluma, empuja el brazo hacia arriba
-CODO_BASE = P(B0, (130, u))
-R1 = P(CODO_BASE, (-20, n_up))                          # raíz en la pluma (cara inferior)
-T1 = P(E, (40, a), (8, a_dn))                           # punta en el brazo
+# Jeringa del codo, bajo la pluma, empuja el brazo hacia arriba
+CODO_S, CODO_N = 133.2, 38.0                            # raíz: a lo largo de la pluma y por debajo del eje
+CODO_BASE = P(B0, (CODO_S, u))
+R1 = P(CODO_BASE, (-CODO_N, n_up))                      # raíz en las orejetas bajo la pluma
+BRAZO_T1 = (35.4, 4.4)                                  # punta en el brazo: (desde E, por encima del eje)
+BRAZO_R2 = (150.0, 14.0)                                # raíz de la jeringa del cazo, en el brazo
+BRAZO_CENTRO = (230.0, -7.0)                            # M3 con espaciador, por debajo de la jeringa del cazo
+T1 = P(E, (BRAZO_T1[0], a), (BRAZO_T1[1], a_up))
 
-# Jeringa del cazo (10 ml), sobre el brazo
-CAZO_BASE = P(E, (160, a))
-R2 = P(CAZO_BASE, (14, a_up))
-T2 = P(W, (25, a_up))                                   # orejeta del cazo
+# Jeringa del cazo, sobre el brazo
+R2 = P(E, (BRAZO_R2[0], a), (BRAZO_R2[1], a_up))
+T2 = P(W, (27, a_up))                                   # orejeta del cazo
+
+# Orejetas de la raíz del codo (s, n) respecto a (CODO_S, eje de la pluma): 2 tornillos a la pluma
+OREJETA_CODO_L = [(-18, -1), (18, -1), (18, -11), (7, -CODO_N - 2), (4, -CODO_N - 6), (-4, -CODO_N - 6),
+                  (-7, -CODO_N - 2), (-18, -11)]
+OREJETA_CODO_TORN = [(-12, -4.5), (12, -4.5)]
 
 # ---------- Cazo de retroexcavadora, solo con placas planas ----------
 # Abre hacia la máquina, como en las excavadoras normales: empujar la jeringa = cierra y recoge.
@@ -97,17 +120,24 @@ CAZO_AREA_LATERAL = abs(CAZO_AREA_LATERAL)
 CAZO_CAPACIDAD_ML = CAZO_AREA_LATERAL * (CAZO_ANCHO - 2 * CAZO_E) / 1000
 # Orejas del pasador (a los lados del brazo) y orejeta de la jeringa (en el centro), polígonos
 CAZO_OREJA_L = [(-6, -6), (CAZO_S + 18, -6), (CAZO_S + 18, 0.5), (6, 6), (-6, 6)]
-CAZO_OREJETA_L = [(-5, -31), (5, -31), (CAZO_S + 10, -1), (CAZO_S + 10, 0.5), (CAZO_S, 0.5), (-5, -20)]
-CAZO_Y_OREJA = 17.0                                     # orejas en |y| 17..20, por fuera del brazo
+CAZO_OREJETA_L = [(-5, -33), (5, -33), (CAZO_S + 10, -1), (CAZO_S + 10, 0.5), (CAZO_S, 0.5), (-5, -22)]
+CAZO_T2_L = (0.3, -27.0)                                # agujero de la orejeta del cazo
+CAZO_Y_OREJA = 19.5                                     # orejas por fuera de las placas del brazo
 
-# Jeringa de la pluma (5 ml): raíz en una horquilla delante de la torreta, punta bajo la pluma.
-# Empujar = sube la pluma. (Posición elegida por búsqueda: máximo recorrido con < 0,75 bar
-# y raíz dentro del radio de la torreta, para no chocar con las ruedas al girar.)
+# Jeringa de la pluma: DETRÁS de la pluma. La raíz va en dos horquillas altas sobre el contrapeso y la
+# punta en una orejeta encima de la pluma. TIRAR del émbolo (meterlo) = SUBE la pluma.
+# (Delante no cabe una de 10 ml: chocaba con la jeringa del codo.)
 u_dn = (-n_up[0], -n_up[1])                             # normal hacia abajo-delante de la pluma
-R0 = (87.0, 56.0)                                       # raíz (x, z) en la horquilla de la torreta
-PIE_BASE = P(B0, (100, u))
-T0 = P(PIE_BASE, (18, u_dn))                            # punta en las orejetas bajo la pluma
+R0 = (-62.0, 125.0)                                     # raíz (x, z) sobre el contrapeso
+PIE_S, PIE_N = 135.0, 28.0                              # punta: a lo largo de la pluma y por encima del eje
+PIE_BASE = P(B0, (PIE_S, u))
+T0 = P(PIE_BASE, (PIE_N, n_up))
 PIE_R_BOSS = 7.0                                        # el pie de la pluma se recorta a una lengüeta R7
+# Orejeta central de la punta (s, n) respecto a PIE_S: atraviesa la tapa y la sujeta un M3 en n = 3,5
+OREJETA_PLUMA_L = [(-8, -1), (8, -1), (8, 12), (6, PIE_N), (3, PIE_N + 6), (-3, PIE_N + 6), (-6, PIE_N), (-8, 12)]
+OREJETA_PLUMA_TORN = (0, 3.5)
+# Horquillas de la raíz: atraviesan el fondo del contrapeso y entran en la torreta
+HPLUMA_X = (-68.0, -35.0)
 
 def dist(p, q):
     return hypot(q[0] - p[0], q[1] - p[1])

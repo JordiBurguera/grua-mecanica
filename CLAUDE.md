@@ -52,15 +52,15 @@ Detalle completo en `cad/cadcraft/DESPIECE.md`.
 - **Si el 3D y la lista de corte de `05_montaje.md` no coinciden, manda el 3D.** Agujeros con los diámetros del modelo.
 - El grosor es `T` en `generar_despiece.py` (5.1 por defecto, o la variable de entorno `GROSOR`). `generar_tableros.py` lo importa.
 - **Calibración:** `python3 calibrate/calibrar.py` genera un palo y 52 ranuras numeradas (4,65–6,40 de 0,05 en 0,05, y de 0,01 en 0,01 entre 5,10 y 5,30) arriba a la derecha de la madera del tablero 2. Con la ranura que mejor encaja, `python3 calibrate/calibrar.py N` genera los tableros en `calibrate/salida/`; el tablero 2 deja libre esa esquina para cortarlo sin volver a marcar. Usa `calibrate/.venv` (con shapely).
-- Tableros de 580 × 350 mm, solo con la variante A del brazo. SVG a 1:1 en mm: `_cut` (rojo, corte) y `_eng` (azul, grabado de línea). Los escribe `escribir_svg()`, no CadCraft, porque su exportación sale en píxeles y con fondo blanco.
+- Tableros de 580 × 350 mm, solo con la variante A del brazo. Las piezas se colocan por silueta (tarda ≈ 30 s; la calibración, algo más). SVG a 1:1 en mm: `_cut` (rojo, corte) y `_eng` (azul, grabado de línea). Los escribe `escribir_svg()`, no CadCraft, porque su exportación sale en píxeles y con fondo blanco.
 - Capas del despiece: CORTE (lo único que va al láser), MARCAS, TEXTOS, COTAS. De los tableros: CORTE, GRABADO, TABLERO, TEXTOS.
 
 ## Estado y pendientes
 
 - **Grosor real de la chapa:** las ranuras de 5,1 quedaron estrechas. Falta cortar la calibración de `calibrate/` y elegir la ranura. Contexto en `pruebas-laser/HINCHAMIENTO_MADERA.md`.
-- **Física sin actualizar al despiece:** `geometria.py` y `fisica.py` siguen con los grosores del 3D (3, 4 y 9 mm). Con chapa de 5,1 la pluma pasa de ≈ 49 a ≈ 75 g y el brazo de ≈ 39 a ≈ 44 g.
-- **El 3D no recoge los cambios del despiece** (poleas Ø18, orejetas por fuera de la pluma, alturas +2,4 mm, etc.): esos valores viven en `generar_despiece.py`.
-- **Jeringa maestra del giro:** la documentación pide 20 ml, pero `fisica.py` (y `calculos_resultado.txt`) calcula con 10 ml.
+- **Jeringas:** 4 esclavas de 10 ml y 4 maestras de 20 ml SFM, con agua. Falta medirlas: las mejillas salen de `ANC` en `geometria.py`.
+- **El 3D y el despiece difieren en la chapa:** el 3D sigue con 3, 4 y 9 mm; las alturas, poleas y orejas de 5,1 viven en `generar_despiece.py`.
+- `cad/render/` es anterior al rediseño de las jeringas.
 - Preguntas abiertas para el profe (kerf, material, variante del brazo): final de `DESPIECE.md`.
 
 ## Documentación

@@ -1,8 +1,8 @@
-"""Comprobaciones del FÍSICO y del EXPERTO NEUMÁTICO.
+"""Comprobaciones de física y del accionamiento hidráulico (agua).
 
 Ejecutar:  python diseno/fisica.py
-Imprime: recorridos de cada articulación, fuerzas, presiones, volumen de aire
-necesario en la jeringa maestra (ley de Boyle), estabilidad al vuelco y pasadores.
+Imprime: recorridos de cada articulación, fuerzas, presiones (negativa = la jeringa tira),
+volumen de agua que mueve la maestra, estabilidad al vuelco y pasadores.
 """
 from math import pi, radians, degrees, hypot
 from geometria import *
@@ -19,16 +19,16 @@ def area(syr):  # m²
 def vol_tubo_ml():
     return pi * (TUBO_DI / 2) ** 2 * TUBO_L / 1000
 
-# ---------- Masas (g) estimadas con densidad del contrachapado 0.65 g/cm³ ----------
+# ---------- Masas (g), chapa de 5,1 mm (0,6-0,65 g/cm³) ----------
 M = dict(
-    chasis=300 * 160 * 9 / 1000 * 0.65 + 30,   # placa + soportes y ejes
-    ruedas=4 * pi * 30**2 * 12 / 1000 * 0.65,
-    torreta=pi * 80**2 * 9 / 1000 * 0.65 + 40,  # disco + rodamiento lazy-susan
-    pluma=49.0,      # cajón de contrachapado 3 mm, 30x24 mm
-    brazo=39.0,      # dos placas de 4 mm + separadores
+    chasis=300 * 160 * 10.2 / 1000 * 0.65 + 30,
+    ruedas=4 * pi * 30**2 * 15.3 / 1000 * 0.65,
+    torreta=pi * 80**2 * 10.2 / 1000 * 0.65 + 60,
+    pluma=75.0,
+    brazo=44.0,
     cazo=20.0,
     carga=round(CAZO_CAPACIDAD_ML * 1.5),   # cazo lleno a ras de arena seca (1,5 g/cm³)
-    jeringa=8.0,     # 10 ml montada con su tubo
+    jeringa=28.0,    # 10 ml con agua, mejillas y tubo
 )
 
 def linea(titulo):
@@ -67,59 +67,60 @@ def boyle(s_maestra, s_esclava, carrera_mm, p_gauge):
     Vf = V0 * PATM / (PATM + p_gauge)
     return V0, V0 + dVs - Vf, area(s_maestra) * SYR[s_maestra]["carrera"] / 1000 * 1e6
 
-linea("1. CODO (jeringa esclava 10 ml bajo la pluma)")
+def hidraulica(F_util, sentido=1):
+    """Presión en la esclava (bar, negativa si tira) y fuerza de la mano en la maestra de 20 ml."""
+    F = F_util + FRICCION_N
+    p = F / area("10ml")
+    return sentido * p / 1e5, p * area("20ml") + FRICCION_N
+
+def volumen(carrera_mm):
+    """ml que mueve la esclava y mm de émbolo que recorre la maestra."""
+    v = area("10ml") * carrera_mm / 1000 * 1e6
+    return v, v / (area("20ml") * 1e6) * 1000
+
+def resumen(carrera, F_max, sentido=1):
+    p, mano = hidraulica(F_max, sentido)
+    v, mm = volumen(carrera)
+    print(f"  p máx = {p:+.2f} bar; mano {mano:4.1f} N; agua {v:4.1f} ml = {mm:.0f} mm de émbolo en la de 20 ml")
+
+linea("1. CODO (jeringa de 10 ml bajo la pluma, empujar = sube)")
 lo, hi = rango(codo, "10ml")
 print(f"Longitud pasador-pasador en reposo L0 = {L_CODO0:.1f} mm  (10 ml: {SYR['10ml']['pin_cerrada']}..{SYR['10ml']['pin_abierta']})")
-print(f"Giro posible del brazo: {lo:+.1f}° .. {hi:+.1f}°  (total {hi-lo:.0f}°)")
-FONDO_CAZO = W[1] - min(z for _, z in CAZO_LATERAL + [LC(CAZO_S + CAZO_H, CAZO_D + DIENTE_L)])  # punta de los dientes
+print(f"Giro del brazo: {lo:+.1f}° .. {hi:+.1f}°  (total {hi-lo:.0f}°)")
+FONDO_CAZO = W[1] - min(z for _, z in CAZO_LATERAL + [LC(CAZO_S + CAZO_H, CAZO_D + DIENTE_L)])
 suelo = next(t / 2 for t in range(0, -240, -1) if codo(t / 2)[2][1] - FONDO_CAZO <= 0)
 print(f"El cazo toca el suelo a θ ≈ {suelo:+.1f}° (por debajo de eso, excava)")
-peor_F, peor = 0, None
+peor_F = 0
 for t in (lo, (lo + hi) / 2, 0, hi):
     L, h, w, par = codo(t)
-    F = par / (h / 1000) + FRICCION_N
-    p = F / area("10ml")
-    if F > peor_F:
-        peor_F, peor = F, (t, p)
-    print(f"  θ={t:+6.1f}°  L={L:6.1f}  palanca={h:5.1f} mm  muñeca z={w[1]:6.1f}  par carga={par:5.3f} N·m"
-          f"  F esclava={F:5.1f} N  p={p/1e5:4.2f} bar")
-t, p = peor
-for maestra in ("10ml", "20ml", "60ml"):
-    V0, dVm, Vdisp = boyle(maestra, "10ml", SYR["10ml"]["carrera"], p)
-    Fmano = p * area(maestra) + FRICCION_N
-    print(f"  Maestra {maestra}: mano {Fmano:4.1f} N, aire a empujar {dVm:4.1f} ml de {Vdisp:4.1f} ml disponibles"
-          f" -> {'OK' if dVm <= Vdisp and Fmano <= FUERZA_MANO_N else 'NO LLEGA'}")
+    F = par / (h / 1000)
+    peor_F = max(peor_F, F)
+    print(f"  θ={t:+6.1f}°  L={L:6.1f}  palanca={h:5.1f} mm  muñeca z={w[1]:6.1f}  par carga={par:5.3f} N·m  F={F:5.1f} N")
+resumen(codo(hi)[0] - codo(lo)[0], peor_F)
 
-# =============== 1b. PLUMA (sube y baja) ===============
 def pluma(phi):
-    """Estado de la pluma girada phi grados en su pie B0 (+ = subir), brazo y cazo en reposo."""
+    """Estado de la pluma girada phi grados en su pie B0 (+ = subir), brazo y cazo en reposo.
+    La palanca sale negativa: para subir, la jeringa se acorta (tira)."""
     t0 = rot(T0, B0, phi)
     L = dist(R0, t0)
-    h = (dist(R0, rot(T0, B0, phi + 0.01)) - L) / radians(0.01)     # >0: alargar la jeringa = subir
+    h = (dist(R0, rot(T0, B0, phi + 0.01)) - L) / radians(0.01)
     cargas = [(M["pluma"], P(B0, (130, u))), (M["brazo"], P(E, (140, a))),
               (M["cazo"] + M["carga"], CAZO_C), (2 * M["jeringa"], P(E, (100, a)))]
     par = g / 1000 * sum(m * (rot(p, B0, phi)[0] - B0[0]) for m, p in cargas) / 1000   # N·m
     return L, h, par
 
-linea("1b. PLUMA (jeringa esclava 5 ml delante de la torreta)")
-lo_p, hi_p = rango(pluma, "5ml")
-print(f"L0 = {L_PLUMA0:.1f} mm (5 ml: {SYR['5ml']['pin_cerrada']}..{SYR['5ml']['pin_abierta']}); "
-      f"giro de la pluma {lo_p:+.1f}° .. {hi_p:+.1f}° (total {hi_p-lo_p:.0f}°)")
-p_pluma = 0
+linea("1b. PLUMA (jeringa de 10 ml detrás, TIRAR = sube)")
+lo_p, hi_p = rango(pluma, "10ml")
+print(f"L0 = {L_PLUMA0:.1f} mm; giro de la pluma {lo_p:+.1f}° .. {hi_p:+.1f}° (total {hi_p-lo_p:.0f}°)")
+F_p = 0
 for t in (lo_p, (lo_p + hi_p) / 2, 0, hi_p):
     L, h, par = pluma(t)
-    F = par / (h / 1000) + FRICCION_N
-    p_pluma = max(p_pluma, F / area("5ml"))
-    print(f"  φ={t:+6.1f}°  L={L:6.1f}  palanca={h:5.1f} mm  par carga={par:5.3f} N·m"
-          f"  F esclava={F:5.1f} N  p={F/area('5ml')/1e5:4.2f} bar")
-carrera_pluma = pluma(hi_p)[0] - pluma(lo_p)[0]
-for maestra in ("20ml", "60ml"):
-    V0, dVm, Vdisp = boyle(maestra, "5ml", carrera_pluma, p_pluma)
-    Fmano = p_pluma * area(maestra) + FRICCION_N
-    print(f"  Maestra {maestra}: mano {Fmano:4.1f} N, aire a empujar {dVm:4.1f} ml de {Vdisp:4.1f} ml disponibles"
-          f" -> {'OK' if dVm <= Vdisp and Fmano <= FUERZA_MANO_N else 'NO LLEGA'}")
+    F = par / (abs(h) / 1000)
+    F_p = max(F_p, F)
+    print(f"  φ={t:+6.1f}°  L={L:6.1f}  palanca={abs(h):5.1f} mm  par carga={par:5.3f} N·m  F={F:5.1f} N")
+resumen(abs(pluma(hi_p)[0] - pluma(lo_p)[0]), F_p, -1)
+print("  Trabaja en vacío: una goma de la pluma a la parte trasera de la torreta le quita carga.")
 
-# =============== 2. CAZO ===============
 def cazo(theta):
     t2 = rot(T2, W, theta)
     L = dist(R2, t2)
@@ -128,40 +129,26 @@ def cazo(theta):
     par = g / 1000 * (M["cazo"] + M["carga"]) * abs(cm[0] - W[0]) / 1000
     return L, h, cm, par
 
-linea("2. CAZO (jeringa esclava 10 ml sobre el brazo)")
-lo, hi = rango(cazo, "10ml")
-# además se evita el punto muerto: palanca mínima 10 mm
-while cazo(lo)[1] < 10: lo += 0.5
-while cazo(hi)[1] < 10: hi -= 0.5
+linea("2. CAZO (jeringa de 10 ml sobre el brazo, empujar = cierra)")
+lo, hi = max(rango(cazo, "10ml")[0], -64.0), rango(cazo, "10ml")[1]   # por debajo, la orejeta toca el émbolo
 print(f"L0 = {L_CAZO0:.1f} mm; giro del cazo {lo:+.1f}° .. {hi:+.1f}° (total {hi-lo:.0f}°)")
-Fmax = max(cazo(t)[3] / (max(cazo(t)[1], 1) / 1000) for t in (lo, 0, hi)) + FRICCION_N
-p_cazo = Fmax / area("10ml")
-carrera_cazo = abs(cazo(hi)[0] - cazo(lo)[0])
-V0, dVm, Vdisp = boyle("20ml", "10ml", carrera_cazo, p_cazo)
-print(f"Fuerza máx. en la esclava ≈ {Fmax:.1f} N -> p = {p_cazo/1e5:.2f} bar; carrera usada {carrera_cazo:.0f} mm")
-print(f"  Maestra 20ml: aire a empujar {dVm:4.1f} ml de {Vdisp:4.1f} ml -> {'OK' if dVm <= Vdisp else 'NO LLEGA'}")
+h_min = min(cazo(lo + (hi - lo) * i / 100)[1] for i in range(101))
+print(f"  Palanca mínima en todo el recorrido: {h_min:.1f} mm (sin punto muerto)")
+F_c = max(cazo(t)[3] / (cazo(t)[1] / 1000) for t in (lo, 0, hi))
+resumen(cazo(lo)[0] - cazo(hi)[0], F_c)
 
-# =============== 3. GIRO DE TORRETA ===============
 def giro(phi):
     c, s_ = cos(radians(phi)), sin(radians(phi))
     pin = (-MANIVELA_R * s_, MANIVELA_R * c)
     L = dist(GIRO_RAIZ, pin)
     return (L,)
 
-linea("3. GIRO DE LA TORRETA (jeringa 5 ml + manivela bajo el chasis)")
-lo, hi = rango(giro, "5ml", -150, 150)
+linea("3. GIRO DE LA TORRETA (jeringa de 10 ml + manivela bajo el chasis)")
+lo, hi = rango(giro, "10ml", -60, 60)
 print(f"L0 = {L_GIRO0:.1f} mm; giro {lo:+.1f}° .. {hi:+.1f}° (total {hi-lo:.0f}°)")
 m_torreta = M["torreta"] + M["pluma"] + M["brazo"] + M["cazo"] + M["carga"] + 2 * M["jeringa"]
-par_roz = m_torreta / 1000 * g * 0.02 * 0.045   # lazy-susan de bolas μ≈0.02, r medio 45 mm
-F_dispo = 1.0e5 * area("5ml")                   # 1 bar en la esclava
-print(f"Par de rozamiento ≈ {par_roz*1000:.1f} N·mm; par disponible a 1 bar ≈ {F_dispo*MANIVELA_R:.0f} N·mm "
-      f"(con arandela de madera μ≈0.3 sería {par_roz*15*1000:.0f} N·mm)")
-
-# =============== 4. ESTABILIDAD AL VUELCO ===============
-carrera_giro = SYR["5ml"]["carrera"]
-p_giro = (par_roz * 15 / (MANIVELA_R / 1000) + FRICCION_N) / area("5ml")   # caso malo: arandela de madera
-V0, dVm, Vdisp = boyle("10ml", "5ml", carrera_giro, p_giro)
-print(f"  Maestra 10ml contra 5ml: p = {p_giro/1e5:.2f} bar, aire a empujar {dVm:4.1f} de {Vdisp:4.1f} ml -> {'OK' if dVm <= Vdisp else 'NO LLEGA'}")
+par_roz = m_torreta / 1000 * g * 0.3 * 0.045   # caso malo: arandela de madera, μ≈0.3
+resumen(giro(lo)[0] - giro(hi)[0], par_roz / (MANIVELA_R / 1000))
 
 linea("4. ESTABILIDAD AL VUELCO (brazo de lado, máximo alcance)")
 # Alcance horizontal máximo del cazo respecto al eje de giro
@@ -191,7 +178,7 @@ Mpluma = g / 1000 * (M["brazo"] * (brazo_x - B0[0]) + (M["cazo"] + M["carga"]) *
 Wz = (24 * 30**3 - 18 * 24**3) / 12 / 15
 print(f"  Flexión en el pie de la pluma: M = {Mpluma:.0f} N·mm, σ = {Mpluma/Wz:.2f} MPa (contrachapado ~30 MPa) -> sobra")
 
-linea("6. AIRE vs AGUA")
-for p in (0.3e5, 0.6e5, 1.0e5):
-    print(f"  a {p/1e5:.1f} bar el aire se comprime al {PATM/(PATM+p)*100:3.0f}% de su volumen (el agua: ~100%)")
-print(f"  Volumen muerto del tubo ({TUBO_DI:.0f} mm x {TUBO_L/10:.0f} cm) = {vol_tubo_ml():.1f} ml -> tubo fino y corto")
+linea("6. LLENADO")
+print(f"  La de 20 ml mueve 1,8 veces más que la de 10 ml: con la esclava cerrada, llenad la maestra solo hasta")
+print(f"  unos {volumen(SYR['10ml']['carrera'])[0] + 0.5:.0f} ml. Empujarla entera revienta una unión.")
+print(f"  Volumen del tubo (3 mm x {TUBO_L/10:.0f} cm) = {vol_tubo_ml():.1f} ml: llenadlo y purgad las burbujas.")

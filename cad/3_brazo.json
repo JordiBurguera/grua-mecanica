@@ -4,7 +4,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "offset": -16.5,
+    "offset": -18.0,
     "name": "Brazo_Placa_D_Boceto"
    }
   },
@@ -40,7 +40,7 @@
    "params": {
     "sketch": "Brazo_Placa_D_Boceto",
     "distance": 4.0,
-    "start_offset": 29.0,
+    "start_offset": 32.0,
     "operation": "new",
     "body_name": "Brazo_Placa_I",
     "name": "Brazo_Placa_I"
@@ -50,7 +50,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "offset": -16.5,
+    "offset": -18.0,
     "name": "Orejeta_Cazo_D_Boceto"
    }
   },
@@ -58,12 +58,12 @@
    "command": "sketch.slot.center_to_center",
    "params": {
     "p0": [
-     278.564,
-     -215.167
+     269.904,
+     -220.167
     ],
     "p1": [
-     285.564,
-     -227.291
+     276.904,
+     -232.291
     ],
     "width": 10
    }
@@ -86,7 +86,7 @@
    "params": {
     "sketch": "Orejeta_Cazo_D_Boceto",
     "distance": 4.0,
-    "start_offset": 29.0,
+    "start_offset": 32.0,
     "operation": "new",
     "body_name": "Orejeta_Cazo_I",
     "name": "Orejeta_Cazo_I"
@@ -96,10 +96,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 4,
-    "height": 37.0,
+    "height": 40.0,
     "base": [
      140.0,
-     -18.5,
+     -20.0,
      295.167
     ],
     "axis": [
@@ -115,12 +115,12 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 5,
-    "height": 33.0,
+    "diameter": 3,
+    "height": 36.0,
     "base": [
-     170.641,
-     -16.5,
-     268.238
+     172.857,
+     -18.0,
+     281.277
     ],
     "axis": [
      0,
@@ -135,12 +135,12 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 5,
-    "height": 33.0,
+    "diameter": 3,
+    "height": 11.5,
     "base": [
-     285.564,
-     -16.5,
-     227.291
+     276.904,
+     -18.0,
+     232.291
     ],
     "axis": [
      0,
@@ -155,12 +155,32 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 6,
-    "height": 33.0,
+    "diameter": 3,
+    "height": 11.5,
     "base": [
-     339.186,
-     -16.5,
-     180.167
+     276.904,
+     6.5,
+     232.291
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Espaciador_Cazo_2",
+    "body_name": "Espaciador_Cazo_2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6,
+    "height": 36.0,
+    "base": [
+     335.686,
+     -18.0,
+     174.104
     ],
     "axis": [
      0,
@@ -176,10 +196,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 4,
-    "height": 42.0,
+    "height": 47.0,
     "base": [
      382.487,
-     -21.0,
+     -23.5,
      155.167
     ],
     "axis": [

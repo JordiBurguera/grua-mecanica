@@ -18,8 +18,6 @@
      "Soporte_C",
      "Soporte_D",
      "Eje_Delantero",
-     "Horquilla_Giro_1",
-     "Horquilla_Giro_2",
      "Pasador_Giro_Raiz"
     ],
     "component": "Chasis"
@@ -119,7 +117,8 @@
      "Pasador_Pluma",
      "Horquilla_Pluma_1",
      "Horquilla_Pluma_2",
-     "Pasador_Pluma_Raiz"
+     "Pasador_Pluma_Raiz",
+     "Pasador_Pluma_Raiz_2"
     ],
     "component": "Torreta"
    }
@@ -140,8 +139,8 @@
      "Orejeta_Codo_I",
      "Orejeta_Codo_D",
      "Pasador_Codo_Raiz",
-     "Orejeta_Pluma_I",
-     "Orejeta_Pluma_D",
+     "Pasador_Codo_Raiz_2",
+     "Orejeta_Pluma",
      "Pasador_Pluma_Punta"
     ],
     "component": "Pluma"
@@ -166,6 +165,7 @@
      "Pasador_Codo",
      "Espaciador_Codo",
      "Espaciador_Cazo",
+     "Espaciador_Cazo_2",
      "Espaciador_Centro",
      "Pasador_Muneca"
     ],
@@ -209,7 +209,9 @@
     "bodies": [
      "J_Codo_Cuerpo",
      "J_Codo_Boquilla",
-     "J_Codo_Aleta"
+     "J_Codo_Aleta",
+     "J_Codo_Mejilla_Base_1",
+     "J_Codo_Mejilla_Base_2"
     ],
     "component": "J_Codo_Cuerpo"
    }
@@ -228,7 +230,8 @@
     "bodies": [
      "J_Codo_Vastago",
      "J_Codo_Pulsador",
-     "J_Codo_Ojal"
+     "J_Codo_Mejilla_Punta_1",
+     "J_Codo_Mejilla_Punta_2"
     ],
     "component": "J_Codo_Embolo"
    }
@@ -247,7 +250,9 @@
     "bodies": [
      "J_Cazo_Cuerpo",
      "J_Cazo_Boquilla",
-     "J_Cazo_Aleta"
+     "J_Cazo_Aleta",
+     "J_Cazo_Mejilla_Base_1",
+     "J_Cazo_Mejilla_Base_2"
     ],
     "component": "J_Cazo_Cuerpo"
    }
@@ -266,7 +271,8 @@
     "bodies": [
      "J_Cazo_Vastago",
      "J_Cazo_Pulsador",
-     "J_Cazo_Ojal"
+     "J_Cazo_Mejilla_Punta_1",
+     "J_Cazo_Mejilla_Punta_2"
     ],
     "component": "J_Cazo_Embolo"
    }
@@ -285,7 +291,9 @@
     "bodies": [
      "J_Giro_Cuerpo",
      "J_Giro_Boquilla",
-     "J_Giro_Aleta"
+     "J_Giro_Aleta",
+     "J_Giro_Mejilla_Base_1",
+     "J_Giro_Mejilla_Base_2"
     ],
     "component": "J_Giro_Cuerpo"
    }
@@ -304,7 +312,8 @@
     "bodies": [
      "J_Giro_Vastago",
      "J_Giro_Pulsador",
-     "J_Giro_Ojal"
+     "J_Giro_Mejilla_Punta_1",
+     "J_Giro_Mejilla_Punta_2"
     ],
     "component": "J_Giro_Embolo"
    }
@@ -323,7 +332,9 @@
     "bodies": [
      "J_Pluma_Cuerpo",
      "J_Pluma_Boquilla",
-     "J_Pluma_Aleta"
+     "J_Pluma_Aleta",
+     "J_Pluma_Mejilla_Base_1",
+     "J_Pluma_Mejilla_Base_2"
     ],
     "component": "J_Pluma_Cuerpo"
    }
@@ -342,7 +353,8 @@
     "bodies": [
      "J_Pluma_Vastago",
      "J_Pluma_Pulsador",
-     "J_Pluma_Ojal"
+     "J_Pluma_Mejilla_Punta_1",
+     "J_Pluma_Mejilla_Punta_2"
     ],
     "component": "J_Pluma_Embolo"
    }

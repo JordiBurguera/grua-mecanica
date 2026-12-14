@@ -409,51 +409,41 @@
    }
   },
   {
-   "command": "solid.box",
+   "command": "solid.cylinder",
    "params": {
-    "center": [
-     -98.0,
-     34.5,
-     32.5
+    "diameter": 3.2,
+    "height": 11.0,
+    "base": [
+     -127.5,
+     25.0,
+     39.0
     ],
-    "length": 10,
-    "width": 3,
-    "height": 15.0,
-    "operation": "new",
-    "body_name": "Horquilla_Giro_1",
-    "name": "Horquilla_Giro_1"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "center": [
-     -98.0,
-     15.5,
-     32.5
+    "axis": [
+     0,
+     0,
+     1
     ],
-    "length": 10,
-    "width": 3,
-    "height": 15.0,
-    "operation": "new",
-    "body_name": "Horquilla_Giro_2",
-    "name": "Horquilla_Giro_2"
+    "operation": "cut",
+    "name": "Agujero_Giro_Raiz",
+    "targets": [
+     "Chasis_Placa"
+    ]
    }
   },
   {
    "command": "solid.cylinder",
    "params": {
     "diameter": 3,
-    "height": 24.0,
+    "height": 20.5,
     "base": [
-     -98.0,
-     13.0,
-     31.0
+     -127.5,
+     25.0,
+     31.5
     ],
     "axis": [
      0,
-     1,
-     0
+     0,
+     1
     ],
     "operation": "new",
     "name": "Pasador_Giro_Raiz",

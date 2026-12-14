@@ -1,47 +1,49 @@
-# 3. Sistema neumático con jeringuillas
+# 3. Sistema hidráulico con jeringuillas
 
-*Rol: experto en accionamiento por aire comprimido.*
+*Rol: experto en accionamiento.* (El profe permite usar agua directamente.)
 
 ## 3.1 Principio
-Cada articulación tiene **una pareja de jeringas unida por un tubo**:
-- **Maestra** (en el panel de mando, en vuestra mano): al empujarla, el aire se comprime.
-- **Esclava** (en la máquina): la presión empuja su émbolo y mueve la articulación.
+Cada articulación tiene **una pareja de jeringas unida por un tubo lleno de agua**:
+- **Maestra** (20 ml, en el panel de mando): la movéis con la mano.
+- **Esclava** (10 ml, en la máquina): mueve la articulación.
 
-Por el principio de Pascal la presión es la misma en todo el circuito, así que **F_esclava = F_mano × (A_esclava / A_maestra)**. Una maestra **más grande** que la esclava da **más recorrido** a cambio de más esfuerzo de la mano.
+El agua no se comprime, así que el movimiento es proporcional: por cada milímetro de la maestra, la esclava avanza 1,8 mm. La fuerza de la mano es 1,8 veces la de la esclava (más el rozamiento).
 
-## 3.2 El problema del aire: se comprime
-Por la ley de Boyle (P·V = constante), a 0,77 bar el aire ocupa el 57 % de su volumen. Parte de lo que empujáis en la maestra se pierde en comprimir el aire en vez de mover la esclava. Resultado del cálculo para el codo:
+## 3.2 Circuitos
+| Circuito | Esclava | Maestra | Presión máx. | Agua que se mueve | Recorrido de la maestra | Mano |
+|---|---|---|---|---|---|---|
+| **Codo** | 10 ml | 20 ml | 1,02 bar | 8,2 ml | 28 mm | 34 N |
+| **Cazo** | 10 ml | 20 ml | 0,41 bar | 8,1 ml | 27 mm | 15 N |
+| **Giro** | 10 ml | 20 ml | 0,33 bar | 7,1 ml | 24 mm | 13 N |
+| **Pluma** | 10 ml | 20 ml | −0,68 bar | 8,1 ml | 27 mm | 23 N |
 
-| Maestra | Fuerza de la mano | Aire que hay que empujar | Disponible | |
-|---|---|---|---|---|
-| 10 ml | 16 N | 15,3 ml | 9,1 ml | ✘ no llega |
-| 20 ml | 26 N | 19,1 ml | 17,9 ml | ✘ no llega |
-| **60 ml** | **46 N** | 34,4 ml | 53,2 ml | **✔** |
+**Compra: 4 × 10 ml y 4 × 20 ml (SFM)**, más alguna de repuesto. Unos 2,5 m de tubo de gotero de 3 mm interior.
 
-## 3.3 Tabla de circuitos (definitiva)
-| Circuito | Esclava (en la máquina) | Maestra (en el panel) | Presión máx. | Estado |
-|---|---|---|---|---|
-| **Codo** | 10 ml | **60 ml** | 0,77 bar | ✔ |
-| **Cazo** | 10 ml | 20 ml | 0,28 bar | ✔ (usa 12 de 18 ml) |
-| **Giro torreta** | 5 ml | **20 ml** | 0,39 bar | ✔ (con 10 ml iría al límite) |
-| **Pluma** | 5 ml | **20 ml** | 0,80 bar | ✔ (usa 15,0 de 17,9 ml; con 60 ml sobra aire pero la mano hace 48 N) |
+## 3.3 Medid las jeringas antes de cortar las mejillas
+SFM no publica las medidas. Las mejillas están dibujadas para: cuerpo Ø17, aleta Ø27 × 2, disco del émbolo Ø19 × 2, vástago Ø10 y **74 mm** desde el pasador de la base hasta la aleta (5 mm de hueco para la boquilla y 69 de cuerpo). Medid una de 10 ml con calibre y comprobad además que:
+- con el émbolo dentro, la distancia entre pasadores queda en **105 mm** (de aleta a disco, 19 mm);
+- tiene al menos **50 mm** de carrera.
 
-**Compra total: 2 × 10 ml, 2 × 5 ml, 3 × 20 ml, 1 × 60 ml** (y alguna de repuesto).
+Si algo no coincide, se cambia `ANC` en `diseno/geometria.py`, se regenera y **solo se vuelven a cortar las mejillas**.
 
-## 3.4 Reglas para que funcione bien con aire
-1. **Tubo fino y corto**: 3 mm interior (tubo de gotero) y **≤ 60 cm**. El tubo de acuario de 4 mm tiene casi el doble de volumen "muerto".
-2. **Carga inicial**: con la esclava **cerrada** (émbolo dentro) y la maestra **llena** (émbolo fuera), conectad el tubo. Así cabe toda la carrera.
-3. **Estanqueidad**: abrazad cada unión con una brida pequeña. Si una articulación "se vuelve sola", hay fuga.
-4. **Retención**: el aire hace de muelle, y la articulación cede si soltáis la maestra. Para dejarla quieta, poned una **pinza en el tubo** (o una llave de 3 vías de gotero).
-5. **Empujar mejor que tirar**: el codo levanta empujando (hasta ~1 bar). El cazo también excava empujando (abre hacia la máquina) y solo necesita 0,28 bar.
-6. **Plan B (agua)**: si la respuesta es "esponjosa", llenad los circuitos de agua con colorante. El hardware es el mismo y el movimiento se vuelve exacto, aunque deja de ser "neumático". Se puede probar solo en el codo.
+## 3.4 Llenado (importante)
+1. Esclava **cerrada** (émbolo dentro del todo).
+2. Llenad la maestra con **unos 9 ml**, no los 20: si la empujáis entera revienta una unión.
+3. Llenad el tubo (unos 4 ml) y purgad las burbujas antes de conectar la segunda jeringa.
+4. Brida pequeña en cada unión. Si una articulación "se vuelve sola", hay fuga o ha entrado aire.
+5. Probad cada circuito entero a mano antes de montarlo en la madera.
 
-## 3.5 Panel de mando
-Una tabla de 35×10 cm con las 4 maestras sujetas con bridas, en el mismo orden que en la máquina (izquierda → derecha: **Giro · Pluma · Codo · Cazo**), cada una etiquetada y con una flecha que indique "empujar = ...":
-- Giro: empujar = gira a la derecha
-- Pluma: empujar = **sube** la pluma
+Agua con colorante, para ver las burbujas. El tubo de **60 cm** como máximo.
+
+## 3.5 La pluma trabaja al revés
+Su jeringa va detrás de la pluma: **tirar** de la maestra la sube. Tirando se hace vacío (hasta unos −0,7 bar), y por una unión floja puede entrar aire. Poned una **goma** desde la pluma a la parte trasera de la torreta: aguanta parte del peso y reduce el vacío. Sujetad bien las uniones de este circuito.
+
+## 3.6 Panel de mando
+Las 4 maestras de 20 ml en sus cunas, en el mismo orden que la máquina (**Giro · Pluma · Codo · Cazo**), etiquetadas:
+- Giro: comprobad el sentido y rotuladlo
+- Pluma: **tirar = sube**
 - Codo: empujar = **sube** el brazo
-- Cazo: empujar = **cierra / recoge** (tirar = abre / descarga)
+- Cazo: empujar = **cierra / recoge**
 
-## 3.6 Mejoras opcionales
-- **Tracción neumática C/D**: una rueda de trinquete de 12 dientes en cada semieje trasero, más una jeringa de 5 ml que empuja un trinquete con muelle. Cada empujón avanza 1–2 dientes (≈ 15 mm). Con dos circuitos independientes se puede girar el vehículo.
+## 3.7 Mejoras opcionales
+- **Tracción C/D**: una rueda de trinquete en cada semieje trasero, empujada por una jeringa con muelle. Cada empujón avanza 1–2 dientes.

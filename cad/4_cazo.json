@@ -150,7 +150,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "offset": -20.0,
+    "offset": -22.5,
     "name": "Cazo_Oreja_D_Boceto"
    }
   },
@@ -200,7 +200,7 @@
    "params": {
     "sketch": "Cazo_Oreja_D_Boceto",
     "distance": 3,
-    "start_offset": 37.0,
+    "start_offset": 42.0,
     "operation": "new",
     "body_name": "Cazo_Oreja_I",
     "name": "Cazo_Oreja_I"
@@ -210,7 +210,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "offset": -2,
+    "offset": -2.55,
     "name": "Cazo_Orejeta_Boceto"
    }
   },
@@ -219,12 +219,12 @@
    "params": {
     "points": [
      [
-      393.657,
-      -184.513
+      394.657,
+      -186.245
      ],
      [
-      402.317,
-      -179.513
+      403.317,
+      -181.245
      ],
      [
       402.04,
@@ -239,8 +239,8 @@
       -148.734
      ],
      [
-      388.157,
-      -174.987
+      389.157,
+      -176.719
      ]
     ],
     "closed": true
@@ -253,7 +253,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 4,
+    "distance": 5.1,
     "operation": "new",
     "body_name": "Cazo_Orejeta",
     "name": "Cazo_Orejeta"

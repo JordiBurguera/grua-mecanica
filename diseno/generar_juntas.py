@@ -14,21 +14,23 @@ def w3(p): return [round(p[0], 3), 0.0, round(p[1], 3)]
 
 COMPONENTES = {
     "Chasis": ["Chasis_Placa", "Soporte_A", "Soporte_B", "Soporte_C", "Soporte_D", "Eje_Delantero",
-               "Horquilla_Giro_1", "Horquilla_Giro_2", "Pasador_Giro_Raiz"],
+               "Pasador_Giro_Raiz"],
     "Rueda_A": ["Rueda_A"], "Rueda_B": ["Rueda_B"],
     "Rueda_C": ["Rueda_C", "Eje_C", "Polea_C"], "Rueda_D": ["Rueda_D", "Eje_D", "Polea_D"],
     "Torreta": ["Rodamiento", "Torreta_Disco", "Eje_Giro", "Manivela_Giro", "Pasador_Manivela", "Contrapeso",
-                "Base_Pluma", "Pasador_Pluma", "Horquilla_Pluma_1", "Horquilla_Pluma_2", "Pasador_Pluma_Raiz"],
-    "Pluma": ["Pluma", "Orejeta_Codo_I", "Orejeta_Codo_D", "Pasador_Codo_Raiz",
-              "Orejeta_Pluma_I", "Orejeta_Pluma_D", "Pasador_Pluma_Punta"],
+                "Base_Pluma", "Pasador_Pluma", "Horquilla_Pluma_1", "Horquilla_Pluma_2", "Pasador_Pluma_Raiz", "Pasador_Pluma_Raiz_2"],
+    "Pluma": ["Pluma", "Orejeta_Codo_I", "Orejeta_Codo_D", "Pasador_Codo_Raiz", "Pasador_Codo_Raiz_2",
+              "Orejeta_Pluma", "Pasador_Pluma_Punta"],
     "Brazo": ["Brazo_Placa_D", "Brazo_Placa_I", "Orejeta_Cazo_D", "Orejeta_Cazo_I", "Pasador_Codo",
-              "Espaciador_Codo", "Espaciador_Cazo", "Espaciador_Centro", "Pasador_Muneca"],
+              "Espaciador_Codo", "Espaciador_Cazo", "Espaciador_Cazo_2", "Espaciador_Centro", "Pasador_Muneca"],
     "Cazo": ["Cazo_Trasera", "Cazo_Suelo", "Cazo_Lateral_D", "Cazo_Lateral_I", "Cazo_Oreja_D", "Cazo_Oreja_I",
              "Cazo_Orejeta"],
 }
 for j in ("J_Codo", "J_Cazo", "J_Giro", "J_Pluma"):
-    COMPONENTES[j + "_Cuerpo"] = [f"{j}_Cuerpo", f"{j}_Boquilla", f"{j}_Aleta"]
-    COMPONENTES[j + "_Embolo"] = [f"{j}_Vastago", f"{j}_Pulsador", f"{j}_Ojal"]
+    COMPONENTES[j + "_Cuerpo"] = [f"{j}_Cuerpo", f"{j}_Boquilla", f"{j}_Aleta",
+                                  f"{j}_Mejilla_Base_1", f"{j}_Mejilla_Base_2"]
+    COMPONENTES[j + "_Embolo"] = [f"{j}_Vastago", f"{j}_Pulsador",
+                                  f"{j}_Mejilla_Punta_1", f"{j}_Mejilla_Punta_2"]
 
 comp = []
 for nombre, cuerpos in COMPONENTES.items():
@@ -39,8 +41,8 @@ comp.append(c("occurrence.ground", occurrence="Chasis:1", grounded=True))
 def o(occ, p, z): return {"occurrence": occ, "point": r3(p), "z": r3(z)}
 Y_NEG = [0, -1, 0]
 
-lim_codo, lim_cazo, lim_giro = rango(codo, "10ml"), (-60.0, 90.0), rango(giro, "5ml", -150, 150)
-lim_pluma = rango(pluma, "5ml")
+lim_codo, lim_cazo, lim_giro = rango(codo, "10ml"), (-64.0, rango(cazo, "10ml")[1]), rango(giro, "10ml", -60, 60)
+lim_pluma = rango(pluma, "10ml")
 juntas = [
     c("joint.as_built", type="revolute", a="Chasis:1", b="Torreta:1", name="Giro_Torreta",
       at=o("Chasis:1", (0, 0, CH_TOP), (0, 0, 1)), limits=[list(lim_giro)]),
@@ -60,8 +62,8 @@ ACT = [  # nombre, pieza base, pieza movida, raíz 3D, punta 3D, eje de los pasa
     ("J_Codo", "Pluma:1", "Brazo:1", w3(R1), w3(T1), Y_NEG, "10ml"),
     ("J_Cazo", "Brazo:1", "Cazo:1", w3(R2), w3(T2), Y_NEG, "10ml"),
     ("J_Giro", "Chasis:1", "Torreta:1", (GIRO_RAIZ[0], GIRO_RAIZ[1], SYR_GIRO_Z),
-     (GIRO_PIN0[0], GIRO_PIN0[1], SYR_GIRO_Z), [0, 0, 1], "5ml"),
-    ("J_Pluma", "Torreta:1", "Pluma:1", w3(R0), w3(T0), Y_NEG, "5ml"),
+     (GIRO_PIN0[0], GIRO_PIN0[1], SYR_GIRO_Z), [0, 0, 1], "10ml"),
+    ("J_Pluma", "Torreta:1", "Pluma:1", w3(R0), w3(T0), Y_NEG, "10ml"),
 ]
 cierres = []
 for nom, base, movida, R, T, eje, tipo in ACT:

@@ -1,56 +1,52 @@
 
-1. CODO (jeringa esclava 10 ml bajo la pluma)
----------------------------------------------
-Longitud pasador-pasador en reposo L0 = 123.6 mm  (10 ml: 95..150)
-Giro posible del brazo: -47.5° .. +39.0°  (total 86°)
+1. CODO (jeringa de 10 ml bajo la pluma, empujar = sube)
+--------------------------------------------------------
+Longitud pasador-pasador en reposo L0 = 131.2 mm  (10 ml: 105..155)
+Giro del brazo: -45.5° .. +43.0°  (total 88°)
 El cazo toca el suelo a θ ≈ -23.0° (por debajo de eso, excava)
-  θ= -47.5°  L=  95.1  palanca= 21.5 mm  muñeca z=  21.8  par carga=0.062 N·m  F esclava=  5.9 N  p=0.36 bar
-  θ=  -4.2°  L= 120.6  palanca= 40.5 mm  muñeca z= 137.6  par carga=0.270 N·m  F esclava=  9.7 N  p=0.58 bar
-  θ=  +0.0°  L= 123.6  palanca= 40.8 mm  muñeca z= 155.2  par carga=0.284 N·m  F esclava= 10.0 N  p=0.60 bar
-  θ= +39.0°  L= 149.8  palanca= 33.9 mm  muñeca z= 339.0  par carga=0.331 N·m  F esclava= 12.8 N  p=0.77 bar
-  Maestra 10ml: mano 15.8 N, aire a empujar 15.3 ml de  9.1 ml disponibles -> NO LLEGA
-  Maestra 20ml: mano 26.1 N, aire a empujar 19.1 ml de 17.9 ml disponibles -> NO LLEGA
-  Maestra 60ml: mano 46.3 N, aire a empujar 34.4 ml de 53.2 ml disponibles -> OK
+  θ= -45.5°  L= 105.1  palanca= 25.7 mm  muñeca z=  24.1  par carga=0.080 N·m  F=  3.1 N
+  θ=  -1.2°  L= 130.5  palanca= 35.6 mm  muñeca z= 149.9  par carga=0.302 N·m  F=  8.5 N
+  θ=  +0.0°  L= 131.2  palanca= 35.5 mm  muñeca z= 155.2  par carga=0.307 N·m  F=  8.6 N
+  θ= +43.0°  L= 154.9  palanca= 25.4 mm  muñeca z= 358.2  par carga=0.353 N·m  F= 13.9 N
+  p máx = +1.02 bar; mano 33.5 N; agua  8.2 ml = 28 mm de émbolo en la de 20 ml
 
-1b. PLUMA (jeringa esclava 5 ml delante de la torreta)
-------------------------------------------------------
-L0 = 92.3 mm (5 ml: 78..118); giro de la pluma -10.5° .. +20.5° (total 31°)
-  φ= -10.5°  L=  78.4  palanca= 77.3 mm  par carga=0.527 N·m  F esclava=  9.8 N  p=0.80 bar
-  φ=  +5.0°  L=  98.8  palanca= 73.0 mm  par carga=0.483 N·m  F esclava=  9.6 N  p=0.78 bar
-  φ=  +0.0°  L=  92.3  palanca= 74.7 mm  par carga=0.502 N·m  F esclava=  9.7 N  p=0.79 bar
-  φ= +20.5°  L= 117.7  palanca= 66.7 mm  par carga=0.405 N·m  F esclava=  9.1 N  p=0.74 bar
-  Maestra 20ml: mano 26.9 N, aire a empujar 15.0 ml de 17.9 ml disponibles -> OK
-  Maestra 60ml: mano 47.8 N, aire a empujar 30.6 ml de 53.2 ml disponibles -> OK
+1b. PLUMA (jeringa de 10 ml detrás, TIRAR = sube)
+-------------------------------------------------
+L0 = 138.0 mm; giro de la pluma -11.5° .. +21.0° (total 32°)
+  φ= -11.5°  L= 154.7  palanca= 80.1 mm  par carga=0.661 N·m  F=  8.3 N
+  φ=  +4.8°  L= 130.8  palanca= 87.3 mm  par carga=0.589 N·m  F=  6.7 N
+  φ=  +0.0°  L= 138.0  palanca= 85.5 mm  par carga=0.615 N·m  F=  7.2 N
+  φ= +21.0°  L= 105.5  palanca= 90.6 mm  par carga=0.470 N·m  F=  5.2 N
+  p máx = -0.68 bar; mano 23.4 N; agua  8.1 ml = 27 mm de émbolo en la de 20 ml
+  Trabaja en vacío: una goma de la pluma a la parte trasera de la torreta le quita carga.
 
-2. CAZO (jeringa esclava 10 ml sobre el brazo)
-----------------------------------------------
-L0 = 120.5 mm; giro del cazo -68.0° .. +120.0° (total 188°)
-Fuerza máx. en la esclava ≈ 4.6 N -> p = 0.28 bar; carrera usada 41 mm
-  Maestra 20ml: aire a empujar 11.8 ml de 17.9 ml -> OK
+2. CAZO (jeringa de 10 ml sobre el brazo, empujar = cierra)
+-----------------------------------------------------------
+L0 = 130.6 mm; giro del cazo -64.0° .. +68.0° (total 132°)
+  Palanca mínima en todo el recorrido: 9.2 mm (sin punto muerto)
+  p máx = +0.41 bar; mano 15.3 N; agua  8.1 ml = 27 mm de émbolo en la de 20 ml
 
-3. GIRO DE LA TORRETA (jeringa 5 ml + manivela bajo el chasis)
---------------------------------------------------------------
-L0 = 98.0 mm; giro -51.5° .. +56.0° (total 108°)
-Par de rozamiento ≈ 3.1 N·mm; par disponible a 1 bar ≈ 307 N·mm (con arandela de madera μ≈0.3 sería 46 N·mm)
-  Maestra 10ml contra 5ml: p = 0.39 bar, aire a empujar  8.9 de  9.1 ml -> OK
+3. GIRO DE LA TORRETA (jeringa de 10 ml + manivela bajo el chasis)
+------------------------------------------------------------------
+L0 = 127.5 mm; giro -60.0° .. +60.0° (total 120°)
+  p máx = +0.33 bar; mano 12.8 N; agua  7.1 ml = 24 mm de émbolo en la de 20 ml
 
 4. ESTABILIDAD AL VUELCO (brazo de lado, máximo alcance)
 --------------------------------------------------------
-  contrapeso   0 g: momento que vuelca   39.6 g·m, estabilizador   49.5 g·m -> coef. seguridad 1.25
-  contrapeso 150 g: momento que vuelca   39.6 g·m, estabilizador   70.4 g·m -> coef. seguridad 1.78
-  contrapeso 250 g: momento que vuelca   39.6 g·m, estabilizador   84.3 g·m -> coef. seguridad 2.13
-  (alcance horizontal máx. del cazo: 459 mm desde el eje de giro)
+  contrapeso   0 g: momento que vuelca   44.8 g·m, estabilizador   58.2 g·m -> coef. seguridad 1.30
+  contrapeso 150 g: momento que vuelca   44.8 g·m, estabilizador   79.1 g·m -> coef. seguridad 1.76
+  contrapeso 250 g: momento que vuelca   44.8 g·m, estabilizador   93.0 g·m -> coef. seguridad 2.07
+  (alcance horizontal máx. del cazo: 462 mm desde el eje de giro)
 
 5. PASADORES Y RESISTENCIA
 --------------------------
-  palillo de bambú Ø3: τ =  0.9 MPa (admisible ~20 MPa) -> OK
-  tornillo/varilla M3 acero: τ =  0.9 MPa (admisible ~150 MPa) -> OK
-  Aplastamiento en contrachapado 4 mm con pasador Ø3: 0.5 MPa (admisible ~8 MPa) -> OK
-  Flexión en el pie de la pluma: M = 410 N·mm, σ = 0.19 MPa (contrachapado ~30 MPa) -> sobra
+  palillo de bambú Ø3: τ =  1.0 MPa (admisible ~20 MPa) -> OK
+  tornillo/varilla M3 acero: τ =  1.0 MPa (admisible ~150 MPa) -> OK
+  Aplastamiento en contrachapado 4 mm con pasador Ø3: 0.6 MPa (admisible ~8 MPa) -> OK
+  Flexión en el pie de la pluma: M = 423 N·mm, σ = 0.19 MPa (contrachapado ~30 MPa) -> sobra
 
-6. AIRE vs AGUA
----------------
-  a 0.3 bar el aire se comprime al  77% de su volumen (el agua: ~100%)
-  a 0.6 bar el aire se comprime al  63% de su volumen (el agua: ~100%)
-  a 1.0 bar el aire se comprime al  50% de su volumen (el agua: ~100%)
-  Volumen muerto del tubo (3 mm x 60 cm) = 4.2 ml -> tubo fino y corto
+6. LLENADO
+----------
+  La de 20 ml mueve 1,8 veces más que la de 10 ml: con la esclava cerrada, llenad la maestra solo hasta
+  unos 9 ml. Empujarla entera revienta una unión.
+  Volumen del tubo (3 mm x 60 cm) = 4.2 ml: llenadlo y purgad las burbujas.

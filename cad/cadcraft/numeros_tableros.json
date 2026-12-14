@@ -2,175 +2,175 @@
  {
   "tablero": 1,
   "numero": 1,
-  "pieza": "BRAZO placa 1 (A)",
-  "alto_mm": 5
- },
- {
-  "tablero": 1,
-  "numero": 2,
-  "pieza": "BRAZO placa 2 (A)",
-  "alto_mm": 5
- },
- {
-  "tablero": 1,
-  "numero": 3,
   "pieza": "CHASIS capa 1",
   "alto_mm": 5
  },
  {
   "tablero": 1,
-  "numero": 4,
+  "numero": 2,
   "pieza": "CHASIS capa 2",
   "alto_mm": 5
  },
  {
   "tablero": 1,
+  "numero": 3,
+  "pieza": "TORRETA capa 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 1,
+  "numero": 4,
+  "pieza": "TORRETA capa 2",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 1,
   "numero": 5,
-  "pieza": "MANIVELA GIRO",
-  "alto_mm": 5
- },
- {
-  "tablero": 1,
-  "numero": 6,
-  "pieza": "CAZO orejeta",
-  "alto_mm": 5
- },
- {
-  "tablero": 1,
-  "numero": 7,
-  "pieza": "CAZO oreja 1",
-  "alto_mm": 5
- },
- {
-  "tablero": 1,
-  "numero": 8,
-  "pieza": "PANEL base",
-  "alto_mm": 5
- },
- {
-  "tablero": 1,
-  "numero": 9,
-  "pieza": "PLUMA tapa",
-  "alto_mm": 5
- },
- {
-  "tablero": 1,
-  "numero": 10,
-  "pieza": "CAZO oreja 2",
-  "alto_mm": 4
- },
- {
-  "tablero": 1,
-  "numero": 11,
-  "pieza": "BRAZO travesaño 1",
-  "alto_mm": 5
- },
- {
-  "tablero": 1,
-  "numero": 12,
-  "pieza": "PLUMA fondo",
-  "alto_mm": 5
- },
- {
-  "tablero": 1,
-  "numero": 13,
-  "pieza": "BRAZO travesaño 2",
-  "alto_mm": 5
- },
- {
-  "tablero": 1,
-  "numero": 14,
   "pieza": "PANEL placa tope",
   "alto_mm": 5
  },
  {
   "tablero": 1,
-  "numero": 15,
-  "pieza": "OREJETA CODO 1",
+  "numero": 6,
+  "pieza": "BRAZO placa 1 (A)",
   "alto_mm": 5
  },
  {
   "tablero": 1,
-  "numero": 16,
-  "pieza": "CONTRAPESO fondo",
+  "numero": 7,
+  "pieza": "BRAZO placa 2 (A)",
   "alto_mm": 5
  },
  {
   "tablero": 1,
-  "numero": 17,
-  "pieza": "CONTRAPESO pared larga 1",
-  "alto_mm": 5
- },
- {
-  "tablero": 1,
-  "numero": 18,
-  "pieza": "CONTRAPESO pared larga 2",
-  "alto_mm": 5
- },
- {
-  "tablero": 1,
-  "numero": 19,
-  "pieza": "CAZO suelo",
-  "alto_mm": 5
- },
- {
-  "tablero": 1,
-  "numero": 20,
-  "pieza": "OREJETA CODO 2",
-  "alto_mm": 5
- },
- {
-  "tablero": 1,
-  "numero": 21,
-  "pieza": "ESPACIADOR 1",
-  "alto_mm": null
- },
- {
-  "tablero": 1,
-  "numero": 22,
+  "numero": 8,
   "pieza": "RUEDA A capa 1",
   "alto_mm": 5
  },
  {
   "tablero": 1,
-  "numero": 23,
-  "pieza": "RUEDA A capa 2",
+  "numero": 9,
+  "pieza": "CAZO trasera",
   "alto_mm": 5
+ },
+ {
+  "tablero": 1,
+  "numero": 10,
+  "pieza": "HORQUILLA PLUMA 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 1,
+  "numero": 11,
+  "pieza": "CAZO lateral 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 1,
+  "numero": 12,
+  "pieza": "CAZO lateral 2",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 1,
+  "numero": 13,
+  "pieza": "CONTRAPESO pared corta 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 1,
+  "numero": 14,
+  "pieza": "CAZO orejeta",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 1,
+  "numero": 15,
+  "pieza": "MANIVELA GIRO",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 1,
+  "numero": 16,
+  "pieza": "CAZO oreja 1",
+  "alto_mm": 4
+ },
+ {
+  "tablero": 1,
+  "numero": 17,
+  "pieza": "CAZO oreja 2",
+  "alto_mm": 3.5
+ },
+ {
+  "tablero": 1,
+  "numero": 18,
+  "pieza": "POLEA C capa 1",
+  "alto_mm": 3
+ },
+ {
+  "tablero": 1,
+  "numero": 19,
+  "pieza": "POLEA C capa 3",
+  "alto_mm": 3
+ },
+ {
+  "tablero": 1,
+  "numero": 20,
+  "pieza": "POLEA C capa 2",
+  "alto_mm": null
+ },
+ {
+  "tablero": 1,
+  "numero": 21,
+  "pieza": "POLEA D capa 2",
+  "alto_mm": null
+ },
+ {
+  "tablero": 1,
+  "numero": 22,
+  "pieza": "ESPACIADOR 1",
+  "alto_mm": null
+ },
+ {
+  "tablero": 1,
+  "numero": 23,
+  "pieza": "ESPACIADOR 2",
+  "alto_mm": null
  },
  {
   "tablero": 1,
   "numero": 24,
-  "pieza": "HORQUILLA GIRO 1",
-  "alto_mm": 3
+  "pieza": "ESPACIADOR 3",
+  "alto_mm": null
  },
  {
   "tablero": 1,
   "numero": 25,
-  "pieza": "HORQUILLA GIRO 2",
-  "alto_mm": 3
+  "pieza": "ESPACIADOR 4",
+  "alto_mm": null
  },
  {
   "tablero": 1,
   "numero": 26,
-  "pieza": "SOPORTE EJE A capa 1",
-  "alto_mm": 5
+  "pieza": "ESPACIADOR 5",
+  "alto_mm": null
  },
  {
-  "tablero": 1,
+  "tablero": 2,
   "numero": 27,
-  "pieza": "CONTRAPESO pared corta 1",
+  "pieza": "PANEL base",
   "alto_mm": 5
  },
  {
   "tablero": 2,
   "numero": 28,
-  "pieza": "PLUMA lateral 1",
+  "pieza": "PANEL placa apoyo",
   "alto_mm": 5
  },
  {
   "tablero": 2,
   "numero": 29,
-  "pieza": "PANEL placa apoyo",
+  "pieza": "PLUMA lateral 1",
   "alto_mm": 5
  },
  {
@@ -182,306 +182,384 @@
  {
   "tablero": 2,
   "numero": 31,
-  "pieza": "TORRETA capa 1",
+  "pieza": "PLUMA tapa",
   "alto_mm": 5
  },
  {
   "tablero": 2,
   "numero": 32,
-  "pieza": "TORRETA capa 2",
+  "pieza": "PLUMA fondo",
   "alto_mm": 5
  },
  {
   "tablero": 2,
   "numero": 33,
-  "pieza": "POLEA C capa 2",
-  "alto_mm": null
+  "pieza": "CONTRAPESO fondo",
+  "alto_mm": 5
  },
  {
   "tablero": 2,
   "numero": 34,
-  "pieza": "POLEA D capa 2",
-  "alto_mm": null
+  "pieza": "RUEDA A capa 2",
+  "alto_mm": 5
  },
  {
   "tablero": 2,
   "numero": 35,
-  "pieza": "OREJETA JERINGA PLUMA 1",
-  "alto_mm": 4
- },
- {
-  "tablero": 2,
-  "numero": 36,
-  "pieza": "OREJETA JERINGA PLUMA 2",
-  "alto_mm": 4
- },
- {
-  "tablero": 2,
-  "numero": 37,
-  "pieza": "ESPACIADOR 2",
-  "alto_mm": null
- },
- {
-  "tablero": 2,
-  "numero": 38,
-  "pieza": "ESPACIADOR 3",
-  "alto_mm": null
- },
- {
-  "tablero": 2,
-  "numero": 39,
-  "pieza": "ESPACIADOR 4",
-  "alto_mm": null
- },
- {
-  "tablero": 2,
-  "numero": 40,
   "pieza": "RUEDA A capa 3",
   "alto_mm": 5
  },
  {
   "tablero": 2,
-  "numero": 41,
-  "pieza": "CONTRAPESO pared corta 2",
-  "alto_mm": 5
- },
- {
-  "tablero": 2,
-  "numero": 42,
-  "pieza": "BASE PLUMA mejilla 1",
-  "alto_mm": 5
- },
- {
-  "tablero": 2,
-  "numero": 43,
-  "pieza": "BASE PLUMA mejilla 2",
-  "alto_mm": 5
- },
- {
-  "tablero": 2,
-  "numero": 44,
+  "numero": 36,
   "pieza": "RUEDA B capa 1",
   "alto_mm": 5
  },
  {
   "tablero": 2,
-  "numero": 45,
-  "pieza": "HORQUILLA PLUMA 1",
-  "alto_mm": 5
- },
- {
-  "tablero": 2,
-  "numero": 46,
-  "pieza": "SOPORTE EJE A capa 2",
-  "alto_mm": 5
- },
- {
-  "tablero": 2,
-  "numero": 47,
-  "pieza": "SOPORTE EJE B capa 1",
-  "alto_mm": 5
- },
- {
-  "tablero": 2,
-  "numero": 48,
+  "numero": 37,
   "pieza": "RUEDA B capa 2",
   "alto_mm": 5
  },
  {
   "tablero": 2,
-  "numero": 49,
+  "numero": 38,
   "pieza": "RUEDA B capa 3",
   "alto_mm": 5
  },
  {
   "tablero": 2,
-  "numero": 50,
-  "pieza": "SOPORTE EJE B capa 2",
-  "alto_mm": 5
- },
- {
-  "tablero": 2,
-  "numero": 51,
-  "pieza": "SOPORTE EJE C capa 1",
-  "alto_mm": 5
- },
- {
-  "tablero": 2,
-  "numero": 52,
-  "pieza": "SOPORTE EJE C capa 2",
-  "alto_mm": 5
- },
- {
-  "tablero": 2,
-  "numero": 53,
+  "numero": 39,
   "pieza": "RUEDA C capa 1",
   "alto_mm": 5
  },
  {
   "tablero": 2,
-  "numero": 54,
+  "numero": 40,
   "pieza": "RUEDA C capa 2",
   "alto_mm": 5
  },
  {
   "tablero": 2,
-  "numero": 55,
-  "pieza": "SOPORTE EJE D capa 1",
-  "alto_mm": 5
- },
- {
-  "tablero": 2,
-  "numero": 56,
-  "pieza": "SOPORTE EJE D capa 2",
-  "alto_mm": 5
- },
- {
-  "tablero": 2,
-  "numero": 57,
+  "numero": 41,
   "pieza": "RUEDA C capa 3",
   "alto_mm": 5
  },
  {
   "tablero": 2,
-  "numero": 58,
+  "numero": 42,
   "pieza": "RUEDA D capa 1",
   "alto_mm": 5
  },
  {
   "tablero": 2,
-  "numero": 59,
-  "pieza": "HORQUILLA PLUMA 2",
-  "alto_mm": 5
- },
- {
-  "tablero": 2,
-  "numero": 60,
+  "numero": 43,
   "pieza": "RUEDA D capa 2",
   "alto_mm": 5
  },
  {
   "tablero": 2,
-  "numero": 61,
+  "numero": 44,
   "pieza": "RUEDA D capa 3",
   "alto_mm": 5
  },
  {
   "tablero": 2,
-  "numero": 62,
-  "pieza": "POLEA C capa 1",
-  "alto_mm": 3
- },
- {
-  "tablero": 2,
-  "numero": 63,
-  "pieza": "POLEA C capa 3",
-  "alto_mm": 3
- },
- {
-  "tablero": 2,
-  "numero": 64,
-  "pieza": "POLEA D capa 1",
-  "alto_mm": 3
- },
- {
-  "tablero": 2,
-  "numero": 65,
-  "pieza": "CAZO trasera",
+  "numero": 45,
+  "pieza": "CAZO suelo",
   "alto_mm": 5
  },
  {
   "tablero": 2,
-  "numero": 66,
-  "pieza": "CAZO lateral 1",
+  "numero": 46,
+  "pieza": "CONTRAPESO pared larga 1",
   "alto_mm": 5
  },
  {
   "tablero": 2,
-  "numero": 67,
-  "pieza": "CAZO lateral 2",
+  "numero": 47,
+  "pieza": "CONTRAPESO pared larga 2",
   "alto_mm": 5
  },
  {
   "tablero": 2,
-  "numero": 68,
-  "pieza": "POLEA D capa 3",
-  "alto_mm": 3
- },
- {
-  "tablero": 2,
-  "numero": 69,
+  "numero": 48,
   "pieza": "PROBETA ranuras",
   "alto_mm": 5
  },
  {
   "tablero": 2,
+  "numero": 49,
+  "pieza": "HORQUILLA PLUMA 2",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 50,
+  "pieza": "MEJILLA BASE CODO 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 51,
+  "pieza": "MEJILLA BASE CODO 2",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 52,
+  "pieza": "MEJILLA BASE CAZO 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 53,
+  "pieza": "MEJILLA BASE CAZO 2",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 54,
+  "pieza": "MEJILLA BASE GIRO 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 55,
+  "pieza": "MEJILLA BASE GIRO 2",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 56,
+  "pieza": "MEJILLA BASE PLUMA 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 57,
+  "pieza": "MEJILLA BASE PLUMA 2",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 58,
+  "pieza": "OREJETA CODO 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 59,
+  "pieza": "OREJETA CODO 2",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 60,
+  "pieza": "CONTRAPESO pared corta 2",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 61,
+  "pieza": "BASE PLUMA mejilla 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 62,
+  "pieza": "BASE PLUMA mejilla 2",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 63,
+  "pieza": "BRAZO travesaño 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 64,
+  "pieza": "BRAZO travesaño 2",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 65,
+  "pieza": "SOPORTE EJE A capa 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 66,
+  "pieza": "SOPORTE EJE A capa 2",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 67,
+  "pieza": "SOPORTE EJE B capa 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 68,
+  "pieza": "SOPORTE EJE B capa 2",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 69,
+  "pieza": "SOPORTE EJE C capa 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
   "numero": 70,
-  "pieza": "BRAZO travesaño 1 (repuesto)",
+  "pieza": "SOPORTE EJE C capa 2",
   "alto_mm": 5
  },
  {
   "tablero": 2,
   "numero": 71,
-  "pieza": "SOPORTE EJE A capa 1 (repuesto)",
+  "pieza": "SOPORTE EJE D capa 1",
   "alto_mm": 5
  },
  {
   "tablero": 2,
   "numero": 72,
-  "pieza": "PROBETA diente",
+  "pieza": "SOPORTE EJE D capa 2",
   "alto_mm": 5
  },
  {
   "tablero": 2,
   "numero": 73,
-  "pieza": "CAZO orejeta (repuesto)",
+  "pieza": "PROBETA diente",
   "alto_mm": 5
  },
  {
   "tablero": 2,
   "numero": 74,
-  "pieza": "MANIVELA GIRO (repuesto)",
+  "pieza": "OREJETA JERINGA PLUMA",
   "alto_mm": 5
  },
  {
   "tablero": 2,
   "numero": 75,
-  "pieza": "CAZO oreja 1 (repuesto)",
-  "alto_mm": 4
+  "pieza": "MEJILLA PUNTA CODO 1",
+  "alto_mm": 5
  },
  {
   "tablero": 2,
   "numero": 76,
-  "pieza": "OREJETA CODO 1 (repuesto)",
+  "pieza": "MEJILLA PUNTA CODO 2",
   "alto_mm": 5
  },
  {
   "tablero": 2,
   "numero": 77,
+  "pieza": "MEJILLA PUNTA CAZO 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 78,
+  "pieza": "MEJILLA PUNTA CAZO 2",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 79,
+  "pieza": "MEJILLA PUNTA GIRO 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 80,
+  "pieza": "MEJILLA PUNTA GIRO 2",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 81,
+  "pieza": "MEJILLA PUNTA PLUMA 1",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 82,
+  "pieza": "MEJILLA PUNTA PLUMA 2",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 83,
+  "pieza": "POLEA D capa 1",
+  "alto_mm": 3
+ },
+ {
+  "tablero": 2,
+  "numero": 84,
+  "pieza": "POLEA D capa 3",
+  "alto_mm": 3
+ },
+ {
+  "tablero": 2,
+  "numero": 85,
+  "pieza": "BRAZO travesaño 1 (repuesto)",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 86,
+  "pieza": "SOPORTE EJE A capa 1 (repuesto)",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 87,
+  "pieza": "MEJILLA PUNTA CODO 1 (repuesto)",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 88,
+  "pieza": "OREJETA JERINGA PLUMA (repuesto)",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 89,
+  "pieza": "CAZO orejeta (repuesto)",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 90,
+  "pieza": "MANIVELA GIRO (repuesto)",
+  "alto_mm": 5
+ },
+ {
+  "tablero": 2,
+  "numero": 91,
+  "pieza": "CAZO oreja 1 (repuesto)",
+  "alto_mm": 4
+ },
+ {
+  "tablero": 2,
+  "numero": 92,
   "pieza": "POLEA C capa 1 (repuesto)",
   "alto_mm": 3
  },
  {
   "tablero": 2,
-  "numero": 78,
-  "pieza": "HORQUILLA GIRO 1 (repuesto)",
-  "alto_mm": 3.5
- },
- {
-  "tablero": 2,
-  "numero": 79,
-  "pieza": "OREJETA JERINGA PLUMA 1 (repuesto)",
-  "alto_mm": 4
- },
- {
-  "tablero": 2,
-  "numero": 80,
+  "numero": 93,
   "pieza": "POLEA C capa 2 (repuesto)",
   "alto_mm": null
  },
  {
   "tablero": 2,
-  "numero": 81,
+  "numero": 94,
   "pieza": "ESPACIADOR 1 (repuesto)",
   "alto_mm": null
  }
