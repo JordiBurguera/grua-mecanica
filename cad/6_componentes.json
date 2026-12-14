@@ -118,7 +118,8 @@
      "Horquilla_Pluma_1",
      "Horquilla_Pluma_2",
      "Pasador_Pluma_Raiz",
-     "Pasador_Pluma_Raiz_2"
+     "Pasador_Pluma_Raiz_2",
+     "Pasador_Goma_Torreta"
     ],
     "component": "Torreta"
    }
@@ -141,7 +142,8 @@
      "Pasador_Codo_Raiz",
      "Pasador_Codo_Raiz_2",
      "Orejeta_Pluma",
-     "Pasador_Pluma_Punta"
+     "Pasador_Pluma_Punta",
+     "Pasador_Goma_Pluma"
     ],
     "component": "Pluma"
    }

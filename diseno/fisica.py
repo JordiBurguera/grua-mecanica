@@ -119,7 +119,13 @@ for t in (lo_p, (lo_p + hi_p) / 2, 0, hi_p):
     F_p = max(F_p, F)
     print(f"  φ={t:+6.1f}°  L={L:6.1f}  palanca={abs(h):5.1f} mm  par carga={par:5.3f} N·m  F={F:5.1f} N")
 resumen(abs(pluma(hi_p)[0] - pluma(lo_p)[0]), F_p, -1)
-print("  Trabaja en vacío: una goma de la pluma a la parte trasera de la torreta le quita carga.")
+print("  Trabaja en vacío: una goma a cada lado (varillas M3 en las horquillas y en la pluma) le quita carga.")
+for t in (lo_p, 0, hi_p):
+    q = rot(GOMA_P, B0, t)
+    largo = dist(GOMA_T, q)
+    palanca = abs((q[0] - GOMA_T[0]) * (B0[1] - GOMA_T[1]) - (q[1] - GOMA_T[1]) * (B0[0] - GOMA_T[0])) / largo
+    print(f"  φ={t:+6.1f}°  goma estirada a {largo:5.1f} mm, palanca {palanca:4.1f} mm: "
+          f"con 2 N por lado quita {4 * palanca / 1000:.2f} N·m de {pluma(t)[2]:.2f}")
 
 def cazo(theta):
     t2 = rot(T2, W, theta)

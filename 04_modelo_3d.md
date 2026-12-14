@@ -18,8 +18,8 @@ Si cambiáis una medida (por ejemplo la longitud del brazo), volved a generar y 
 | **Chasis** (fijo al suelo) | placa, 4 soportes de eje, eje delantero, pasador de la raíz de la jeringa de giro |
 | Rueda_A, Rueda_B | ruedas delanteras |
 | Rueda_C, Rueda_D | ruedas traseras + semieje + polea (tracción) |
-| **Torreta** | rodamiento, disco, eje de giro, manivela acodada, contrapeso, base de pluma en horquilla, pasador de la pluma, 2 horquillas traseras de la jeringa de la pluma |
-| **Pluma** | pluma (pie recortado a lengüeta R7), orejetas del codo, orejeta central de la jeringa de la pluma |
+| **Torreta** | rodamiento, disco, eje de giro, manivela acodada, contrapeso, base de pluma en horquilla, pasador de la pluma, 2 horquillas traseras de la jeringa de la pluma, varilla de la goma |
+| **Pluma** | pluma (pie recortado a lengüeta R7), orejetas del codo, orejeta central de la jeringa de la pluma, varilla de la goma |
 | **Brazo** | 2 placas, orejetas del cazo, pasadores y separadores |
 | **Cazo** | solo placas planas: trasera, suelo con 5 dientes triangulares, 2 laterales, 2 orejas del pasador y la orejeta de la jeringa |
 | J_Pluma / J_Codo / J_Cazo / J_Giro (_Cuerpo y _Embolo) | cada jeringa de 10 ml en 2 piezas: cuerpo con sus mejillas y émbolo con las suyas |

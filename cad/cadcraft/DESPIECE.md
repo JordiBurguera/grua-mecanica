@@ -87,6 +87,12 @@ Sin soporte, las 4 maestras (las cuatro de 20 ml) se mueven al empujar, y no se 
 - **Brazo:** hueco interior de 28 mm, para que quepan las mejillas.
 - **Panel:** 4 cunas de 22,6.
 
+## Sujeciones
+- **Raíces de las jeringas** (brazo, orejetas del codo y horquillas de la pluma): agujero **Ø2,6** para que el M3 rosque en la madera. Comprobadlo en la probeta (2,4 · 2,6 · 2,8).
+- **Mejillas:** se atan con hilo en las muescas; no hay sitio para bridas.
+- **Goma de la pluma:** agujeros Ø3,2 en las horquillas y en los laterales de la pluma.
+- **Rodamiento:** sus agujeros no están dibujados; se marcan usándolo de plantilla.
+
 ## Cambios respecto al 3D (por la chapa de 5,1 mm)
 1. **Alturas:** chasis y torreta pasan a 10,2 mm, así que todo lo que hay encima sube 2,4 mm.
 2. **Ruedas** de 15,3 mm (la cara interior sigue a y = ±83). **Eje delantero: 200 mm**. **Semiejes traseros: 50 mm**.

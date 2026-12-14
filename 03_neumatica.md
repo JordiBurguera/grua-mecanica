@@ -30,13 +30,13 @@ Si algo no coincide, se cambia `ANC` en `diseno/geometria.py`, se regenera y **s
 1. Esclava **cerrada** (émbolo dentro del todo).
 2. Llenad la maestra con **unos 9 ml**, no los 20: si la empujáis entera revienta una unión.
 3. Llenad el tubo (unos 4 ml) y purgad las burbujas antes de conectar la segunda jeringa.
-4. Brida pequeña en cada unión. Si una articulación "se vuelve sola", hay fuga o ha entrado aire.
+4. Brida pequeña en cada unión de tubo. Si una articulación "se vuelve sola", hay fuga o ha entrado aire.
 5. Probad cada circuito entero a mano antes de montarlo en la madera.
 
 Agua con colorante, para ver las burbujas. El tubo de **60 cm** como máximo.
 
 ## 3.5 La pluma trabaja al revés
-Su jeringa va detrás de la pluma: **tirar** de la maestra la sube. Tirando se hace vacío (hasta unos −0,7 bar), y por una unión floja puede entrar aire. Poned una **goma** desde la pluma a la parte trasera de la torreta: aguanta parte del peso y reduce el vacío. Sujetad bien las uniones de este circuito.
+Su jeringa va detrás de la pluma: **tirar** de la maestra la sube. Tirando se hace vacío (hasta unos −0,7 bar), y por una unión floja puede entrar aire. Poned **una goma a cada lado**, entre la varilla de las horquillas traseras y la varilla que cruza la pluma (a 200 mm del pie). Con unos 2 N cada una quitan cerca del 40 % del peso y reducen el vacío. Elegidlas probando: la pluma no debe subir sola. Sujetad bien las uniones de este circuito.
 
 ## 3.6 Panel de mando
 Las 4 maestras de 20 ml en sus cunas, en el mismo orden que la máquina (**Giro · Pluma · Codo · Cazo**), etiquetadas:

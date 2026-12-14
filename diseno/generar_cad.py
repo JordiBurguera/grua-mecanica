@@ -136,6 +136,9 @@ pl = lambda ds, n: P(B0, (PIE_S + ds, u), (n, n_up))
 torreta += poly_xz("Orejeta_Pluma", [pl(ds, n) for ds, n in OREJETA_PLUMA_L], -ANC["t"] / 2, ANC["t"])
 torreta.append(ycyl("Pasador_Pluma_Punta", T0[0], T0[1], -ANC_PUNTA_P[1] - 1, ANC_PUNTA_P[1] + 1, 3))
 
+torreta.append(ycyl("Pasador_Goma_Torreta", GOMA_T[0], GOMA_T[1], -GOMA_Y[0], GOMA_Y[0], 3))
+torreta.append(ycyl("Pasador_Goma_Pluma", GOMA_P[0], GOMA_P[1], -GOMA_Y[1], GOMA_Y[1], 3))
+
 # ------------------------------------------------------------------ 3. BRAZO
 yo = BRAZO_Y_IN
 brazo = slot_xz("Brazo_Placa_D", E, W, BRAZO_ANCHO, -(yo + BRAZO_T), BRAZO_T, extra=[(yo, "Brazo_Placa_I")])

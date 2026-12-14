@@ -18,7 +18,10 @@ L0 = 138.0 mm; giro de la pluma -11.5° .. +21.0° (total 32°)
   φ=  +0.0°  L= 138.0  palanca= 85.5 mm  par carga=0.615 N·m  F=  7.2 N
   φ= +21.0°  L= 105.5  palanca= 90.6 mm  par carga=0.470 N·m  F=  5.2 N
   p máx = -0.68 bar; mano 23.4 N; agua  8.1 ml = 27 mm de émbolo en la de 20 ml
-  Trabaja en vacío: una goma de la pluma a la parte trasera de la torreta le quita carga.
+  Trabaja en vacío: una goma a cada lado (varillas M3 en las horquillas y en la pluma) le quita carga.
+  φ= -11.5°  goma estirada a 231.0 mm, palanca 59.4 mm: con 2 N por lado quita 0.24 N·m de 0.66
+  φ=  +0.0°  goma estirada a 218.5 mm, palanca 65.3 mm: con 2 N por lado quita 0.26 N·m de 0.62
+  φ= +21.0°  goma estirada a 193.2 mm, palanca 71.3 mm: con 2 N por lado quita 0.29 N·m de 0.47
 
 2. CAZO (jeringa de 10 ml sobre el brazo, empujar = cierra)
 -----------------------------------------------------------

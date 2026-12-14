@@ -39,7 +39,7 @@ Las 4 jeringas de la máquina son de **10 ml**, con **105 mm entre pasadores cer
 | **Cazo** (empujar = cierra) | ≥ 9 mm | **−64° … +68°** (132°) | — | 0,41 bar | 15 N |
 | **Giro** (manivela 25 mm) | 25 mm | **−60° … +60°** (120°) | rozamiento | 0,33 bar | 13 N |
 
-- **La pluma** carga con todo (0,66 N·m). Su jeringa va **detrás**, porque delante chocaba con la del codo: para subir hay que **tirar** de la maestra. Poned una goma de la pluma a la parte trasera de la torreta para ayudarla.
+- **La pluma** carga con todo (0,66 N·m). Su jeringa va **detrás**, porque delante chocaba con la del codo: para subir hay que **tirar** de la maestra. Dos gomas, una a cada lado, la ayudan (`03_neumatica.md` §3.5).
 - El cazo toca el suelo con el codo a **−23°** (pluma en 0°). Por debajo está excavando.
 - El cazo no tiene punto muerto en todo su recorrido. En −64° su orejeta toca el disco del émbolo y hace de tope.
 

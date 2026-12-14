@@ -41,6 +41,7 @@ RESERVA = None               # (ancho, alto) a dejar libre en la esquina superio
 # probeta: ranuras de 10 de largo con estos anchos (de izquierda a derecha, la esquina cortada a la izquierda)
 PROBETA_RANURAS = (4.9, 5.0, 5.1, 5.2, 5.3)
 PROBETA_AGUJEROS = (3.8, 4.0, 4.2, 4.4)   # para el eje de Ø4 en ruedas y poleas
+PROBETA_ROSCAS = (2.4, 2.6, 2.8)           # para que un M3 rosque en la madera (D_ROSCA)
 
 
 def piezas():
@@ -74,6 +75,7 @@ def probetas():
         cx = 8 + i * paso
         f = f.difference(rect(cx - a / 2, 20, cx + a / 2, 30))
     ag = [(9 + i * 14, 9, d) for i, d in enumerate(PROBETA_AGUJEROS)]
+    ag += [(20 + i * 12, 36, d) for i, d in enumerate(PROBETA_ROSCAS)]
     placa = Pieza("PROBETA ranuras", f, ag)
     diente = Pieza("PROBETA diente", union(rect(0, 0, 30, 15), rect(10, 15, 20, 15 + T)))
     return [placa, diente]

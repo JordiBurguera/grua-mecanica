@@ -122,6 +122,9 @@ CAZO_CAPACIDAD_ML = CAZO_AREA_LATERAL * (CAZO_ANCHO - 2 * CAZO_E) / 1000
 CAZO_OREJA_L = [(-6, -6), (CAZO_S + 18, -6), (CAZO_S + 18, 0.5), (6, 6), (-6, 6)]
 CAZO_OREJETA_L = [(-5, -33), (5, -33), (CAZO_S + 10, -1), (CAZO_S + 10, 0.5), (CAZO_S, 0.5), (-5, -22)]
 CAZO_T2_L = (0.3, -27.0)                                # agujero de la orejeta del cazo
+
+# Agujero donde la rosca del M3 AGARRA en la madera (raíces de las jeringas: no caben tuercas)
+D_ROSCA = 2.6
 CAZO_Y_OREJA = 19.5                                     # orejas por fuera de las placas del brazo
 
 # Jeringa de la pluma: DETRÁS de la pluma. La raíz va en dos horquillas altas sobre el contrapeso y la
@@ -138,6 +141,11 @@ OREJETA_PLUMA_L = [(-8, -1), (8, -1), (8, 12), (6, PIE_N), (3, PIE_N + 6), (-3, 
 OREJETA_PLUMA_TORN = (0, 3.5)
 # Horquillas de la raíz: atraviesan el fondo del contrapeso y entran en la torreta
 HPLUMA_X = (-68.0, -35.0)
+# Goma de ayuda (una a cada lado) entre 2 varillas M3: una cruza las horquillas y otra la pluma
+GOMA_T = (-55.0, 100.0)                                 # en las horquillas (x, z)
+GOMA_S = 200.0                                          # en la pluma, sobre su eje
+GOMA_P = P(B0, (GOMA_S, u))
+GOMA_Y = (30.0, 25.0)                                   # media longitud de las varillas: torreta, pluma
 
 def dist(p, q):
     return hypot(q[0] - p[0], q[1] - p[1])

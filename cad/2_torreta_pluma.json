@@ -963,6 +963,46 @@
     "name": "Pasador_Pluma_Punta",
     "body_name": "Pasador_Pluma_Punta"
    }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3,
+    "height": 60.0,
+    "base": [
+     -55.0,
+     -30.0,
+     100.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Pasador_Goma_Torreta",
+    "body_name": "Pasador_Goma_Torreta"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3,
+    "height": 50.0,
+    "base": [
+     110.0,
+     -25.0,
+     243.205
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "name": "Pasador_Goma_Pluma",
+    "body_name": "Pasador_Goma_Pluma"
+   }
   }
  ]
 }

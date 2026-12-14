@@ -153,7 +153,7 @@ def horquilla_pluma(n):
     zr = R0[1] - TOR_TOP          # altura de la raíz respecto a la cara de arriba de la torreta
     f = union(Polygon([(HPLUMA_X[0], 0), (HPLUMA_X[1], 0), (R0[0] + 7, zr), (R0[0] + 5, zr + 6),
                        (R0[0] - 5, zr + 6), (R0[0] - 6, zr)]), *[rect(a, -T, b, 0.01) for a, b in HP_TABS])
-    return Pieza(f"HORQUILLA PLUMA {n}", f, [(R0[0], zr, 3.2)],
+    return Pieza(f"HORQUILLA PLUMA {n}", f, [(R0[0], zr, D_ROSCA), (GOMA_T[0], GOMA_T[1] - TOR_TOP, 3.2)],
                  nota="detrás: atraviesa el fondo del contrapeso; raíz de la jeringa de la pluma")
 
 def contrapeso():
@@ -199,7 +199,7 @@ def lateral_pluma(n):
     for c in TABS_ABAJO:
         f = f.difference(rect(c - 10, -h - 1, c + 10, -h + T))
     ag = ([(0, 0, 4.4), (PL_L, 0, 4.4), (PIE_S + OREJETA_PLUMA_TORN[0], OREJETA_PLUMA_TORN[1], 3.2)]
-          + [(CODO_S + s, n_, 3.2) for s, n_ in OREJETA_CODO_TORN])
+          + [(CODO_S + s, n_, 3.2) for s, n_ in OREJETA_CODO_TORN] + [(GOMA_S, 0, 3.2)])
     return Pieza(f"PLUMA lateral {n}", f, ag, cotas_extra=[((0, 0), (PL_L, 0), "a", 22)],
                  nota="lateral 1:1 del 3D con el pie a R7; el pasador Ø4 del pie y del codo pasan por aquí")
 
@@ -214,7 +214,7 @@ def tira_pluma(cual):
 
 def orejeta_codo(n):
     f = Polygon([(CODO_S + s, v) for s, v in OREJETA_CODO_L])
-    ag = [(CODO_S + s, v, 3.2) for s, v in OREJETA_CODO_TORN] + [(CODO_S, -CODO_N, 3.2)]
+    ag = [(CODO_S + s, v, 3.2) for s, v in OREJETA_CODO_TORN] + [(CODO_S, -CODO_N, D_ROSCA)]
     return Pieza(f"OREJETA CODO {n}", f, ag,
                  nota="por fuera del lateral, con 2 M3 que pasan la pluma y 2 mm de arandelas; raíz de la jeringa del codo")
 
@@ -237,7 +237,7 @@ def placa_brazo(n, variante):
     if variante == "A":
         for s0, s1 in TRAVESANOS:
             f = f.difference(rect(s0 + 5, TRAV_N[0], s1 - 5, TRAV_N[1]))
-    ag = [(0, 0, 4.4), (BR_L, 0, 4.4), (*T1_L, 3.2), (*R2_L, 3.2), (*CENTRO_L, 3.2)]
+    ag = [(0, 0, 4.4), (BR_L, 0, 4.4), (*T1_L, 3.2), (*R2_L, D_ROSCA), (*CENTRO_L, 3.2)]
     txt = ("con travesaños de madera" if variante == "A" else "sin espaciadores de madera: tubos/arandelas")
     return Pieza(f"BRAZO placa {n} ({variante})", f, ag, cotas_extra=[((0, 0), (BR_L, 0), "a", 18)],
                  nota=f"variante {variante}: {txt}; lleva la orejeta del cazo incorporada")
@@ -312,7 +312,7 @@ def mejilla_jeringa_base(nombre, n):
     f = rect(A["base_s0"], -A["base_h"], A["base_s1"], A["base_h"])
     q = ((A["aleta_d"] / 2) ** 2 - ANC_BASE_P[0] ** 2) ** 0.5 + 0.2
     f = f.difference(rect(A["s_aleta"] - 0.2, -q, A["s_aleta"] + A["aleta_e"] + 0.2, q))
-    for s in (15, 55):                                  # muescas para las bridas que abrazan el cuerpo
+    for s in (15, 55):                                  # muescas para el hilo que abraza el cuerpo (no caben bridas)
         for sg in (1, -1):
             f = f.difference(rect(s - 2, sg * (A["base_h"] - 1.5), s + 2, sg * (A["base_h"] + 1)))
     return Pieza(f"MEJILLA BASE {nombre} {n}", f, [(0, 0, 3.2)],
@@ -328,7 +328,7 @@ def mejilla_jeringa_punta(nombre, n):
 
 
 # ---------------------------------------------------------------- 7. PANEL DE MANDO (soporte de las 4 maestras)
-MAESTRAS = [(f"{n} 20 ml", x, SYR["20ml"]["d_ext"]) for n, x in (("CODO", 30.0), ("CAZO", 80.0), ("GIRO", 125.0), ("PLUMA", 170.0))]
+MAESTRAS = [(f"{n} 20 ml", x, SYR["20ml"]["d_ext"]) for n, x in (("GIRO", 30.0), ("PLUMA", 80.0), ("CODO", 125.0), ("CAZO", 170.0))]
 PANEL_L, PANEL_H, PANEL_Z = 200.0, 45.0, 30.0
 PANEL_TABS = ((20, 40), (90, 110), (160, 180))
 PANEL_Y = {"tope": (10.0, 10.0 + T), "apoyo": (60.0, 60.0 + T)}
